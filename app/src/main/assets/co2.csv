@@ -1,0 +1,101 @@
+country,year,co2_emissions
+Global,2014,35500.0
+Global,2015,35520.0
+Global,2016,35480.0
+Global,2017,35930.0
+Global,2018,36650.0
+Global,2019,36700.0
+Global,2020,34810.0
+Global,2021,36400.0
+Global,2022,36800.0
+Global,2023,37400.0
+India,2014,2080.5
+India,2015,2150.2
+India,2016,2195.8
+India,2017,2270.4
+India,2018,2380.1
+India,2019,2410.6
+India,2020,2250.3
+India,2021,2510.8
+India,2022,2690.4
+India,2023,2830.0
+United States,2014,5250.0
+United States,2015,5080.0
+United States,2016,4980.0
+United States,2017,4910.0
+United States,2018,5060.0
+United States,2019,4860.0
+United States,2020,4320.0
+United States,2021,4620.0
+United States,2022,4670.0
+United States,2023,4580.0
+China,2014,9820.0
+China,2015,9680.0
+China,2016,9550.0
+China,2017,9750.0
+China,2018,10060.0
+China,2019,10350.0
+China,2020,10520.0
+China,2021,11180.0
+China,2022,11240.0
+China,2023,11680.0
+Germany,2014,792.0
+Germany,2015,790.0
+Germany,2016,782.0
+Germany,2017,760.0
+Germany,2018,725.0
+Germany,2019,675.0
+Germany,2020,605.0
+Germany,2021,635.0
+Germany,2022,620.0
+Germany,2023,560.0
+Brazil,2014,500.0
+Brazil,2015,485.0
+Brazil,2016,450.0
+Brazil,2017,458.0
+Brazil,2018,442.0
+Brazil,2019,440.0
+Brazil,2020,412.0
+Brazil,2021,455.0
+Brazil,2022,448.0
+Brazil,2023,435.0
+Kenya,2014,14.2
+Kenya,2015,15.1
+Kenya,2016,16.0
+Kenya,2017,16.8
+Kenya,2018,17.5
+Kenya,2019,18.2
+Kenya,2020,17.1
+Kenya,2021,18.8
+Kenya,2022,19.5
+Kenya,2023,20.2
+Australia,2014,395.0
+Australia,2015,398.0
+Australia,2016,402.0
+Australia,2017,405.0
+Australia,2018,401.0
+Australia,2019,394.0
+Australia,2020,372.0
+Australia,2021,371.0
+Australia,2022,365.0
+Australia,2023,358.0
+Japan,2014,1240.0
+Japan,2015,1210.0
+Japan,2016,1180.0
+Japan,2017,1160.0
+Japan,2018,1110.0
+Japan,2019,1060.0
+Japan,2020,980.0
+Japan,2021,1010.0
+Japan,2022,990.0
+Japan,2023,960.0
+United Kingdom,2014,435.0
+United Kingdom,2015,410.0
+United Kingdom,2016,382.0
+United Kingdom,2017,365.0
+United Kingdom,2018,352.0
+United Kingdom,2019,338.0
+United Kingdom,2020,298.0
+United Kingdom,2021,318.0
+United Kingdom,2022,308.0
+United Kingdom,2023,288.0

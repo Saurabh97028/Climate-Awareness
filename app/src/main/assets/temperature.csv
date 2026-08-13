@@ -1,0 +1,101 @@
+country,year,average_temperature
+Global,2014,14.73
+Global,2015,14.88
+Global,2016,15.00
+Global,2017,14.91
+Global,2018,14.83
+Global,2019,14.97
+Global,2020,15.02
+Global,2021,14.86
+Global,2022,14.90
+Global,2023,15.15
+India,2014,24.10
+India,2015,24.35
+India,2016,24.62
+India,2017,24.51
+India,2018,24.40
+India,2019,24.48
+India,2020,24.22
+India,2021,24.38
+India,2022,24.60
+India,2023,24.85
+United States,2014,11.55
+United States,2015,12.30
+United States,2016,12.65
+United States,2017,12.45
+United States,2018,11.90
+United States,2019,11.85
+United States,2020,12.40
+United States,2021,12.48
+United States,2022,12.35
+United States,2023,12.72
+China,2014,10.20
+China,2015,10.45
+China,2016,10.50
+China,2017,10.60
+China,2018,10.35
+China,2019,10.70
+China,2020,10.65
+China,2021,10.88
+China,2022,10.82
+China,2023,11.10
+Germany,2014,10.30
+Germany,2015,9.90
+Germany,2016,9.50
+Germany,2017,9.60
+Germany,2018,10.50
+Germany,2019,10.30
+Germany,2020,10.40
+Germany,2021,9.20
+Germany,2022,10.50
+Germany,2023,10.60
+Brazil,2014,25.40
+Brazil,2015,25.85
+Brazil,2016,25.70
+Brazil,2017,25.50
+Brazil,2018,25.45
+Brazil,2019,25.80
+Brazil,2020,25.75
+Brazil,2021,25.55
+Brazil,2022,25.60
+Brazil,2023,26.10
+Kenya,2014,21.10
+Kenya,2015,21.40
+Kenya,2016,21.30
+Kenya,2017,21.60
+Kenya,2018,21.20
+Kenya,2019,21.50
+Kenya,2020,21.45
+Kenya,2021,21.50
+Kenya,2022,21.65
+Kenya,2023,21.90
+Australia,2014,22.40
+Australia,2015,22.30
+Australia,2016,22.45
+Australia,2017,22.60
+Australia,2018,22.50
+Australia,2019,23.10
+Australia,2020,22.70
+Australia,2021,22.05
+Australia,2022,22.15
+Australia,2023,22.65
+Japan,2014,12.10
+Japan,2015,12.30
+Japan,2016,12.40
+Japan,2017,12.20
+Japan,2018,12.45
+Japan,2019,12.60
+Japan,2020,12.80
+Japan,2021,12.65
+Japan,2022,12.70
+Japan,2023,13.10
+United Kingdom,2014,9.90
+United Kingdom,2015,9.20
+United Kingdom,2016,9.30
+United Kingdom,2017,9.55
+United Kingdom,2018,9.50
+United Kingdom,2019,9.45
+United Kingdom,2020,9.62
+United Kingdom,2021,9.28
+United Kingdom,2022,10.03
+United Kingdom,2023,9.90

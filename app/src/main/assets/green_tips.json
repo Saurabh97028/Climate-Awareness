@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "category": "Save Electricity",
+    "tip": "Switch to energy-efficient LED bulbs and unplug chargers or idle electronics to avoid phantom load energy consumption."
+  },
+  {
+    "id": 2,
+    "category": "Use Public Transport",
+    "tip": "Commute via buses, trains, cycling, or walking when possible to reduce personal carbon footprint by up to 2.5 tons of CO2 annually."
+  },
+  {
+    "id": 3,
+    "category": "Reduce Plastic",
+    "tip": "Carry a reusable water bottle, cloth grocery bag, and bamboo cutlery to eliminate single-use plastics from daily routines."
+  },
+  {
+    "id": 4,
+    "category": "Save Water",
+    "tip": "Fix household pipe leaks promptly and shorten showers by 2 minutes to save up to 1,500 gallons of clean water each month."
+  },
+  {
+    "id": 5,
+    "category": "Plant Trees",
+    "tip": "Plant native trees or maintain balcony greenery to absorb CO2, support local pollinators, and lower urban ambient temperatures."
+  },
+  {
+    "id": 6,
+    "category": "Use Renewable Energy",
+    "tip": "Choose green power options from your utility provider or install rooftop solar panels to power your home with clean energy."
+  },
+  {
+    "id": 7,
+    "category": "Reduce Food Waste",
+    "tip": "Plan weekly meals, store produce properly, and compost organic food scraps to prevent methane emissions in landfills."
+  },
+  {
+    "id": 8,
+    "category": "Reuse and Recycle",
+    "tip": "Segregate dry recyclables like glass, paper, and metal from organic waste, and repurpose household goods before discarding."
+  }
+]

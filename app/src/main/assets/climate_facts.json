@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "category": "Atmospheric Science",
+    "fact": "Carbon dioxide concentrations in 2023 reached over 420 parts per million (ppm), higher than at any point in human history."
+  },
+  {
+    "id": 2,
+    "category": "Ocean Warming",
+    "fact": "Oceans absorb over 90% of the excess heat trapped in the Earth system by greenhouse gas emissions."
+  },
+  {
+    "id": 3,
+    "category": "Global Temperature",
+    "fact": "The decade 2014–2023 was the warmest 10-year period ever recorded since global instrumental temperature tracking began in 1850."
+  },
+  {
+    "id": 4,
+    "category": "Sea Level Rise",
+    "fact": "Global sea levels are rising at an accelerated rate of over 3.4 mm per year due to melting ice sheets and thermal ocean expansion."
+  },
+  {
+    "id": 5,
+    "category": "Renewable Transition",
+    "fact": "Solar photovoltaic and wind energy are now the cheapest sources of new electricity generation in over 85% of the world."
+  },
+  {
+    "id": 6,
+    "category": "Glacial Melting",
+    "fact": "The Greenland and Antarctic ice sheets have lost an average of 420 billion metric tons of ice every year since 2002."
+  },
+  {
+    "id": 7,
+    "category": "Deforestation",
+    "fact": "Tropical forests store vast amounts of carbon. Destroying them accounts for nearly 10% to 12% of annual global greenhouse gas emissions."
+  },
+  {
+    "id": 8,
+    "category": "Extreme Weather",
+    "fact": "A warmer atmosphere holds about 7% more water vapor per 1°C of warming, leading to more intense rainfall events and severe flooding."
+  },
+  {
+    "id": 9,
+    "category": "Biodiversity",
+    "fact": "Over 1 million plant and animal species are currently threatened with extinction due to climate change and habitat disruption."
+  },
+  {
+    "id": 10,
+    "category": "Clean Energy",
+    "fact": "In 2023, renewables generated over 30% of global electricity for the first time in modern history."
+  }
+]

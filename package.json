@@ -1,0 +1,12 @@
+{
+  "name": "climate-awareness",
+  "version": "1.0.0",
+  "description": "Climate Awareness Android Mobile App & Interactive Web Companion",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "node -c server.js"
+  },
+  "dependencies": {}
+}
