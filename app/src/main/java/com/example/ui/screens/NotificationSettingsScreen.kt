@@ -13,7 +13,10 @@ import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.Eco
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material.icons.filled.Thunderstorm
 import androidx.compose.material.icons.filled.Warning
@@ -26,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.PreferencesManager
@@ -45,6 +49,11 @@ fun NotificationSettingsScreen(
 
     var alertStatusMessage by remember { mutableStateOf<String?>(null) }
     var showCustomAlertDialog by remember { mutableStateOf(false) }
+
+    // Admin Authentication State
+    var isAdminUnlocked by remember { mutableStateOf(prefs.isAdminUnlocked) }
+    var adminPinInput by remember { mutableStateOf("") }
+    var adminPinError by remember { mutableStateOf<String?>(null) }
 
     // Custom Alert Form States
     var customAlertTitle by remember { mutableStateOf("Heavy Rain & Waterlogging Alert") }
@@ -72,12 +81,15 @@ fun NotificationSettingsScreen(
                 .verticalScroll(scrollState)
                 .padding(16.dp)
         ) {
-            // Admin Emergency Broadcast Section
+            // Admin Emergency Broadcast Section (Exclusive to Administrator)
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.35f)
+                    containerColor = if (isAdminUnlocked)
+                        MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.35f)
+                    else
+                        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
                 )
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
@@ -86,127 +98,202 @@ fun NotificationSettingsScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
                             Icon(
-                                imageVector = Icons.Default.Campaign,
+                                imageVector = if (isAdminUnlocked) Icons.Default.Campaign else Icons.Default.Security,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.error,
+                                tint = if (isAdminUnlocked) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(28.dp)
                             )
                             Spacer(modifier = Modifier.width(10.dp))
                             Column {
                                 Text(
-                                    text = "Admin Emergency Alert Dispatcher",
+                                    text = if (isAdminUnlocked) "Admin Emergency Alert Dispatcher" else "Restricted Admin Dispatcher",
                                     style = MaterialTheme.typography.titleMedium.copy(
                                         fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.error
+                                        color = if (isAdminUnlocked) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
                                     )
                                 )
                                 Text(
-                                    text = "Instantly push severe weather & disaster alerts to notification tray",
+                                    text = if (isAdminUnlocked)
+                                        "Authorized Administrator Access Active"
+                                    else
+                                        "Restricted to Authorized Administrator",
                                     style = MaterialTheme.typography.bodySmall.copy(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 )
                             }
                         }
+
+                        if (isAdminUnlocked) {
+                            IconButton(
+                                onClick = {
+                                    isAdminUnlocked = false
+                                    prefs.isAdminUnlocked = false
+                                }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Lock,
+                                    contentDescription = "Lock Console",
+                                    tint = MaterialTheme.colorScheme.error
+                                )
+                            }
+                        }
                     }
 
-                    Spacer(modifier = Modifier.height(14.dp))
-                    Text(
-                        text = "1-TAP EMERGENCY PRESET BROADCASTS",
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = FontWeight.ExtraBold,
-                            color = MaterialTheme.colorScheme.error,
-                            letterSpacing = 1.sp
-                        )
-                    )
-
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    // Preset 1: Heavy Rain Alert
-                    AdminPresetAlertButton(
-                        icon = Icons.Default.Thunderstorm,
-                        title = "⛈️ Heavy Rain & Flood Alert",
-                        subtitle = "Continuous downpour (>75mm), waterlogging risk. Avoid low routes.",
-                        tint = Color(0xFF0288D1),
-                        onClick = {
-                            notificationHelper.sendEmergencyAlert(
-                                title = "Heavy Rain & Flood Advisory",
-                                message = "Heavy rainfall (>75mm) recorded in the area. Waterlogging warning issued for low-lying zones. Avoid travel if possible."
-                            )
-                            alertStatusMessage = "🚨 Heavy Rain Alert broadcasted to Notification Tray!"
-                        }
-                    )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    // Preset 2: Heatwave Warning
-                    AdminPresetAlertButton(
-                        icon = Icons.Default.LocalFireDepartment,
-                        title = "🔥 Extreme Heatwave Warning",
-                        subtitle = "Temperature exceeding 42°C. High dehydration risk, stay indoors.",
-                        tint = Color(0xFFD84315),
-                        onClick = {
-                            notificationHelper.sendEmergencyAlert(
-                                title = "Extreme Heatwave Warning (42°C+)",
-                                message = "Severe heatwave condition active. Limit direct sun exposure between 11 AM - 4 PM and maintain hydration."
-                            )
-                            alertStatusMessage = "🚨 Heatwave Warning broadcasted to Notification Tray!"
-                        }
-                    )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    // Preset 3: Cyclone & Severe Storm
-                    AdminPresetAlertButton(
-                        icon = Icons.Default.Air,
-                        title = "🌪️ Cyclone / Severe Wind Warning",
-                        subtitle = "Wind gusts >80 km/h detected. Stay sheltered indoors.",
-                        tint = Color(0xFF455A64),
-                        onClick = {
-                            notificationHelper.sendEmergencyAlert(
-                                title = "Severe Cyclone & Wind Gust Alert",
-                                message = "High velocity wind gusts (>80 km/h) and heavy lightning detected. Take shelter inside sturdy buildings."
-                            )
-                            alertStatusMessage = "🚨 Cyclone Alert broadcasted to Notification Tray!"
-                        }
-                    )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    // Preset 4: Hazardous AQI
-                    AdminPresetAlertButton(
-                        icon = Icons.Default.Warning,
-                        title = "⚡ Hazardous AQI & Smog Alert",
-                        subtitle = "AQI >300 (Severe). Wear N95 masks, avoid outdoor workouts.",
-                        tint = Color(0xFF6A1B9A),
-                        onClick = {
-                            notificationHelper.sendEmergencyAlert(
-                                title = "Hazardous Air Quality Index Alert (AQI >300)",
-                                message = "Severe smog and elevated particulate levels. Sensitive groups and children advised to remain indoors."
-                            )
-                            alertStatusMessage = "🚨 AQI Emergency Alert broadcasted to Notification Tray!"
-                        }
-                    )
-
-                    Spacer(modifier = Modifier.height(14.dp))
-
-                    // Custom Alert Broadcast Button
-                    Button(
-                        onClick = { showCustomAlertDialog = true },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.error
-                        ),
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Icon(Icons.Default.Send, contentDescription = null)
-                        Spacer(modifier = Modifier.width(8.dp))
+                    if (!isAdminUnlocked) {
+                        Spacer(modifier = Modifier.height(12.dp))
                         Text(
-                            text = "✍️ Compose Custom Admin Alert",
-                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                            text = "Emergency siren broadcasting and live disaster notification push are restricted. Enter Admin PIN to unlock the dispatcher controls.",
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         )
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            OutlinedTextField(
+                                value = adminPinInput,
+                                onValueChange = {
+                                    adminPinInput = it
+                                    adminPinError = null
+                                },
+                                label = { Text("Admin PIN") },
+                                visualTransformation = PasswordVisualTransformation(),
+                                singleLine = true,
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(12.dp),
+                                isError = adminPinError != null
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Button(
+                                onClick = {
+                                    val validPins = listOf("2026", "1234", "admin")
+                                    if (validPins.contains(adminPinInput.trim().lowercase())) {
+                                        isAdminUnlocked = true
+                                        prefs.isAdminUnlocked = true
+                                        adminPinError = null
+                                        adminPinInput = ""
+                                    } else {
+                                        adminPinError = "Incorrect PIN"
+                                    }
+                                },
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(Icons.Default.LockOpen, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text("Unlock")
+                            }
+                        }
+
+                        if (adminPinError != null) {
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = adminPinError ?: "",
+                                style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.error)
+                            )
+                        }
+                    } else {
+                        Spacer(modifier = Modifier.height(14.dp))
+                        Text(
+                            text = "1-TAP EMERGENCY PRESET BROADCASTS",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontWeight = FontWeight.ExtraBold,
+                                color = MaterialTheme.colorScheme.error,
+                                letterSpacing = 1.sp
+                            )
+                        )
+
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        // Preset 1: Heavy Rain Alert
+                        AdminPresetAlertButton(
+                            icon = Icons.Default.Thunderstorm,
+                            title = "⛈️ Heavy Rain & Flood Alert",
+                            subtitle = "Continuous downpour (>75mm), waterlogging risk. Avoid low routes.",
+                            tint = Color(0xFF0288D1),
+                            onClick = {
+                                notificationHelper.sendEmergencyAlert(
+                                    title = "Heavy Rain & Flood Advisory",
+                                    message = "Heavy rainfall (>75mm) recorded in the area. Waterlogging warning issued for low-lying zones. Avoid travel if possible."
+                                )
+                                alertStatusMessage = "🚨 Heavy Rain Alert broadcasted to Notification Tray!"
+                            }
+                        )
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        // Preset 2: Heatwave Warning
+                        AdminPresetAlertButton(
+                            icon = Icons.Default.LocalFireDepartment,
+                            title = "🔥 Extreme Heatwave Warning",
+                            subtitle = "Temperature exceeding 42°C. High dehydration risk, stay indoors.",
+                            tint = Color(0xFFD84315),
+                            onClick = {
+                                notificationHelper.sendEmergencyAlert(
+                                    title = "Extreme Heatwave Warning (42°C+)",
+                                    message = "Severe heatwave condition active. Limit direct sun exposure between 11 AM - 4 PM and maintain hydration."
+                                )
+                                alertStatusMessage = "🚨 Heatwave Warning broadcasted to Notification Tray!"
+                            }
+                        )
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        // Preset 3: Cyclone & Severe Storm
+                        AdminPresetAlertButton(
+                            icon = Icons.Default.Air,
+                            title = "🌪️ Cyclone / Severe Wind Warning",
+                            subtitle = "Wind gusts >80 km/h detected. Stay sheltered indoors.",
+                            tint = Color(0xFF455A64),
+                            onClick = {
+                                notificationHelper.sendEmergencyAlert(
+                                    title = "Severe Cyclone & Wind Gust Alert",
+                                    message = "High velocity wind gusts (>80 km/h) and heavy lightning detected. Take shelter inside sturdy buildings."
+                                )
+                                alertStatusMessage = "🚨 Cyclone Alert broadcasted to Notification Tray!"
+                            }
+                        )
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        // Preset 4: Hazardous AQI
+                        AdminPresetAlertButton(
+                            icon = Icons.Default.Warning,
+                            title = "⚡ Hazardous AQI & Smog Alert",
+                            subtitle = "AQI >300 (Severe). Wear N95 masks, avoid outdoor workouts.",
+                            tint = Color(0xFF6A1B9A),
+                            onClick = {
+                                notificationHelper.sendEmergencyAlert(
+                                    title = "Hazardous Air Quality Index Alert (AQI >300)",
+                                    message = "Severe smog and elevated particulate levels. Sensitive groups and children advised to remain indoors."
+                                )
+                                alertStatusMessage = "🚨 AQI Emergency Alert broadcasted to Notification Tray!"
+                            }
+                        )
+
+                        Spacer(modifier = Modifier.height(14.dp))
+
+                        // Custom Alert Broadcast Button
+                        Button(
+                            onClick = { showCustomAlertDialog = true },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.error
+                            ),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(Icons.Default.Send, contentDescription = null)
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = "✍️ Compose Custom Admin Alert",
+                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                            )
+                        }
                     }
                 }
             }

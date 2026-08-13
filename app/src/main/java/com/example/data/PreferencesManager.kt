@@ -26,6 +26,14 @@ class PreferencesManager(context: Context) {
         get() = prefs.getBoolean("notify_daily_tip", true)
         set(value) = prefs.edit().putBoolean("notify_daily_tip", value).apply()
 
+    var autoRefreshWeather: Boolean
+        get() = prefs.getBoolean("auto_refresh_weather", true)
+        set(value) = prefs.edit().putBoolean("auto_refresh_weather", value).apply()
+
+    var isAdminUnlocked: Boolean
+        get() = prefs.getBoolean("admin_unlocked", false)
+        set(value) = prefs.edit().putBoolean("admin_unlocked", value).apply()
+
     var notificationHour: Int
         get() = prefs.getInt("notification_hour", 8)
         set(value) = prefs.edit().putInt("notification_hour", value).apply()

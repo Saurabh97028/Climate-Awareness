@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -28,12 +29,15 @@ fun SettingsScreen(
     prefs: PreferencesManager,
     isDarkMode: Boolean,
     onDarkModeChanged: (Boolean) -> Unit,
+    autoRefreshWeather: Boolean = prefs.autoRefreshWeather,
+    onAutoRefreshWeatherChanged: ((Boolean) -> Unit)? = null,
     onNavigateToNotifications: () -> Unit,
     onNavigateToAbout: () -> Unit,
     onNavigateToPrivacy: () -> Unit,
     onResetOnboarding: () -> Unit
 ) {
     var showResetDialog by remember { mutableStateOf(false) }
+    var isAutoRefreshEnabled by remember { mutableStateOf(autoRefreshWeather) }
 
     val scrollState = rememberScrollState()
 
@@ -51,9 +55,81 @@ fun SettingsScreen(
             )
         )
         Text(
-            text = "Customize application behavior, view info, and manage notifications.",
+            text = "Customize application behavior, live data sync, and emergency notifications.",
             style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
         )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        // Live Weather Data & Background Sync Section
+        Text(
+            text = "Live Weather & Background Sync",
+            style = MaterialTheme.typography.titleSmall.copy(
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
+            )
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp)
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(
+                        modifier = Modifier.weight(1f),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Sync,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column {
+                            Text(
+                                "Auto-Refresh Live Weather",
+                                style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold)
+                            )
+                            Text(
+                                if (isAutoRefreshEnabled) "Periodic background sync active" else "Manual refresh only",
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = if (isAutoRefreshEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontWeight = if (isAutoRefreshEnabled) FontWeight.Medium else FontWeight.Normal
+                                )
+                            )
+                        }
+                    }
+
+                    Switch(
+                        checked = isAutoRefreshEnabled,
+                        onCheckedChange = { isChecked ->
+                            isAutoRefreshEnabled = isChecked
+                            prefs.autoRefreshWeather = isChecked
+                            onAutoRefreshWeatherChanged?.invoke(isChecked)
+                        }
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Text(
+                    text = if (isAutoRefreshEnabled)
+                        "Live temperature, precipitation radar, humidity, and UV satellite metrics refresh periodically in the background automatically."
+                    else
+                        "Automatic background syncing is paused to conserve network data and battery. Tap the refresh button in Home or Dashboard for on-demand updates.",
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                )
+            }
+        }
 
         Spacer(modifier = Modifier.height(20.dp))
 
@@ -183,30 +259,7 @@ fun SettingsScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
-
-        // App Version Info Footer Card
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-        ) {
-            Column(
-                modifier = Modifier
-                    .padding(16.dp)
-                    .fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    text = "Climate Awareness v1.0",
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
-                )
-                Text(
-                    text = "Final-Year B.Sc. Computer Science Project",
-                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
-                )
-            }
-        }
+        Spacer(modifier = Modifier.height(16.dp))
     }
 
     if (showResetDialog) {

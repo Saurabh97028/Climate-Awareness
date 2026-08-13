@@ -100,6 +100,7 @@ fun MainAppContent(
 ) {
     var selectedTab by remember { mutableIntStateOf(0) }
     var selectedCountry by remember { mutableStateOf(prefs.selectedCountry) }
+    var autoRefreshWeather by remember { mutableStateOf(prefs.autoRefreshWeather) }
 
     var activeMetricDetail by remember { mutableStateOf<ClimateIndicator?>(null) }
     var activeSubScreen by remember { mutableStateOf<SubScreen?>(null) }
@@ -166,6 +167,7 @@ fun MainAppContent(
                     0 -> HomeScreen(
                         repository = repository,
                         selectedCountry = selectedCountry,
+                        autoRefreshEnabled = autoRefreshWeather,
                         onCountryChanged = { c ->
                             selectedCountry = c
                             prefs.selectedCountry = c
@@ -194,6 +196,11 @@ fun MainAppContent(
                         prefs = prefs,
                         isDarkMode = isDarkMode,
                         onDarkModeChanged = onDarkModeChanged,
+                        autoRefreshWeather = autoRefreshWeather,
+                        onAutoRefreshWeatherChanged = { newEnabled ->
+                            autoRefreshWeather = newEnabled
+                            prefs.autoRefreshWeather = newEnabled
+                        },
                         onNavigateToNotifications = { activeSubScreen = SubScreen.NOTIFICATION_SETTINGS },
                         onNavigateToAbout = { activeSubScreen = SubScreen.ABOUT },
                         onNavigateToPrivacy = { activeSubScreen = SubScreen.PRIVACY },

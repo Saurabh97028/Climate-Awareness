@@ -1,6 +1,6 @@
 {
   "name": "Climate Awareness",
   "description": "An offline-first educational climate awareness Android application with interactive climate data dashboards, country comparisons, facts, green tips, and daily notifications.",
-  "requestFramePermissions": [],
+  "requestFramePermissions": ["geolocation"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

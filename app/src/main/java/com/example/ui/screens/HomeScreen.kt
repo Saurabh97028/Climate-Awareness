@@ -33,6 +33,8 @@ import com.example.ui.components.LiveMapCard
 import com.example.ui.components.MetricCard
 import com.example.ui.components.OnlineWeatherCard
 import com.example.ui.components.TipCard
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.util.Locale
 
@@ -41,6 +43,7 @@ import java.util.Locale
 fun HomeScreen(
     repository: ClimateRepository,
     selectedCountry: String,
+    autoRefreshEnabled: Boolean = true,
     onCountryChanged: (String) -> Unit,
     onNavigateToMetricDetail: (ClimateIndicator) -> Unit,
     onNavigateToTab: (Int) -> Unit,
@@ -63,8 +66,8 @@ fun HomeScreen(
 
     val coroutineScope = rememberCoroutineScope()
 
-    // Fetch Live Weather & Room DB Facts/Tips on load or country change
-    LaunchedEffect(selectedCountry) {
+    // Fetch Live Weather & Room DB Facts/Tips on load or country change, with automatic periodic background refresh
+    LaunchedEffect(selectedCountry, autoRefreshEnabled) {
         isWeatherLoading = true
         liveWeather = onlineWeatherRepository.fetchLiveWeather(selectedCountry)
         isWeatherLoading = false
@@ -72,6 +75,17 @@ fun HomeScreen(
         coroutineScope.launch {
             currentFact = repository.getRandomFactFromRoom()
             currentTip = repository.getRandomTipFromRoom()
+        }
+
+        // Automatic periodic background refresh if enabled by user in Settings
+        if (autoRefreshEnabled) {
+            while (isActive) {
+                delay(30_000L) // Background auto-refresh interval: 30 seconds
+                val refreshed = onlineWeatherRepository.fetchLiveWeather(selectedCountry)
+                if (refreshed != null) {
+                    liveWeather = refreshed
+                }
+            }
         }
     }
 
@@ -146,17 +160,6 @@ fun HomeScreen(
                     liveWeather = onlineWeatherRepository.fetchLiveWeather(selectedCountry)
                     isWeatherLoading = false
                 }
-            }
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Live Interactive Radar Map Card
-        LiveMapCard(
-            activeCountry = selectedCountry,
-            liveWeather = liveWeather,
-            onSelectRegion = { newRegion ->
-                onCountryChanged(newRegion)
             }
         )
 
@@ -284,69 +287,6 @@ fun HomeScreen(
                 modifier = Modifier.weight(1f),
                 onClick = onNavigateToNotifications
             )
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Admin Emergency Broadcaster Quick Action
-        Card(
-            onClick = onNavigateToNotifications,
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.4f)
-            )
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Campaign,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.size(24.dp)
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Column {
-                        Text(
-                            text = "Admin Emergency Alert Dispatcher",
-                            style = MaterialTheme.typography.labelLarge.copy(
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.error
-                            )
-                        )
-                        Text(
-                            text = "Broadcast Heavy Rain, Heatwave & Custom alerts directly",
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontSize = 11.sp
-                            )
-                        )
-                    }
-                }
-                Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.error
-                ) {
-                    Text(
-                        text = "OPEN",
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onError,
-                            fontSize = 11.sp
-                        ),
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                    )
-                }
-            }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
