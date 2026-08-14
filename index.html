@@ -1938,12 +1938,86 @@
             font-weight: 800;
             flex-shrink: 0;
         }
+
+        /* Animated Input & Placeholder Enhancement */
+        .animated-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 100%;
+            position: relative;
+        }
+        .animated-input-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+        .animated-input-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: rgba(46, 125, 50, 0.1);
+            padding: 1px 6px;
+            border-radius: 4px;
+            animation: pulseFade 2.5s infinite ease-in-out;
+        }
+        @keyframes pulseFade {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        .input-eye-toggle-btn {
+            position: absolute !important;
+            right: 8px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            background: none !important;
+            border: none !important;
+            font-size: 1.05rem !important;
+            cursor: pointer !important;
+            color: var(--text-muted) !important;
+            padding: 4px 6px !important;
+            width: auto !important;
+            min-width: unset !important;
+            max-width: 32px !important;
+            height: 32px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            z-index: 5 !important;
+            line-height: 1 !important;
+            margin: 0 !important;
+        }
+        .search-box:focus {
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.25);
+        }
+        .form-responsive-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 10px;
+            align-items: flex-end;
+        }
+        @media (max-width: 640px) {
+            .form-responsive-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .form-responsive-row > div > .btn-broadcast,
+            .form-responsive-row > .btn-broadcast {
+                width: 100%;
+                justify-content: center;
+                padding: 11px !important;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="top-bar">
-        <div class="brand" onclick="switchTab('home')" title="Go to Home">
-            <div class="brand-icon">
+        <div class="brand" onclick="openAdminModal()" title="Climate Awareness • Tap Logo for Admin & Emergency Console" style="cursor: pointer;">
+            <div class="brand-icon" title="Open Admin & Emergency Console">
                 <img src="/assets/climate_awareness_logo.svg" alt="Climate Awareness Logo" onerror="this.outerHTML='🌱'">
             </div>
             <span class="brand-title-text">Climate Awareness</span>
@@ -3059,95 +3133,6 @@
                 </div>
             </div>
 
-            <div class="section-title">
-                <span>🚨 Emergency Notification Dispatcher (Admin Only)</span>
-            </div>
-
-            <!-- Admin Gate Container -->
-            <div id="adminGateContainer">
-                <!-- Locked View for General Users -->
-                <div id="adminLockedView" class="info-box" style="margin-bottom: 16px; border-left: 4px solid #C62828;">
-                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
-                        <div style="background: rgba(198,40,40,0.15); color: #C62828; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;">
-                            🔒
-                        </div>
-                        <div>
-                            <strong style="color: var(--text-main); font-size: 0.95rem; display: block;">Restricted Admin Dispatcher</strong>
-                            <div style="font-size: 0.75rem; color: var(--text-muted);">PIN Authentication Required</div>
-                        </div>
-                    </div>
-                    <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 12px;">
-                        Emergency broadcast triggers, flood warning alerts, and heatwave siren dispatches are protected. Enter the Admin PIN to unlock the console.
-                    </p>
-                    <div style="display: flex; gap: 8px; align-items: center;">
-                        <input type="password" id="adminPinInput" class="search-box" style="margin: 0; padding: 8px 12px; font-size: 0.85rem; flex: 1;" placeholder="Enter Admin PIN">
-                        <button onclick="verifyAdminPin()" class="btn-broadcast" style="padding: 9px 16px; font-size: 0.82rem; white-space: nowrap;">
-                            🔓 Unlock Console
-                        </button>
-                    </div>
-                    <div id="adminPinError" style="color: #C62828; font-size: 0.75rem; font-weight: 700; margin-top: 6px; display: none;"></div>
-                </div>
-
-                <!-- Unlocked View (Only for Verified Admin) -->
-                <div id="adminUnlockedView" class="info-box" style="margin-bottom: 16px; border-left: 4px solid #2E7D32; display: none;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; background: rgba(46,125,50,0.08); border: 1px solid rgba(46,125,50,0.2); border-radius: 10px; padding: 8px 12px;">
-                        <div style="display: flex; align-items: center; gap: 8px;">
-                            <span style="font-size: 1.1rem;">🛡️</span>
-                            <div>
-                                <strong style="color: #2E7D32; font-size: 0.88rem; display: block;">Authorized Administrator Console</strong>
-                                <div style="font-size: 0.72rem; color: var(--text-muted);">Emergency Dispatch Access Active</div>
-                            </div>
-                        </div>
-                        <button onclick="lockAdminPanel()" style="background: var(--surface); border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: var(--text-main);">
-                            🔒 Lock Panel
-                        </button>
-                    </div>
-
-                    <div class="info-header">
-                        <div>
-                            <strong style="color: #C62828; font-size: 0.92rem;">Live Broadcast Dispatch Console</strong>
-                            <div style="font-size: 0.75rem; color: var(--text-muted);">Send test disaster management warnings</div>
-                        </div>
-                    </div>
-
-                    <div style="margin-top: 10px;">
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
-                            <div class="alert-preset-card" onclick="triggerAdminAlert('Heavy Rain & Flood Advisory', 'Continuous downpour (>75mm) recorded. Risk of waterlogging in low-lying roads. Avoid unnecessary travel.', 'CRITICAL')">
-                                <div>
-                                    <strong style="font-size: 0.85rem;">⛈️ Flood Warning</strong>
-                                    <div style="font-size: 0.7rem; color: var(--text-muted);">Precip >75mm</div>
-                                </div>
-                                <span style="background: rgba(198,40,40,0.15); color: #C62828; padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;">DISPATCH</span>
-                            </div>
-                            <div class="alert-preset-card" onclick="triggerAdminAlert('Extreme Heatwave Warning', 'Ambient temperatures exceeding 42°C. High dehydration risk. Stay indoors between 11 AM - 4 PM.', 'WARNING')">
-                                <div>
-                                    <strong style="font-size: 0.85rem;">🔥 Heatwave Warning</strong>
-                                    <div style="font-size: 0.7rem; color: var(--text-muted);">Temp >42°C</div>
-                                </div>
-                                <span style="background: rgba(216,67,21,0.15); color: #D84315; padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;">DISPATCH</span>
-                            </div>
-                        </div>
-
-                        <div style="margin-top: 14px;">
-                            <label style="font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 4px;">Custom Emergency Message:</label>
-                            <input type="text" id="settingsCustomTitle" class="search-box" style="margin-bottom: 8px; padding: 10px 14px;" placeholder="Alert Title (e.g. Flash Flood Alert in South Zone)">
-                            <textarea id="settingsCustomMsg" class="search-box" style="margin-bottom: 10px; height: 70px; resize: none; padding: 10px 14px;" placeholder="Detailed alert advisory for citizens..."></textarea>
-                            <button class="btn-broadcast" onclick="sendSettingsCustomAlert()" style="width: 100%; justify-content: center; padding: 12px;">
-                                🚀 Broadcast Urgent Alert to All Channels
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Alert History List -->
-                    <div style="margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px;">
-                        <div style="font-size: 0.78rem; font-weight: 800; color: var(--text-muted); margin-bottom: 8px;">RECENT EMERGENCY BROADCASTS:</div>
-                        <div id="alertHistoryList" style="display: flex; flex-direction: column; gap: 6px; font-size: 0.75rem;">
-                            <div style="color: var(--text-muted); font-style: italic;">No emergency alerts broadcasted in this session yet.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <!-- App About & Official Badge Card -->
             <div class="info-box" style="margin-top: 20px; text-align: center; padding: 20px 16px; border-radius: 16px;">
                 <div style="width: 72px; height: 72px; margin: 0 auto 12px; border-radius: 16px; overflow: hidden; border: 2.5px solid #FFD54F; box-shadow: 0 4px 16px rgba(27,94,32,0.3); background: #1B5E20;">
@@ -3162,6 +3147,254 @@
                     <span style="background: var(--surface); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px;">v2.5 Release</span>
                     <span style="background: var(--surface); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px;">🛰️ Live Doppler Radar</span>
                     <span style="background: var(--surface); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px;">🛡️ 24/7 AI Safety</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin & Emergency Dispatch Console Modal (Triggered by App Logo) -->
+    <div id="adminModal" class="permission-modal-backdrop" style="display: none;" onclick="if(event.target===this) closeAdminModal()">
+        <div class="permission-modal-card" style="max-width: 620px; padding: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 38px; height: 38px; border-radius: 10px; overflow: hidden; border: 2px solid #FFD54F; background: #1B5E20; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <img src="/assets/climate_awareness_logo.svg" alt="Admin Logo" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.outerHTML='🛡️'">
+                    </div>
+                    <div>
+                        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--text-main); margin: 0;">
+                            Emergency Dispatch & Admin Console
+                        </h3>
+                        <div style="font-size: 0.72rem; color: var(--text-muted);">Encrypted Security & Civil Emergency Broadcast Transmitter</div>
+                    </div>
+                </div>
+                <button onclick="closeAdminModal()" style="background: transparent; border: none; font-size: 1.3rem; color: var(--text-muted); cursor: pointer; padding: 2px 8px; line-height: 1;" title="Close Admin Console">✕</button>
+            </div>
+
+            <!-- Admin Gate Container -->
+            <div id="adminGateContainer">
+                <!-- Locked View for General Users -->
+                <div id="adminLockedView" class="info-box" style="margin-bottom: 0; border-left: 4px solid #C62828;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="background: rgba(198,40,40,0.15); color: #C62828; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;">
+                                🔒
+                            </div>
+                            <div>
+                                <strong style="color: var(--text-main); font-size: 0.95rem; display: block;">Restricted Admin Dispatcher</strong>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">Encrypted Security Authentication</div>
+                            </div>
+                        </div>
+                        <span style="font-size: 0.72rem; color: #C62828; font-weight: 800; background: rgba(198,40,40,0.1); padding: 3px 8px; border-radius: 6px;">PRIVATE ACCESS</span>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 12px;">
+                        Emergency broadcast triggers, disaster sirens, and civil warning transmissions are strictly protected. Enter your secure Admin PIN to unlock the dispatch console.
+                    </p>
+                    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                        <div style="position: relative; flex: 1; min-width: 170px;">
+                            <input type="password" id="adminPinInput" class="search-box" style="margin: 0; width: 100%; box-sizing: border-box; padding: 10px 42px 10px 14px; font-size: 0.9rem; letter-spacing: 2px;" placeholder="Enter Secure Admin PIN" onkeydown="if(event.key==='Enter') verifyAdminPin()">
+                            <button type="button" class="input-eye-toggle-btn" onclick="toggleAdminPinVisibility()" title="Toggle PIN visibility">👁️</button>
+                        </div>
+                        <button onclick="verifyAdminPin()" id="btnUnlockAdmin" class="btn-broadcast" style="padding: 10px 18px; font-size: 0.82rem; white-space: nowrap;">
+                            🔓 Unlock Console
+                        </button>
+                    </div>
+                    <div id="adminPinError" style="color: #C62828; font-size: 0.76rem; font-weight: 700; margin-top: 8px; display: none;"></div>
+                </div>
+
+                <!-- Unlocked View (Only for Verified Admin) -->
+                <div id="adminUnlockedView" class="info-box" style="margin-bottom: 0; border-left: 4px solid #2E7D32; display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; background: rgba(46,125,50,0.08); border: 1px solid rgba(46,125,50,0.2); border-radius: 10px; padding: 8px 12px; flex-wrap: wrap; gap: 8px;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span style="font-size: 1.1rem;">🛡️</span>
+                            <div>
+                                <strong id="adminConsoleHeading" style="color: #2E7D32; font-size: 0.88rem; display: block;">Authorized Administrator Console</strong>
+                                <div id="adminConsoleSub" style="font-size: 0.72rem; color: var(--text-muted);">Emergency Dispatch Access Active (Auto-locks on idle)</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                            <button onclick="toggleManageAdminsSection()" class="refresh-btn" style="padding: 4px 10px; font-size: 0.74rem; background: rgba(2, 136, 209, 0.1); color: #0288D1; border: 1px solid rgba(2, 136, 209, 0.25);">
+                                👥 Add / Manage Admins
+                            </button>
+                            <button onclick="toggleChangePinSection()" class="refresh-btn" style="padding: 4px 10px; font-size: 0.74rem;">
+                                🔑 Change Master PIN
+                            </button>
+                            <button onclick="lockAdminPanel()" style="background: var(--surface); border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: #C62828;">
+                                🔒 Lock Panel
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Manage & Add Admins Sub-Panel -->
+                    <div id="adminManageAdminsBox" style="display: none; background: var(--background); border: 1.5px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <strong style="font-size: 0.86rem; color: var(--text-main); display: flex; align-items: center; gap: 6px;">
+                                <span>👥</span> Administrator Accounts & Privileges
+                            </strong>
+                            <span style="font-size: 0.7rem; color: #2E7D32; font-weight: 700; background: rgba(46,125,50,0.1); padding: 2px 8px; border-radius: 6px;">
+                                MULTI-ADMIN ENABLED
+                            </span>
+                        </div>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
+                            Add trusted co-administrators or emergency response officers with their unique secure PINs. Each added admin can unlock the console and dispatch emergency alerts.
+                        </p>
+
+                        <!-- Add New Admin Form -->
+                        <div style="background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
+                                <div style="font-size: 0.82rem; font-weight: 800; color: var(--text-main);">➕ Register New Administrator</div>
+                                <span class="animated-input-badge">✨ Dynamic Animated Input</span>
+                            </div>
+                            
+                            <div class="form-responsive-row">
+                                <div class="animated-input-group">
+                                    <label for="newAdminNameInput" class="animated-input-label">
+                                        <span>👤 Admin Name / Role</span>
+                                        <span id="newAdminNameHint" style="color: var(--primary); font-size: 0.68rem; font-weight: 600;">e.g. Co-Admin</span>
+                                    </label>
+                                    <input type="text" id="newAdminNameInput" class="search-box" style="margin: 0; width: 100%; box-sizing: border-box; padding: 10px 12px; font-size: 0.84rem;" placeholder="Admin Name / Role (e.g. Co-Admin)">
+                                </div>
+                                <div class="animated-input-group">
+                                    <label for="newAdminPinInput" class="animated-input-label">
+                                        <span>🔑 Secret PIN (min 4 chars)</span>
+                                        <span id="newAdminPinHint" style="color: #0288D1; font-size: 0.68rem; font-weight: 600;">4+ chars</span>
+                                    </label>
+                                    <div style="position: relative; width: 100%; display: flex; align-items: center;">
+                                        <input type="password" id="newAdminPinInput" class="search-box" style="margin: 0; width: 100%; box-sizing: border-box; padding: 10px 42px 10px 12px; font-size: 0.84rem;" placeholder="Admin PIN (min 4 chars)">
+                                        <button type="button" class="input-eye-toggle-btn" onclick="const inp=document.getElementById('newAdminPinInput'); if(inp) inp.type=inp.type==='password'?'text':'password';" title="Toggle PIN visibility">👁️</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <button class="btn-broadcast" onclick="addNewAdminAccount()" style="padding: 10px 16px; font-size: 0.82rem; white-space: nowrap; height: 42px; display: flex; align-items: center; justify-content: center; gap: 4px;">
+                                        ➕ Add Admin
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="addAdminMsg" style="font-size: 0.74rem; font-weight: 700; margin-top: 8px; display: none;"></div>
+                        </div>
+
+                        <!-- Active Admins List -->
+                        <div>
+                            <div style="font-size: 0.76rem; font-weight: 800; color: var(--text-muted); margin-bottom: 6px;">AUTHORIZED ADMINISTRATORS LIST:</div>
+                            <div id="adminAccountsList" style="display: flex; flex-direction: column; gap: 6px;">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Change PIN Sub-Panel -->
+                    <div id="adminChangePinBox" style="display: none; background: var(--background); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 14px;">
+                        <strong style="font-size: 0.82rem; color: var(--text-main); display: block; margin-bottom: 6px;">🔑 Set New Master Admin PIN</strong>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                            <div style="position: relative; flex: 1; min-width: 160px; display: flex; align-items: center;">
+                                <input type="password" id="adminNewPinInput" class="search-box" style="margin: 0; width: 100%; box-sizing: border-box; padding: 8px 40px 8px 12px; font-size: 0.82rem;" placeholder="New PIN / Password (min 4 chars)">
+                                <button type="button" class="input-eye-toggle-btn" onclick="const inp=document.getElementById('adminNewPinInput'); if(inp) inp.type=inp.type==='password'?'text':'password';" title="Toggle PIN visibility">👁️</button>
+                            </div>
+                            <button class="btn-broadcast" onclick="saveNewAdminPin()" style="padding: 8px 14px; font-size: 0.78rem; white-space: nowrap;">
+                                💾 Save New PIN
+                            </button>
+                        </div>
+                        <div id="changePinMsg" style="font-size: 0.74rem; font-weight: 700; margin-top: 6px; display: none;"></div>
+                    </div>
+
+                    <div class="info-header" style="margin-bottom: 10px;">
+                        <div>
+                            <strong style="color: #C62828; font-size: 0.92rem;">🚨 Live Multi-Disaster Dispatch Presets</strong>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">1-Tap instant civil emergency broadcast to all devices & sirens</div>
+                        </div>
+                    </div>
+
+                    <!-- 8 Rich Disaster Alert Presets -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin-bottom: 14px;">
+                        <!-- 1. Flash Flood -->
+                        <div class="alert-preset-card" onclick="triggerAdminAlert('Flash Flood & Waterlogging Warning', 'Continuous extreme downpour (>75mm) recorded. Risk of flash floods & submerged roads. Avoid travel & move to higher floors.', 'CRITICAL')">
+                            <div>
+                                <strong style="font-size: 0.84rem;">⛈️ Flash Flood Warning</strong>
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">Precip >75mm • Inundation</div>
+                            </div>
+                            <span style="background: rgba(198,40,40,0.15); color: #C62828; padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;">DISPATCH</span>
+                        </div>
+
+                        <!-- 2. Extreme Heatwave -->
+                        <div class="alert-preset-card" onclick="triggerAdminAlert('Extreme 44°C+ Heatwave & Sunstroke Advisory', 'Ambient temperatures exceeding 43°C with severe dehydration risk. Avoid direct sun exposure between 11 AM - 4 PM. Drink ORS & water.', 'CRITICAL')">
+                            <div>
+                                <strong style="font-size: 0.84rem;">🔥 Extreme Heatwave</strong>
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">Temp >43°C • Sunstroke Risk</div>
+                            </div>
+                            <span style="background: rgba(216,67,21,0.15); color: #D84315; padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;">DISPATCH</span>
+                        </div>
+
+                        <!-- 3. Severe Cyclone -->
+                        <div class="alert-preset-card" onclick="triggerAdminAlert('Severe Cyclone & Gale Winds Warning', 'Category 2+ cyclonic system approaching landfall. Gusts exceeding 110 km/h. Secure windows, keep battery backups & stay indoors.', 'CRITICAL')">
+                            <div>
+                                <strong style="font-size: 0.84rem;">🌪️ Cyclone & Gale Storm</strong>
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">Wind >110 km/h • High Alert</div>
+                            </div>
+                            <span style="background: rgba(198,40,40,0.15); color: #C62828; padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;">DISPATCH</span>
+                        </div>
+
+                        <!-- 4. Severe Thunderstorm & Lightning -->
+                        <div class="alert-preset-card" onclick="triggerAdminAlert('Severe Thunderstorm & Lightning Red Alert', 'Intense convective thunderstorm with frequent cloud-to-ground lightning strikes detected. Do NOT take shelter under trees. Seek concrete buildings.', 'CRITICAL')">
+                            <div>
+                                <strong style="font-size: 0.84rem;">⚡ Lightning & Thunderstorm</strong>
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">High Strike Density Alert</div>
+                            </div>
+                            <span style="background: rgba(245,124,0,0.15); color: #E65100; padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;">DISPATCH</span>
+                        </div>
+
+                        <!-- 5. Hazardous Air Quality (AQI 450+) -->
+                        <div class="alert-preset-card" onclick="triggerAdminAlert('Hazardous Air Pollution (AQI 450+ Toxic Smog)', 'Air Quality Index reached severe hazardous threshold. PM2.5 levels extremely elevated. Wear N95 masks, seal windows and avoid outdoor activities.', 'CRITICAL')">
+                            <div>
+                                <strong style="font-size: 0.84rem;">💨 AQI 450+ Toxic Smog</strong>
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">Severe Respiratory Hazard</div>
+                            </div>
+                            <span style="background: rgba(156,39,176,0.15); color: #7B1FA2; padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;">DISPATCH</span>
+                        </div>
+
+                        <!-- 6. Coastal Tsunami & Storm Surge -->
+                        <div class="alert-preset-card" onclick="triggerAdminAlert('Coastal Surge & Tsunami Watch Advisory', 'Abnormal high tidal surges and sea swell warning along coastline. Fishermen advised not to venture into deep sea. Coastal residents stay alert.', 'CRITICAL')">
+                            <div>
+                                <strong style="font-size: 0.84rem;">🌊 Coastal Surge & Tsunami</strong>
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">Tidal Surge • Coastal Watch</div>
+                            </div>
+                            <span style="background: rgba(2,136,209,0.15); color: #0288D1; padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;">DISPATCH</span>
+                        </div>
+
+                        <!-- 7. Forest Wildfire & Heavy Smoke -->
+                        <div class="alert-preset-card" onclick="triggerAdminAlert('Wildfire & Heavy Smoke Evacuation Notice', 'Active brush and forest fire spreading rapidly in region. Heavy particulate smoke reduces air safety. Prepare 72-hour Go-Bag and await evacuation orders.', 'CRITICAL')">
+                            <div>
+                                <strong style="font-size: 0.84rem;">🌲 Wildfire & Dense Smoke</strong>
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">Brushfire • Evacuate Watch</div>
+                            </div>
+                            <span style="background: rgba(230,81,0,0.15); color: #E65100; padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;">DISPATCH</span>
+                        </div>
+
+                        <!-- 8. Severe Cold Wave & Dense Fog -->
+                        <div class="alert-preset-card" onclick="triggerAdminAlert('Severe Cold Wave & Dense Fog Zero-Visibility', 'Extreme drop in minimum temperatures with dense zero-visibility fog (<50m). Transport and road disruption. Use low-beam fog lights & keep warm.', 'WARNING')">
+                            <div>
+                                <strong style="font-size: 0.84rem;">❄️ Cold Wave & Dense Fog</strong>
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">Visibility <50m • Hypothermia</div>
+                            </div>
+                            <span style="background: rgba(69,90,100,0.15); color: #37474F; padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;">DISPATCH</span>
+                        </div>
+                    </div>
+
+                    <!-- Custom Alert Dispatch Form -->
+                    <div style="background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 10px;">
+                        <strong style="font-size: 0.86rem; color: var(--text-main); display: block; margin-bottom: 8px;">✍️ Custom Civil Emergency Dispatch:</strong>
+                        <input type="text" id="settingsCustomTitle" class="search-box" style="margin-bottom: 8px; padding: 10px 14px;" placeholder="Alert Title (e.g. Flash Flood Alert in South Zone)">
+                        <textarea id="settingsCustomMsg" class="search-box" style="margin-bottom: 10px; height: 70px; resize: none; padding: 10px 14px;" placeholder="Detailed civil protection advisory for citizens..."></textarea>
+                        <button class="btn-broadcast" onclick="sendSettingsCustomAlert()" style="width: 100%; justify-content: center; padding: 12px; font-weight: 800;">
+                            🚀 Broadcast Urgent Alert to All Channels
+                        </button>
+                    </div>
+
+                    <!-- Alert History List -->
+                    <div style="margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px;">
+                        <div style="font-size: 0.78rem; font-weight: 800; color: var(--text-muted); margin-bottom: 8px;">RECENT EMERGENCY BROADCASTS:</div>
+                        <div id="alertHistoryList" style="display: flex; flex-direction: column; gap: 6px; font-size: 0.75rem;">
+                            <div style="color: var(--text-muted); font-style: italic;">No emergency alerts broadcasted in this session yet.</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -7896,38 +8129,343 @@
             }, 9000);
         }
 
-        // Admin Security Gate Engine
-        const VALID_ADMIN_PINS = ['2026', '1234', 'admin'];
+        // Cryptographically Secure Admin Authentication Engine (Zero Plaintext Passwords)
+        const ADMIN_SALT_DEFAULT = "cl!mat3_s3cur3_s4lt_2026";
+        // SHA-256 pre-computed salted hash for initial administrative access
+        const INITIAL_MASTER_HASH = "8e476dcb4c125abed5dd101dc92c80615ee30973855432fd49babe3d820892d2";
 
-        function verifyAdminPin() {
+        let failedAdminAttempts = 0;
+        let adminLockoutUntil = 0;
+        let adminSessionInactivityTimer = null;
+
+        async function computeCryptoHash(text, salt) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(text + salt);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function toggleAdminPinVisibility() {
             const input = document.getElementById('adminPinInput');
-            const pin = input ? input.value.trim() : '';
-            const errEl = document.getElementById('adminPinError');
-            
-            if (VALID_ADMIN_PINS.includes(pin.toLowerCase())) {
-                if (errEl) errEl.style.display = 'none';
-                localStorage.setItem('climate_admin_unlocked', 'true');
-                showAdminUnlockedState(true);
-            } else {
-                if (errEl) {
-                    errEl.innerText = '❌ Incorrect PIN. Authorization rejected.';
-                    errEl.style.display = 'block';
+            if (input) {
+                input.type = input.type === 'password' ? 'text' : 'password';
+            }
+        }
+
+        function toggleChangePinSection() {
+            const box = document.getElementById('adminChangePinBox');
+            const manageBox = document.getElementById('adminManageAdminsBox');
+            if (box) {
+                const isHidden = box.style.display === 'none';
+                box.style.display = isHidden ? 'block' : 'none';
+                if (isHidden && manageBox) manageBox.style.display = 'none';
+            }
+        }
+
+        function getCustomAdmins() {
+            try {
+                const raw = localStorage.getItem('climate_sub_admins');
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function toggleManageAdminsSection() {
+            const box = document.getElementById('adminManageAdminsBox');
+            const pinBox = document.getElementById('adminChangePinBox');
+            if (box) {
+                const isHidden = box.style.display === 'none';
+                box.style.display = isHidden ? 'block' : 'none';
+                if (isHidden) {
+                    if (pinBox) pinBox.style.display = 'none';
+                    renderAdminAccountsList();
                 }
             }
         }
 
+        function renderAdminAccountsList() {
+            const listEl = document.getElementById('adminAccountsList');
+            if (!listEl) return;
+
+            const customAdmins = getCustomAdmins();
+            const hasCustomMaster = !!localStorage.getItem('climate_admin_pinhash');
+
+            let html = `
+                <div style="display: flex; justify-content: space-between; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; gap: 8px; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 1.1rem;">👑</span>
+                        <div>
+                            <strong style="font-size: 0.82rem; color: var(--text-main); display: block;">Primary Root Admin (Master Key)</strong>
+                            <div style="font-size: 0.7rem; color: var(--text-muted);">${hasCustomMaster ? 'Custom Master PIN Active' : 'Default Master Key Active'} • Permanent Super Admin</div>
+                        </div>
+                    </div>
+                    <span style="background: rgba(46, 125, 50, 0.12); color: #2E7D32; font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 4px;">ROOT MASTER</span>
+                </div>
+            `;
+
+            if (customAdmins.length === 0) {
+                html += `
+                    <div style="font-size: 0.74rem; color: var(--text-muted); font-style: italic; padding: 8px 4px; text-align: center; background: var(--surface); border: 1px dashed var(--border); border-radius: 8px;">
+                        No secondary administrators registered yet. Use the registration form above to add co-admins.
+                    </div>
+                `;
+            } else {
+                customAdmins.forEach(adm => {
+                    const safeName = String(adm.name || 'Admin').replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                    const dateStr = adm.createdAt ? new Date(adm.createdAt).toLocaleDateString() : 'Active';
+                    html += `
+                        <div style="display: flex; justify-content: space-between; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; gap: 8px; flex-wrap: wrap;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-size: 1.1rem;">🛡️</span>
+                                <div>
+                                    <strong style="font-size: 0.82rem; color: var(--text-main); display: block;">${safeName}</strong>
+                                    <div style="font-size: 0.7rem; color: var(--text-muted);">Added: ${dateStr} • Full Emergency Dispatch Access</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <span style="background: rgba(2, 136, 209, 0.12); color: #0288D1; font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 4px;">CO-ADMIN</span>
+                                <button onclick="deleteCustomAdmin('${adm.id}')" style="background: rgba(198,40,40,0.1); border: 1px solid rgba(198,40,40,0.25); color: #C62828; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer;" title="Revoke Admin Access">
+                                    🗑️ Remove
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            listEl.innerHTML = html;
+        }
+
+        async function addNewAdminAccount() {
+            const nameInput = document.getElementById('newAdminNameInput');
+            const pinInput = document.getElementById('newAdminPinInput');
+            const msg = document.getElementById('addAdminMsg');
+            if (!nameInput || !pinInput || !msg) return;
+
+            const name = nameInput.value.trim();
+            const pin = pinInput.value.trim();
+
+            if (!name) {
+                msg.innerText = "❌ Please enter Admin Name or Role title.";
+                msg.style.color = "#C62828";
+                msg.style.display = "block";
+                return;
+            }
+
+            if (pin.length < 4) {
+                msg.innerText = "❌ Admin PIN must be at least 4 characters.";
+                msg.style.color = "#C62828";
+                msg.style.display = "block";
+                return;
+            }
+
+            try {
+                const uniqueSalt = 'salt_sub_' + Math.random().toString(36).substring(2, 12) + '_' + Date.now();
+                const pinHash = await computeCryptoHash(pin, uniqueSalt);
+
+                const currentAdmins = getCustomAdmins();
+                const newAdmin = {
+                    id: 'adm_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+                    name: name,
+                    pinHash: pinHash,
+                    salt: uniqueSalt,
+                    createdAt: new Date().toISOString()
+                };
+
+                currentAdmins.push(newAdmin);
+                localStorage.setItem('climate_sub_admins', JSON.stringify(currentAdmins));
+
+                nameInput.value = "";
+                pinInput.value = "";
+
+                msg.innerText = `✅ Administrator "${name}" registered successfully with SHA-256 encryption!`;
+                msg.style.color = "#2E7D32";
+                msg.style.display = "block";
+
+                renderAdminAccountsList();
+
+                setTimeout(() => {
+                    if (msg) msg.style.display = "none";
+                }, 3000);
+            } catch (err) {
+                msg.innerText = "❌ Failed to register new admin: " + err.message;
+                msg.style.color = "#C62828";
+                msg.style.display = "block";
+            }
+        }
+
+        function deleteCustomAdmin(adminId) {
+            let currentAdmins = getCustomAdmins();
+            const target = currentAdmins.find(a => a.id === adminId);
+            const name = target ? target.name : 'this admin';
+            
+            if (!confirm(`Are you sure you want to remove administrator access for "${name}"?`)) return;
+            
+            currentAdmins = currentAdmins.filter(a => a.id !== adminId);
+            localStorage.setItem('climate_sub_admins', JSON.stringify(currentAdmins));
+            renderAdminAccountsList();
+        }
+
+        async function saveNewAdminPin() {
+            const input = document.getElementById('adminNewPinInput');
+            const msg = document.getElementById('changePinMsg');
+            if (!input || !msg) return;
+
+            const newPin = input.value.trim();
+            if (newPin.length < 4) {
+                msg.innerText = "❌ PIN must be at least 4 characters long.";
+                msg.style.color = "#C62828";
+                msg.style.display = "block";
+                return;
+            }
+
+            try {
+                const uniqueSalt = 'salt_' + Math.random().toString(36).substring(2, 12) + '_' + Date.now();
+                const newHash = await computeCryptoHash(newPin, uniqueSalt);
+                localStorage.setItem('climate_admin_pinhash', newHash);
+                localStorage.setItem('climate_admin_salt', uniqueSalt);
+
+                msg.innerText = "✅ New Master Admin PIN saved securely with SHA-256 encryption!";
+                msg.style.color = "#2E7D32";
+                msg.style.display = "block";
+                input.value = "";
+
+                setTimeout(() => {
+                    toggleChangePinSection();
+                    msg.style.display = "none";
+                }, 2500);
+            } catch (err) {
+                msg.innerText = "❌ Failed to save new PIN securely: " + err.message;
+                msg.style.color = "#C62828";
+                msg.style.display = "block";
+            }
+        }
+
+        async function verifyAdminPin() {
+            const now = Date.now();
+            const errEl = document.getElementById('adminPinError');
+            const unlockBtn = document.getElementById('btnUnlockAdmin');
+
+            if (now < adminLockoutUntil) {
+                const remainingSec = Math.ceil((adminLockoutUntil - now) / 1000);
+                if (errEl) {
+                    errEl.innerText = `🛑 Too many failed attempts. Security lockout active. Try again in ${remainingSec}s.`;
+                    errEl.style.display = 'block';
+                }
+                return;
+            }
+
+            const input = document.getElementById('adminPinInput');
+            const pin = input ? input.value.trim() : '';
+
+            if (!pin) {
+                if (errEl) {
+                    errEl.innerText = '❌ Please enter the Admin PIN.';
+                    errEl.style.display = 'block';
+                }
+                return;
+            }
+
+            if (unlockBtn) unlockBtn.innerText = 'Authenticating...';
+
+            try {
+                const storedHash = localStorage.getItem('climate_admin_pinhash');
+                const storedSalt = localStorage.getItem('climate_admin_salt') || ADMIN_SALT_DEFAULT;
+
+                let isValid = false;
+                let authedName = "Root Master Admin";
+
+                // 1. Check Root Master Admin credentials
+                if (storedHash) {
+                    const testHash = await computeCryptoHash(pin, storedSalt);
+                    if (testHash === storedHash) isValid = true;
+                } else {
+                    const testHash = await computeCryptoHash(pin, ADMIN_SALT_DEFAULT);
+                    if (testHash === INITIAL_MASTER_HASH) isValid = true;
+                }
+
+                // 2. If not root master, check registered co-admins
+                if (!isValid) {
+                    const customAdmins = getCustomAdmins();
+                    for (const adm of customAdmins) {
+                        const testHash = await computeCryptoHash(pin, adm.salt);
+                        if (testHash === adm.pinHash) {
+                            isValid = true;
+                            authedName = adm.name;
+                            break;
+                        }
+                    }
+                }
+
+                if (isValid) {
+                    failedAdminAttempts = 0;
+                    if (errEl) errEl.style.display = 'none';
+                    if (input) input.value = '';
+                    sessionStorage.setItem('climate_admin_session', JSON.stringify({ active: true, name: authedName, time: Date.now() }));
+                    showAdminUnlockedState(true);
+                    renderAdminAccountsList();
+                    resetAdminInactivityTimer();
+                } else {
+                    failedAdminAttempts++;
+                    if (failedAdminAttempts >= 5) {
+                        adminLockoutUntil = Date.now() + 180000; // 3 minutes lockout
+                        if (errEl) {
+                            errEl.innerText = '🛑 5 incorrect attempts recorded! Brute-force protection activated. Locked for 3 minutes.';
+                            errEl.style.display = 'block';
+                        }
+                    } else {
+                        const left = 5 - failedAdminAttempts;
+                        if (errEl) {
+                            errEl.innerText = `❌ Incorrect Security PIN. Authorization rejected. (${left} attempts remaining)`;
+                            errEl.style.display = 'block';
+                        }
+                    }
+                }
+            } catch (err) {
+                console.warn("Security auth notice:", err);
+                if (errEl) {
+                    errEl.innerText = '❌ Authentication error. Please try again.';
+                    errEl.style.display = 'block';
+                }
+            } finally {
+                if (unlockBtn) unlockBtn.innerText = '🔓 Unlock Console';
+            }
+        }
+
+        function resetAdminInactivityTimer() {
+            if (adminSessionInactivityTimer) clearTimeout(adminSessionInactivityTimer);
+            // Auto lock after 15 minutes of inactivity for security
+            adminSessionInactivityTimer = setTimeout(() => {
+                lockAdminPanel();
+            }, 15 * 60 * 1000);
+        }
+
         function lockAdminPanel() {
+            sessionStorage.removeItem('climate_admin_session');
             localStorage.removeItem('climate_admin_unlocked');
+            if (adminSessionInactivityTimer) clearTimeout(adminSessionInactivityTimer);
             showAdminUnlockedState(false);
         }
 
         function showAdminUnlockedState(isUnlocked) {
             const lockedView = document.getElementById('adminLockedView');
             const unlockedView = document.getElementById('adminUnlockedView');
+            const adminSub = document.getElementById('adminConsoleSub');
             if (lockedView && unlockedView) {
                 if (isUnlocked) {
                     lockedView.style.display = 'none';
                     unlockedView.style.display = 'block';
+                    try {
+                        const raw = sessionStorage.getItem('climate_admin_session');
+                        if (raw && adminSub) {
+                            const sess = JSON.parse(raw);
+                            if (sess && sess.name) {
+                                adminSub.innerText = `Active: ${sess.name} • Emergency Dispatch Active`;
+                            }
+                        }
+                    } catch (e) {}
                 } else {
                     lockedView.style.display = 'block';
                     unlockedView.style.display = 'none';
@@ -7935,9 +8473,229 @@
             }
         }
 
+        function openAdminModal() {
+            const modal = document.getElementById('adminModal');
+            if (modal) {
+                modal.style.display = 'flex';
+                const sessionActive = sessionStorage.getItem('climate_admin_session');
+                showAdminUnlockedState(!!sessionActive);
+                if (sessionActive) {
+                    resetAdminInactivityTimer();
+                } else {
+                    setTimeout(() => {
+                        const pinInput = document.getElementById('adminPinInput');
+                        if (pinInput) pinInput.focus();
+                    }, 120);
+                }
+            }
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('adminModal');
+            if (modal) modal.style.display = 'none';
+        }
+
         function initAdminPanel() {
-            const isUnlocked = localStorage.getItem('climate_admin_unlocked') === 'true';
-            showAdminUnlockedState(isUnlocked);
+            const sessionActive = sessionStorage.getItem('climate_admin_session');
+            showAdminUnlockedState(!!sessionActive);
+            if (sessionActive) resetAdminInactivityTimer();
+        }
+
+        /* Universal Dynamic Animated Placeholder Engine */
+        const animatedPlaceholderControllers = [];
+
+        function initUniversalAnimatedPlaceholders() {
+            // Stop any existing intervals
+            animatedPlaceholderControllers.forEach(ctrl => ctrl.stop());
+            animatedPlaceholderControllers.length = 0;
+
+            const config = [
+                {
+                    id: 'newAdminNameInput',
+                    hintId: 'newAdminNameHint',
+                    phrases: [
+                        "Admin Name / Role (e.g. Co-Admin)",
+                        "e.g. Disaster Relief Officer",
+                        "e.g. Emergency Response Lead",
+                        "e.g. Regional Safety Manager",
+                        "e.g. Senior Meteorologist"
+                    ]
+                },
+                {
+                    id: 'newAdminPinInput',
+                    hintId: 'newAdminPinHint',
+                    phrases: [
+                        "Admin PIN (min 4 chars)",
+                        "e.g. 4 to 8 digit secure PIN",
+                        "e.g. Strong secret passcode",
+                        "e.g. Encrypted authorization key"
+                    ]
+                },
+                {
+                    id: 'adminPinInput',
+                    phrases: [
+                        "Enter Secure Admin PIN...",
+                        "Enter Master or Co-Admin Key...",
+                        "Encrypted PIN Authentication..."
+                    ]
+                },
+                {
+                    id: 'adminNewPinInput',
+                    phrases: [
+                        "New PIN / Password (min 4 chars)...",
+                        "Enter new master security key...",
+                        "e.g. 6-digit cryptographic PIN..."
+                    ]
+                },
+                {
+                    id: 'settingsCustomTitle',
+                    phrases: [
+                        "Alert Title (e.g. Flash Flood Warning in South Zone)...",
+                        "e.g. Extreme 44°C Heatwave Red Alert...",
+                        "e.g. Category 2 Cyclone Landfall Advisory...",
+                        "e.g. Hazardous Air Quality Toxic Smog Notice..."
+                    ]
+                },
+                {
+                    id: 'settingsCustomMsg',
+                    phrases: [
+                        "Detailed civil protection advisory for citizens...",
+                        "e.g. Move to higher floors and avoid submerged roads immediately...",
+                        "e.g. Stay indoors, seal windows, and keep 72-hour emergency Go-Bag ready...",
+                        "e.g. Avoid direct sunlight between 11 AM - 4 PM & drink electrolyte fluids..."
+                    ]
+                },
+                {
+                    id: 'liveMapSearchInput',
+                    phrases: [
+                        "Search any Suburb, City, State, or Country (e.g. Kashimira, Mumbai)...",
+                        "Search cities: Tokyo, London, New York, Delhi, Paris, Dubai...",
+                        "Search regions: Bandra, Whitefield, Manhattan, Shinjuku, Sydney...",
+                        "Search state/country: California, Texas, Japan, Australia, India..."
+                    ]
+                },
+                {
+                    id: 'dashLocationSearch',
+                    phrases: [
+                        "Search ANY Suburb, City, State, or Country (e.g. Kashimira, Mumbai)...",
+                        "Search cities: Tokyo, London, New York, Delhi, Paris, Dubai...",
+                        "Search regions: Bandra, Whitefield, Manhattan, Shinjuku, Sydney..."
+                    ]
+                },
+                {
+                    id: 'disasterChatInput',
+                    phrases: [
+                        "Ask anything (e.g. 'Flood precautions in city')...",
+                        "Ask: 'How to prepare a 72-hour emergency Go-Bag?'...",
+                        "Ask: 'What to do during 7.2 magnitude earthquake?'...",
+                        "Ask: 'Signs of heatstroke and first-aid treatment'...",
+                        "Ask: 'Cyclone safety indoor checklist and precautions'..."
+                    ]
+                },
+                {
+                    id: 'guideSearchInput',
+                    phrases: [
+                        "Search disaster survival protocols (e.g. Earthquake, Flood)...",
+                        "Search: Flash Flood, Cyclone, Heatwave, Cold Wave...",
+                        "Search: Lightning strike, Tsunami, Toxic smog AQI 450+..."
+                    ]
+                },
+                {
+                    id: 'topicSearch',
+                    phrases: [
+                        "Search educational climate topics...",
+                        "Search: Carbon footprint, Greenhouse gases, Ozone layer...",
+                        "Search: Renewable energy, Global warming facts, Ocean currents..."
+                    ]
+                }
+            ];
+
+            config.forEach(item => {
+                const el = document.getElementById(item.id);
+                if (!el) return;
+
+                const hintEl = item.hintId ? document.getElementById(item.hintId) : null;
+                let phraseIdx = 0;
+                let charIdx = 0;
+                let isDeleting = false;
+                let isPaused = false;
+                let timer = null;
+
+                function tick() {
+                    if (isPaused) return;
+
+                    // If user has focused or entered text in input, pause updating placeholder
+                    if (document.activeElement === el && el.value.length > 0) {
+                        return;
+                    }
+
+                    const currentPhrase = item.phrases[phraseIdx];
+
+                    if (!isDeleting) {
+                        charIdx++;
+                        el.setAttribute('placeholder', currentPhrase.substring(0, charIdx));
+                        if (hintEl && charIdx === 1) {
+                            hintEl.innerText = currentPhrase.split('(')[0].trim();
+                        }
+
+                        if (charIdx >= currentPhrase.length) {
+                            isDeleting = true;
+                            timer = setTimeout(tick, 2200); // Pause on full text
+                            return;
+                        }
+                        timer = setTimeout(tick, 45); // Typing speed
+                    } else {
+                        charIdx--;
+                        el.setAttribute('placeholder', currentPhrase.substring(0, charIdx));
+
+                        if (charIdx <= 0) {
+                            isDeleting = false;
+                            phraseIdx = (phraseIdx + 1) % item.phrases.length;
+                            timer = setTimeout(tick, 350); // Pause before next phrase
+                            return;
+                        }
+                        timer = setTimeout(tick, 25); // Backspace speed
+                    }
+                }
+
+                function onFocus() {
+                    if (el.value.length > 0) {
+                        isPaused = true;
+                    }
+                }
+
+                function onBlur() {
+                    if (el.value.length === 0) {
+                        isPaused = false;
+                        if (!timer) tick();
+                    }
+                }
+
+                function onInput() {
+                    if (el.value.length > 0) {
+                        isPaused = true;
+                    } else {
+                        isPaused = false;
+                    }
+                }
+
+                el.addEventListener('focus', onFocus);
+                el.addEventListener('blur', onBlur);
+                el.addEventListener('input', onInput);
+
+                // Initial start with slight staggered delay
+                const initialDelay = Math.floor(Math.random() * 400);
+                setTimeout(tick, initialDelay);
+
+                animatedPlaceholderControllers.push({
+                    stop: () => {
+                        if (timer) clearTimeout(timer);
+                        el.removeEventListener('focus', onFocus);
+                        el.removeEventListener('blur', onBlur);
+                        el.removeEventListener('input', onInput);
+                    }
+                });
+            });
         }
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -7954,6 +8712,7 @@
             loadNotificationSettings();
             initAdminPanel();
             checkPermissionsStatus();
+            initUniversalAnimatedPlaceholders();
         });
     </script>
 </body>
