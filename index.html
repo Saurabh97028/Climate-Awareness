@@ -238,27 +238,35 @@
                 padding: 6px 8px;
                 gap: 4px;
             }
+            .brand {
+                gap: 4px;
+            }
+            .brand-icon {
+                width: 28px;
+                height: 28px;
+            }
             .brand-title-text {
-                font-size: 0.95rem;
+                font-size: 0.85rem;
+                font-weight: 800;
             }
             .country-select {
-                max-width: 95px;
-                font-size: 0.75rem;
-                padding: 4px 6px;
+                max-width: 82px;
+                font-size: 0.72rem;
+                padding: 4px 4px;
             }
             .icon-btn {
-                width: 32px;
-                height: 32px;
-                font-size: 0.9rem;
+                width: 30px;
+                height: 30px;
+                font-size: 0.85rem;
             }
         }
 
-        @media (max-width: 360px) {
+        @media (max-width: 340px) {
             .brand-title-text {
                 display: none;
             }
             .country-select {
-                max-width: 85px;
+                max-width: 72px;
             }
         }
 
@@ -410,6 +418,8 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .info-title {
@@ -437,6 +447,8 @@
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
             transition: all 0.2s ease;
             white-space: nowrap;
+            max-width: 100%;
+            box-sizing: border-box;
         }
 
         .refresh-btn svg {
@@ -1044,28 +1056,40 @@
             position: absolute;
             top: calc(100% + 6px);
             left: 0;
-            right: 0;
+            width: calc(100% + 95px);
+            min-width: 290px;
+            max-width: min(calc(100vw - 32px), 560px);
             background: var(--surface);
             border: 1.5px solid var(--border);
             border-radius: 14px;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
-            max-height: 320px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+            max-height: 380px;
             overflow-y: auto;
             z-index: 999999;
             padding: 6px;
             scrollbar-width: thin;
+            box-sizing: border-box;
+        }
+
+        @media (min-width: 640px) {
+            .map-autocomplete-dropdown {
+                width: 100%;
+                min-width: 380px;
+            }
         }
 
         .map-autocomplete-item {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 9px 12px;
+            gap: 10px;
+            padding: 10px 12px;
             border-radius: 10px;
             cursor: pointer;
             transition: background 0.15s ease, transform 0.1s ease;
             text-align: left;
             user-select: none;
+            box-sizing: border-box;
+            width: 100%;
         }
 
         .map-autocomplete-item:hover,
@@ -1081,27 +1105,31 @@
         .map-auto-icon {
             width: 32px;
             height: 32px;
+            min-width: 32px;
             border-radius: 8px;
             background: rgba(0, 0, 0, 0.05);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1rem;
+            font-size: 1.05rem;
             flex-shrink: 0;
         }
 
         .map-auto-content {
             flex: 1;
             min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .map-auto-title {
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 700;
             color: var(--text-main);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            white-space: normal;
+            line-height: 1.3;
+            word-break: break-word;
         }
 
         .map-auto-title mark {
@@ -1112,35 +1140,39 @@
         }
 
         .map-auto-subtitle {
-            font-size: 0.74rem;
+            font-size: 0.76rem;
             color: var(--text-muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            white-space: normal;
+            line-height: 1.35;
             margin-top: 2px;
+            word-break: break-word;
         }
 
         .map-auto-badge {
-            font-size: 0.68rem;
+            font-size: 0.64rem;
             font-weight: 800;
             text-transform: uppercase;
-            padding: 3px 8px;
+            padding: 3px 7px;
             border-radius: 6px;
             background: var(--background);
             border: 1px solid var(--border);
             color: var(--text-muted);
             flex-shrink: 0;
+            white-space: nowrap;
+            align-self: flex-start;
+            margin-top: 2px;
         }
 
         .map-auto-loading {
-            padding: 12px;
-            font-size: 0.8rem;
+            padding: 14px;
+            font-size: 0.82rem;
             color: var(--text-muted);
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             font-weight: 600;
+            text-align: center;
         }
 
         /* Disaster Card Accordion */
@@ -2000,6 +2032,51 @@
             gap: 10px;
             align-items: flex-end;
         }
+        .button-wrap-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            max-width: 100%;
+        }
+        .notif-action-btn {
+            box-sizing: border-box;
+            max-width: 100%;
+        }
+        .perm-status-action-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border);
+        }
+        @media (max-width: 540px) {
+            .perm-status-action-row {
+                flex-direction: column;
+                align-items: stretch !important;
+                gap: 10px !important;
+            }
+            .button-wrap-group {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .button-wrap-group > button,
+            .button-wrap-group > .refresh-btn,
+            .button-wrap-group > .nav-btn,
+            .notif-action-btn {
+                flex: 1 1 calc(50% - 6px);
+                min-width: 120px;
+                text-align: center;
+                justify-content: center;
+                white-space: normal;
+                word-break: normal;
+                padding: 8px 10px !important;
+            }
+        }
         @media (max-width: 640px) {
             .form-responsive-row {
                 grid-template-columns: 1fr;
@@ -2293,14 +2370,16 @@
             <div style="background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; box-shadow: var(--card-shadow);">
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                     <span style="width: 10px; height: 10px; border-radius: 50%; background: #2E7D32; display: inline-block; box-shadow: 0 0 8px #2E7D32;"></span>
-                    <strong style="font-size: 0.82rem; color: var(--text-main);">LIVE SATELLITE RADAR & WEATHER STREAM</strong>
-                    <span id="mapLiveStatusBadge" style="font-size: 0.72rem; color: var(--primary); font-weight: 700; background: var(--background); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border);">Connecting live Open-Meteo & Doppler stream...</span>
+                    <strong style="font-size: 0.82rem; color: var(--text-main);">LIVE SATELLITE RADAR & DETAILED MAP STREAM</strong>
+                    <span id="mapLiveStatusBadge" style="font-size: 0.72rem; color: var(--primary); font-weight: 700; background: var(--background); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border);">Live OpenStreetMap & Doppler Active</span>
                 </div>
-                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap;">
                     <span style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted);">BASEMAP:</span>
-                    <button class="zoom-chip active" id="btnBasemapVoyager" onclick="setBaseMapLayer('voyager')" style="padding: 3px 8px; font-size: 0.72rem;">🗺️ Map</button>
-                    <button class="zoom-chip" id="btnBasemapSatellite" onclick="setBaseMapLayer('satellite')" style="padding: 3px 8px; font-size: 0.72rem;">🛰️ Satellite</button>
-                    <button class="zoom-chip" id="btnBasemapDark" onclick="setBaseMapLayer('dark')" style="padding: 3px 8px; font-size: 0.72rem;">🌙 Dark Radar</button>
+                    <button class="zoom-chip active" id="btnBasemapStreets" onclick="setBaseMapLayer('streets')" style="padding: 4px 9px; font-size: 0.72rem; font-weight: 700;">🗺️ Street Map</button>
+                    <button class="zoom-chip" id="btnBasemapHybrid" onclick="setBaseMapLayer('hybrid')" style="padding: 4px 9px; font-size: 0.72rem; font-weight: 700;">🛰️ Satellite + Labels</button>
+                    <button class="zoom-chip" id="btnBasemapVoyager" onclick="setBaseMapLayer('voyager')" style="padding: 4px 9px; font-size: 0.72rem; font-weight: 700;">🏙️ Clean Vector</button>
+                    <button class="zoom-chip" id="btnBasemapTopo" onclick="setBaseMapLayer('topo')" style="padding: 4px 9px; font-size: 0.72rem; font-weight: 700;">⛰️ Topo / Terrain</button>
+                    <button class="zoom-chip" id="btnBasemapDark" onclick="setBaseMapLayer('dark')" style="padding: 4px 9px; font-size: 0.72rem; font-weight: 700;">🌙 Dark Radar</button>
                     <button class="refresh-btn" onclick="syncLiveMapPins(true)" style="padding: 4px 10px; font-size: 0.72rem; display: inline-flex; align-items: center; gap: 4px; font-weight: 700;" title="Fetch latest live satellite radar & city measurements">
                         <span>🔄</span> <span id="mapRefreshBtnLabel">Live Sync</span>
                     </button>
@@ -2423,22 +2502,38 @@
                 </div>
             </div>
 
-            <!-- Map Inspector Box -->
+            <!-- Map Inspector Box with Full Google-Maps Style Place Details -->
             <div class="info-box" id="mapInspector" style="border-left: 4px solid var(--primary);">
-                <div class="info-header">
-                    <div style="font-weight: 800; font-size: 1rem; color: var(--primary);" id="inspTitle">Global Region Inspector</div>
-                    <span class="apk-badge" style="font-size: 0.75rem; padding: 4px 10px;" id="inspCoords">Lat: 20.0, Lon: 0.0</span>
+                <div class="info-header" style="flex-wrap: wrap; gap: 8px;">
+                    <div>
+                        <div style="font-weight: 800; font-size: 1.05rem; color: var(--primary);" id="inspTitle">Global Region Inspector</div>
+                        <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;" id="inspSubtitle">Click any place on the map or search to view full details (Village, Town, City, State, Country)</div>
+                    </div>
+                    <div style="display: flex; gap: 6px; align-items: center;">
+                        <span class="apk-badge" style="font-size: 0.75rem; padding: 4px 10px;" id="inspCoords">Lat: 20.0, Lon: 0.0</span>
+                        <button onclick="copyCurrentPinCoords()" class="zoom-chip" style="padding: 3px 8px; font-size: 0.72rem;" title="Copy GPS Coordinates">📋 Copy GPS</button>
+                        <button id="btnInspOpenForecast" onclick="openForecastForCurrentPin()" class="zoom-chip" style="background: var(--primary); color: #fff; border-color: var(--primary); padding: 3px 8px; font-size: 0.72rem; font-weight: 800;" title="View 7-day forecast in dashboard">📊 7-Day Forecast</button>
+                    </div>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 12px;">
-                    <div><span style="font-size: 0.75rem; color: var(--text-muted);">Temperature</span><br><strong style="font-size: 1.1rem;" id="inspTemp">24.5 °C</strong></div>
-                    <div><span style="font-size: 0.75rem; color: var(--text-muted);">Precipitation / Rain</span><br><strong style="font-size: 1.1rem; color: var(--secondary);" id="inspRain">0.0 mm</strong></div>
-                    <div><span style="font-size: 0.75rem; color: var(--text-muted);">Humidity</span><br><strong style="font-size: 1.1rem;" id="inspHumidity">65%</strong></div>
-                    <div><span style="font-size: 0.75rem; color: var(--text-muted);">Wind Speed</span><br><strong style="font-size: 1.1rem;" id="inspWind">12.0 km/h</strong></div>
-                    <div><span style="font-size: 0.75rem; color: var(--text-muted);">Barometric Pressure</span><br><strong style="font-size: 1.1rem;" id="inspPressure">1013 hPa</strong></div>
-                    <div><span style="font-size: 0.75rem; color: var(--text-muted);">UV Index</span><br><strong style="font-size: 1.1rem; color: var(--temp-orange);" id="inspUV">5.2</strong></div>
+                
+                <!-- Detailed Address Breadcrumb / Hierarchy Pill -->
+                <div id="inspAddressHierarchy" style="margin-top: 8px; padding: 6px 10px; background: var(--background); border-radius: 8px; font-size: 0.75rem; color: var(--text-main); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; border: 1px solid var(--border);">
+                    <span style="font-weight: 800; color: var(--primary);">📍 Location:</span>
+                    <span id="inspHierarchyText">Global Coordinate Grid • Pan & Zoom freely</span>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 12px;">
+                    <div><span style="font-size: 0.72rem; color: var(--text-muted);">Temperature</span><br><strong style="font-size: 1.05rem;" id="inspTemp">24.5 °C</strong></div>
+                    <div><span style="font-size: 0.72rem; color: var(--text-muted);">Precipitation / Rain</span><br><strong style="font-size: 1.05rem; color: var(--secondary);" id="inspRain">0.0 mm</strong></div>
+                    <div><span style="font-size: 0.72rem; color: var(--text-muted);">Humidity</span><br><strong style="font-size: 1.05rem;" id="inspHumidity">65%</strong></div>
+                    <div><span style="font-size: 0.72rem; color: var(--text-muted);">Wind Speed</span><br><strong style="font-size: 1.05rem;" id="inspWind">12.0 km/h</strong></div>
+                    <div><span style="font-size: 0.72rem; color: var(--text-muted);">Atmospheric Pressure</span><br><strong style="font-size: 1.05rem;" id="inspPressure">1013 hPa</strong></div>
+                    <div><span style="font-size: 0.72rem; color: var(--text-muted);">UV Index</span><br><strong style="font-size: 1.05rem; color: var(--temp-orange);" id="inspUV">5.2</strong></div>
+                    <div><span style="font-size: 0.72rem; color: var(--text-muted);">Elevation / Altitude</span><br><strong style="font-size: 1.05rem; color: var(--text-main);" id="inspElevation">-- m</strong></div>
+                    <div><span style="font-size: 0.72rem; color: var(--text-muted);">Cloud Cover</span><br><strong style="font-size: 1.05rem; color: var(--text-main);" id="inspClouds">30%</strong></div>
                 </div>
                 <div id="inspRainAlert" style="margin-top: 10px; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; background: rgba(46,125,50,0.1); color: #1B5E20;">
-                    ☀️ Click anywhere on the interactive map above to pin any location and inspect live satellite climate data!
+                    ☀️ Click anywhere on the interactive map to inspect real-time satellite radar and place details for any country, state, city, village, or town!
                 </div>
             </div>
         </div>
@@ -3008,11 +3103,11 @@
                         </div>
                     </div>
 
-                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border);">
-                        <button class="nav-btn active" onclick="requestAllPermissions()" style="padding: 8px 16px; font-size: 0.82rem; font-weight: 800; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(46,125,50,0.3);">
+                    <div class="button-wrap-group" style="padding-top: 10px; border-top: 1px solid var(--border);">
+                        <button class="nav-btn active notif-action-btn" onclick="requestAllPermissions()" style="padding: 8px 16px; font-size: 0.82rem; font-weight: 800; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 2px 8px rgba(46,125,50,0.3); flex: 1; min-width: 180px;">
                             <span>✨ Allow All Permissions (1-Tap Setup)</span>
                         </button>
-                        <button class="refresh-btn" onclick="showLocationRecoveryModal()" style="padding: 6px 12px; font-size: 0.75rem;">
+                        <button class="refresh-btn notif-action-btn" onclick="showLocationRecoveryModal()" style="padding: 8px 12px; font-size: 0.75rem; flex: 1; min-width: 180px; justify-content: center;">
                             <span>⚙️ Location Permission Troubleshooting</span>
                         </button>
                     </div>
@@ -3044,15 +3139,15 @@
                         <input type="time" id="dailyFactScheduledTime" class="search-box" style="margin: 0; padding: 6px 12px; font-size: 0.85rem; width: 140px;" value="09:00" onchange="updateScheduledTime(this.value)">
                     </div>
 
-                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
-                        <div style="font-size: 0.78rem; color: var(--text-muted);">
+                    <div class="perm-status-action-row">
+                        <div style="font-size: 0.78rem; color: var(--text-muted); flex: 1; min-width: 130px;">
                             Status: <strong id="notificationPermissionBadge" style="color: #F57C00;">Checking permission...</strong>
                         </div>
-                        <div style="display: flex; gap: 6px;">
-                            <button id="requestNotifPermBtn" class="refresh-btn" onclick="requestNotificationPermissionManual()" style="padding: 5px 12px; font-size: 0.74rem;">
-                                🔔 Enable Browser Alerts
+                        <div class="button-wrap-group">
+                            <button id="requestNotifPermBtn" class="refresh-btn notif-action-btn" onclick="requestNotificationPermissionManual()" style="padding: 6px 12px; font-size: 0.74rem;">
+                                🔔 Enable Phone & Web Alerts
                             </button>
-                            <button class="refresh-btn" onclick="triggerTestDailyFactNotification()" style="padding: 5px 12px; font-size: 0.74rem;" title="Send test fact notification right now">
+                            <button class="refresh-btn notif-action-btn" onclick="triggerTestDailyFactNotification()" style="padding: 6px 12px; font-size: 0.74rem;" title="Send test fact notification right now">
                                 🧪 Test Fact Alert
                             </button>
                         </div>
@@ -3075,11 +3170,11 @@
                             <span class="switch-slider"></span>
                         </label>
                     </div>
-                    <div style="display: flex; gap: 8px; margin-top: 8px; justify-content: flex-end; flex-wrap: wrap;">
-                        <button class="refresh-btn" onclick="testNotificationSound('chime')" style="padding: 5px 12px; font-size: 0.74rem;" title="Play melodic notification chime">
+                    <div class="button-wrap-group" style="margin-top: 8px; justify-content: flex-end;">
+                        <button class="refresh-btn notif-action-btn" onclick="testNotificationSound('chime')" style="padding: 6px 12px; font-size: 0.74rem;" title="Play melodic notification chime">
                             🎵 Test Fact Chime
                         </button>
-                        <button class="refresh-btn" onclick="testNotificationSound('critical')" style="padding: 5px 12px; font-size: 0.74rem;" title="Play emergency alert siren">
+                        <button class="refresh-btn notif-action-btn" onclick="testNotificationSound('critical')" style="padding: 6px 12px; font-size: 0.74rem;" title="Play emergency alert siren">
                             🚨 Test Emergency Siren
                         </button>
                     </div>
@@ -3101,8 +3196,8 @@
                             <span class="switch-slider"></span>
                         </label>
                     </div>
-                    <div style="display: flex; gap: 8px; margin-top: 8px; justify-content: flex-end;">
-                        <button class="refresh-btn" onclick="triggerTestHighAlertMessage()" style="padding: 5px 12px; font-size: 0.74rem;">
+                    <div class="button-wrap-group" style="margin-top: 8px; justify-content: flex-end;">
+                        <button class="refresh-btn notif-action-btn" onclick="triggerTestHighAlertMessage()" style="padding: 6px 12px; font-size: 0.74rem;">
                             🚨 Test High Alert
                         </button>
                     </div>
@@ -3837,8 +3932,9 @@
         let lastRadarFetchTime = 0;
         let lastMapDataSyncTime = 0;
         let mapSyncIntervalTimer = null;
-        let currentBaseMapType = 'voyager';
+        let currentBaseMapType = 'streets';
         let currentBaseTileLayer = null;
+        let currentBaseLabelTileLayer = null;
 
         // Layer groups for ultra-smooth rendering & zero-lag performance
         let markerLayerGroup = null;
@@ -3848,38 +3944,57 @@
         let liveRadarTileLayer = null;
         let pinnedMarker = null;
 
+        const transparent1pxTile = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
         const baseMapConfigs = {
+            streets: {
+                url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                options: { maxZoom: 19, maxNativeZoom: 19, attribution: '© OpenStreetMap contributors', updateWhenIdle: false, keepBuffer: 4, errorTileUrl: transparent1pxTile }
+            },
+            hybrid: {
+                url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{x}/{y}',
+                labelUrl: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png',
+                options: { maxZoom: 19, maxNativeZoom: 18, updateWhenIdle: false, keepBuffer: 4, errorTileUrl: transparent1pxTile }
+            },
             voyager: {
                 url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-                options: { maxZoom: 19, subdomains: 'abcd', updateWhenIdle: false, keepBuffer: 4 }
+                options: { maxZoom: 19, maxNativeZoom: 19, subdomains: 'abcd', updateWhenIdle: false, keepBuffer: 4, errorTileUrl: transparent1pxTile }
             },
-            satellite: {
-                url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-                options: { maxZoom: 18, updateWhenIdle: false, keepBuffer: 3 }
+            topo: {
+                url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+                options: { maxZoom: 19, maxNativeZoom: 17, subdomains: 'abc', updateWhenIdle: false, keepBuffer: 3, errorTileUrl: transparent1pxTile }
             },
             dark: {
                 url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-                options: { maxZoom: 19, subdomains: 'abcd', updateWhenIdle: false, keepBuffer: 4 }
+                options: { maxZoom: 19, maxNativeZoom: 19, subdomains: 'abcd', updateWhenIdle: false, keepBuffer: 4, errorTileUrl: transparent1pxTile }
             }
         };
 
         function setBaseMapLayer(type) {
             currentBaseMapType = type;
-            ['Voyager', 'Satellite', 'Dark'].forEach(name => {
+            ['Streets', 'Hybrid', 'Voyager', 'Topo', 'Dark'].forEach(name => {
                 const btn = document.getElementById(`btnBasemap${name}`);
-                if (btn) btn.classList.toggle('active', name.toLowerCase() === type);
+                if (btn) btn.classList.toggle('active', name.toLowerCase() === type.toLowerCase());
             });
 
             if (!liveMapInstance) return;
-            const config = baseMapConfigs[type] || baseMapConfigs.voyager;
+            const config = baseMapConfigs[type] || baseMapConfigs.streets;
 
             if (currentBaseTileLayer && liveMapInstance.hasLayer(currentBaseTileLayer)) {
                 liveMapInstance.removeLayer(currentBaseTileLayer);
+            }
+            if (currentBaseLabelTileLayer && liveMapInstance.hasLayer(currentBaseLabelTileLayer)) {
+                liveMapInstance.removeLayer(currentBaseLabelTileLayer);
+                currentBaseLabelTileLayer = null;
             }
 
             currentBaseTileLayer = L.tileLayer(config.url, config.options).addTo(liveMapInstance);
             if (currentBaseTileLayer.bringToBack) {
                 currentBaseTileLayer.bringToBack();
+            }
+
+            if (config.labelUrl) {
+                currentBaseLabelTileLayer = L.tileLayer(config.labelUrl, { maxZoom: 19, subdomains: 'abcd', zIndex: 10 }).addTo(liveMapInstance);
             }
         }
 
@@ -3891,7 +4006,7 @@
                 center: [21.5, 78.0], // Centered over India initially, full 360 world navigation
                 zoom: 5,
                 minZoom: 2,
-                maxZoom: 18,
+                maxZoom: 19,
                 zoomControl: false,
                 attributionControl: false,
                 preferCanvas: true,
@@ -3903,8 +4018,8 @@
                 worldCopyJump: true
             });
 
-            // Initial Basemap
-            const baseConfig = baseMapConfigs[currentBaseMapType] || baseMapConfigs.voyager;
+            // Initial Basemap (Default to high-detail streets with all countries, states, towns, roads)
+            const baseConfig = baseMapConfigs[currentBaseMapType] || baseMapConfigs.streets;
             currentBaseTileLayer = L.tileLayer(baseConfig.url, baseConfig.options).addTo(map);
 
             // Layer Groups initialized for batch DOM management
@@ -3912,11 +4027,10 @@
             markerLayerGroup = L.layerGroup().addTo(map);
             hazardLayerGroup = L.layerGroup().addTo(map);
 
-            // Add Click Listener to Inspect Pinpoint Coordinate
+            // Add Click Listener to Inspect ANY Pinpoint Coordinate Worldwide
             map.on('click', (e) => {
                 const lat = e.latlng.lat;
                 const lon = e.latlng.lng;
-                const locName = `Pinned Spot (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)`;
 
                 if (pinnedMarker) {
                     map.removeLayer(pinnedMarker);
@@ -3925,13 +4039,13 @@
                 pinnedMarker = L.marker([lat, lon], {
                     icon: L.divIcon({
                         className: 'custom-div-icon',
-                        html: `<div class="w-badge-pill" style="background:#E65100; border-color:#fff; box-shadow:0 0 14px rgba(230,81,0,0.9); animation: softPulse 1.5s infinite;">📍 Live (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)</div>`,
-                        iconSize: [130, 26],
-                        iconAnchor: [65, 13]
+                        html: `<div class="w-badge-pill" style="background:#E65100; border-color:#fff; box-shadow:0 0 14px rgba(230,81,0,0.9); animation: softPulse 1.5s infinite;">📍 Identifying (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)...</div>`,
+                        iconSize: [150, 26],
+                        iconAnchor: [75, 13]
                     })
                 }).addTo(map);
 
-                inspectLocation(lat, lon, locName);
+                inspectLocation(lat, lon, null);
             });
 
             // Dynamic live coordinate tracker & debounced pin update
@@ -4113,7 +4227,7 @@
                         if (liveRadarTileLayer && map.hasLayer(liveRadarTileLayer)) map.removeLayer(liveRadarTileLayer);
                         if (satelliteCloudLayer && map.hasLayer(satelliteCloudLayer)) map.removeLayer(satelliteCloudLayer);
 
-                        satelliteCloudLayer = L.tileLayer(tileUrl, { opacity: 0.65, zIndex: 120, maxZoom: 18, keepBuffer: 2 });
+                        satelliteCloudLayer = L.tileLayer(tileUrl, { opacity: 0.65, zIndex: 120, maxNativeZoom: 6, maxZoom: 8, keepBuffer: 2, errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' });
                         satelliteCloudLayer.addTo(map);
 
                         const frameDate = new Date(latestSat.time * 1000);
@@ -4127,7 +4241,7 @@
                         if (satelliteCloudLayer && map.hasLayer(satelliteCloudLayer)) map.removeLayer(satelliteCloudLayer);
                         if (liveRadarTileLayer && map.hasLayer(liveRadarTileLayer)) map.removeLayer(liveRadarTileLayer);
 
-                        liveRadarTileLayer = L.tileLayer(tileUrl, { opacity: 0.70, zIndex: 120, maxZoom: 18, keepBuffer: 2 });
+                        liveRadarTileLayer = L.tileLayer(tileUrl, { opacity: 0.70, zIndex: 120, maxNativeZoom: 6, maxZoom: 8, keepBuffer: 2, errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' });
                         liveRadarTileLayer.addTo(map);
 
                         const frameDate = new Date(latestRadar.time * 1000);
@@ -5140,6 +5254,159 @@
             }
         });
 
+        // HIGH-PRECISION LOCATION & ADMINISTRATIVE REVERSE-GEOCODING ENGINE
+        let currentInspectedLocation = {
+            lat: 21.5,
+            lon: 78.0,
+            primary: "India",
+            fullAddress: "India (Global Weather Center)",
+            locality: "",
+            city: "",
+            district: "",
+            state: "",
+            country: "India",
+            postcode: "",
+            type: "Country",
+            flag: "🇮🇳"
+        };
+
+        function getCountryFlag(name) {
+            if (!name) return '📍';
+            const n = name.toLowerCase();
+            if (n.includes('india')) return '🇮🇳';
+            if (n.includes('united states') || n.includes('usa')) return '🇺🇸';
+            if (n.includes('china')) return '🇨🇳';
+            if (n.includes('united kingdom') || n.includes('uk') || n.includes('britain')) return '🇬🇧';
+            if (n.includes('japan')) return '🇯🇵';
+            if (n.includes('germany')) return '🇩🇪';
+            if (n.includes('france')) return '🇫🇷';
+            if (n.includes('brazil')) return '🇧🇷';
+            if (n.includes('australia')) return '🇦🇺';
+            if (n.includes('canada')) return '🇨🇦';
+            if (n.includes('emirates') || n.includes('uae') || n.includes('dubai')) return '🇦🇪';
+            if (n.includes('russia')) return '🇷🇺';
+            if (n.includes('italy')) return '🇮🇹';
+            if (n.includes('spain')) return '🇪🇸';
+            if (n.includes('mexico')) return '🇲🇽';
+            if (n.includes('indonesia')) return '🇮🇩';
+            if (n.includes('pakistan')) return '🇵🇰';
+            if (n.includes('bangladesh')) return '🇧🇩';
+            if (n.includes('nepal')) return '🇳🇵';
+            if (n.includes('sri lanka')) return '🇱🇰';
+            if (n.includes('singapore')) return '🇸🇬';
+            if (n.includes('saudi')) return '🇸🇦';
+            return '📍';
+        }
+
+        async function reverseGeocodeCoordinate(lat, lon) {
+            // 1. Try OpenStreetMap Nominatim Reverse API (Most comprehensive: house, street, suburb, village, city, district, state, country)
+            try {
+                const nomUrl = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1&accept-language=en`;
+                const res = await fetch(nomUrl, { headers: { 'Accept': 'application/json' } });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.address) {
+                        const addr = data.address;
+                        const road = addr.road || addr.street || addr.pedestrian || addr.footway || '';
+                        const locality = addr.suburb || addr.neighbourhood || addr.village || addr.hamlet || addr.quarter || addr.residential || '';
+                        const townCity = addr.city || addr.town || addr.municipality || addr.tehsil || addr.taluk || '';
+                        const district = addr.county || addr.district || addr.state_district || '';
+                        const state = addr.state || addr.province || addr.region || '';
+                        const country = addr.country || '';
+                        const postcode = addr.postcode || '';
+
+                        const primaryName = road || locality || townCity || district || data.name || `Point (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)`;
+                        const hierarchyParts = [locality, townCity, district, state, country].filter((v, i, a) => v && a.indexOf(v) === i && v !== primaryName);
+
+                        return {
+                            primary: primaryName,
+                            fullAddress: data.display_name || [primaryName, ...hierarchyParts].join(', '),
+                            locality: locality || townCity || '',
+                            city: townCity || district || '',
+                            district: district,
+                            state: state,
+                            country: country,
+                            postcode: postcode,
+                            type: data.type || data.class || 'Location',
+                            flag: getCountryFlag(country)
+                        };
+                    }
+                }
+            } catch (e) {
+                console.warn("Nominatim reverse geocode error:", e);
+            }
+
+            // 2. Fallback BigDataCloud client-side reverse geocoder
+            try {
+                const bdcUrl = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`;
+                const bRes = await fetch(bdcUrl);
+                if (bRes.ok) {
+                    const bData = await bRes.json();
+                    const locality = bData.locality || bData.city || '';
+                    const district = (bData.localityInfo && bData.localityInfo.administrative && bData.localityInfo.administrative[2] && bData.localityInfo.administrative[2].name) || '';
+                    const state = bData.principalSubdivision || '';
+                    const country = bData.countryName || '';
+                    const postcode = bData.postcode || '';
+                    const name = locality || state || country || `Point (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)`;
+
+                    return {
+                        primary: name,
+                        fullAddress: [locality, district, state, country].filter(Boolean).join(', '),
+                        locality: locality,
+                        city: bData.city || district,
+                        district: district,
+                        state: state,
+                        country: country,
+                        postcode: postcode,
+                        type: 'Place',
+                        flag: getCountryFlag(country)
+                    };
+                }
+            } catch (e) {
+                console.warn("BigDataCloud reverse geocode error:", e);
+            }
+
+            return {
+                primary: `Spot (${lat.toFixed(3)}°, ${lon.toFixed(3)}°)`,
+                fullAddress: `Lat: ${lat.toFixed(4)}°, Lon: ${lon.toFixed(4)}°`,
+                locality: '',
+                city: '',
+                district: '',
+                state: '',
+                country: '',
+                postcode: '',
+                type: 'Coordinate',
+                flag: '📍'
+            };
+        }
+
+        function copyCoordinatesToClipboard(lat, lon) {
+            const str = `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(str).then(() => {
+                    alert(`GPS Coordinates copied to clipboard: ${str}`);
+                }).catch(() => {
+                    prompt("GPS Coordinates (Copy with Ctrl+C):", str);
+                });
+            } else {
+                prompt("GPS Coordinates (Copy with Ctrl+C):", str);
+            }
+        }
+
+        function copyCurrentPinCoords() {
+            if (currentInspectedLocation && currentInspectedLocation.lat) {
+                copyCoordinatesToClipboard(currentInspectedLocation.lat, currentInspectedLocation.lon);
+            }
+        }
+
+        function openForecastForCurrentPin() {
+            if (currentInspectedLocation && currentInspectedLocation.lat) {
+                const name = currentInspectedLocation.primary || currentInspectedLocation.fullAddress || "Selected Location";
+                fetchLiveWeatherByCoords(currentInspectedLocation.lat, currentInspectedLocation.lon, name);
+                switchTab('dashboard');
+            }
+        }
+
         // HIGH-PRECISION LOCATION RESOLUTION ENGINE (Prioritizes Local Suburbs, Towns, Indian Cities & Global Places)
         async function resolveLocationAccurately(rawQuery) {
             const query = (rawQuery || '').trim();
@@ -5260,21 +5527,30 @@
                 console.warn("Nominatim search failed, trying fallback:", e);
             }
 
-            // 4. If query didn't have country name and isUserIndia is true, try appending ", India" to Nominatim
-            if (isUserIndia && !lowerQuery.includes('india')) {
-                try {
-                    const indiaQueryUrl = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query + ', India')}&addressdetails=1&limit=5&accept-language=en`;
-                    const res = await fetch(indiaQueryUrl);
-                    if (res.ok) {
-                        const data = await res.json();
-                        if (Array.isArray(data) && data.length > 0) {
-                            const parsed = parseNominatimItem(data[0]);
-                            if (parsed) return parsed;
+            // 4. Photon Komoot OSM Search
+            try {
+                const pUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5`;
+                const res = await fetch(pUrl);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.features && data.features.length > 0) {
+                        const f = data.features[0];
+                        const p = f.properties || {};
+                        const coords = f.geometry ? f.geometry.coordinates : null;
+                        if (coords && coords.length >= 2) {
+                            const name = [p.name, p.city || p.district, p.state, p.country].filter(Boolean).join(', ');
+                            return {
+                                lat: coords[1],
+                                lon: coords[0],
+                                zoom: 12,
+                                name: name || query,
+                                country: p.country || ''
+                            };
                         }
                     }
-                } catch (e) {
-                    console.warn("Nominatim India appended search failed:", e);
                 }
+            } catch (e) {
+                console.warn("Photon search failed:", e);
             }
 
             // 5. Open-Meteo Geocoding API fallback
@@ -5376,26 +5652,80 @@
             }
         }
 
-        async function inspectLocation(lat, lon, locationName = "Selected Area") {
+        async function inspectLocation(lat, lon, explicitLocationName = null) {
             const inspTitle = document.getElementById('inspTitle');
+            const inspSubtitle = document.getElementById('inspSubtitle');
             const inspCoords = document.getElementById('inspCoords');
-            if (inspTitle) inspTitle.innerText = locationName;
-            if (inspCoords) inspCoords.innerText = `Lat: ${lat.toFixed(2)}, Lon: ${lon.toFixed(2)}`;
-            
+            const inspHierarchyText = document.getElementById('inspHierarchyText');
+
+            if (inspCoords) inspCoords.innerText = `Lat: ${lat.toFixed(3)}°, Lon: ${lon.toFixed(3)}°`;
+            if (inspTitle) inspTitle.innerText = explicitLocationName || `Identifying Place (${lat.toFixed(2)}°, ${lon.toFixed(2)})...`;
+            if (inspHierarchyText) inspHierarchyText.innerText = "Resolving full administrative boundaries & OpenStreetMap data...";
+
             // Fullscreen Floating Drawer Header
             const fsTitle = document.getElementById('fsInspTitle');
             const fsCoords = document.getElementById('fsInspCoords');
             const fsDrawer = document.getElementById('mapFsInspectorDrawer');
-            if (fsTitle) fsTitle.innerText = locationName;
-            if (fsCoords) fsCoords.innerText = `Lat: ${lat.toFixed(2)}, Lon: ${lon.toFixed(2)}`;
-            
-            try {
-                const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,rain,showers,precipitation,weather_code,wind_speed_10m,surface_pressure,uv_index,cloud_cover`;
-                const res = await fetch(url);
-                const data = await res.json();
-                const current = data.current || {};
+            if (fsTitle) fsTitle.innerText = explicitLocationName || `Selected Coordinate`;
+            if (fsCoords) fsCoords.innerText = `Lat: ${lat.toFixed(3)}°, Lon: ${lon.toFixed(3)}°`;
 
+            try {
+                // In parallel: Reverse geocode to get exact place details + Open-Meteo live weather & elevation
+                const [geoResult, weatherData] = await Promise.all([
+                    (explicitLocationName && !explicitLocationName.includes('Pinned Spot') && !explicitLocationName.includes('Selected Area') && !explicitLocationName.includes('Identifying')) 
+                        ? Promise.resolve({
+                            primary: explicitLocationName,
+                            fullAddress: explicitLocationName,
+                            locality: '',
+                            city: '',
+                            district: '',
+                            state: '',
+                            country: '',
+                            postcode: '',
+                            type: 'Place',
+                            flag: '📍'
+                          })
+                        : reverseGeocodeCoordinate(lat, lon),
+                    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,rain,showers,precipitation,weather_code,wind_speed_10m,surface_pressure,uv_index,cloud_cover&elevation=nan`)
+                        .then(r => r.json())
+                        .catch(err => { console.warn("Open-Meteo inspect fetch err:", err); return {}; })
+                ]);
+
+                const geo = geoResult || {
+                    primary: `Spot (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)`,
+                    fullAddress: `Lat: ${lat.toFixed(3)}, Lon: ${lon.toFixed(3)}`,
+                    locality: '',
+                    city: '',
+                    district: '',
+                    state: '',
+                    country: '',
+                    postcode: '',
+                    type: 'Location',
+                    flag: '📍'
+                };
+
+                currentInspectedLocation = {
+                    lat: lat,
+                    lon: lon,
+                    ...geo
+                };
+
+                // Update UI titles & hierarchy text
+                const displayTitle = `${geo.flag} ${geo.primary}`;
+                if (inspTitle) inspTitle.innerText = displayTitle;
+                if (inspSubtitle) inspSubtitle.innerText = geo.fullAddress;
+                if (fsTitle) fsTitle.innerText = displayTitle;
+
+                const hierarchyArray = [geo.locality, geo.city, geo.district, geo.state, geo.country, geo.postcode ? `PIN: ${geo.postcode}` : ''].filter(Boolean);
+                if (inspHierarchyText) {
+                    inspHierarchyText.innerText = hierarchyArray.length > 0 ? hierarchyArray.join(' ➔ ') : geo.fullAddress;
+                }
+
+                // Process weather telemetry
+                const current = weatherData.current || {};
+                const elevation = (weatherData.elevation !== undefined && !isNaN(weatherData.elevation)) ? Math.round(weatherData.elevation) : '--';
                 const temp = current.temperature_2m !== undefined ? current.temperature_2m : 24.5;
+                const feelsLike = current.apparent_temperature !== undefined ? current.apparent_temperature : temp;
                 const humidity = current.relative_humidity_2m !== undefined ? current.relative_humidity_2m : 65;
                 const wind = current.wind_speed_10m !== undefined ? current.wind_speed_10m : 11.2;
                 const rain = current.precipitation !== undefined ? current.precipitation : (current.rain || 0.0);
@@ -5404,12 +5734,15 @@
                 const cloud = current.cloud_cover !== undefined ? current.cloud_cover : 30;
                 const code = current.weather_code || 0;
 
+                // Update UI element values
                 const inspTemp = document.getElementById('inspTemp');
                 const inspRain = document.getElementById('inspRain');
                 const inspHum = document.getElementById('inspHumidity');
                 const inspWind = document.getElementById('inspWind');
                 const inspPress = document.getElementById('inspPressure');
                 const inspUV = document.getElementById('inspUV');
+                const inspElev = document.getElementById('inspElevation');
+                const inspClouds = document.getElementById('inspClouds');
 
                 if (inspTemp) inspTemp.innerText = `${temp.toFixed(1)} °C`;
                 if (inspRain) inspRain.innerText = `${rain.toFixed(1)} mm`;
@@ -5417,6 +5750,8 @@
                 if (inspWind) inspWind.innerText = `${wind.toFixed(1)} km/h`;
                 if (inspPress) inspPress.innerText = `${pressure.toFixed(0)} hPa`;
                 if (inspUV) inspUV.innerText = `${uv.toFixed(1)}`;
+                if (inspElev) inspElev.innerText = elevation !== '--' ? `${elevation} m` : '-- m';
+                if (inspClouds) inspClouds.innerText = `${cloud}%`;
 
                 // Update Fullscreen drawer metrics
                 const fsTemp = document.getElementById('fsInspTemp');
@@ -5429,35 +5764,78 @@
                 if (fsWind) fsWind.innerText = `${wind.toFixed(1)} km/h`;
                 if (fsDrawer) fsDrawer.classList.add('active');
 
+                // Weather Condition Alert Banner
                 const alertBox = document.getElementById('inspRainAlert');
                 if (alertBox) {
                     if (temp >= 35.0) {
                         alertBox.style.background = "rgba(213, 0, 0, 0.15)";
                         alertBox.style.color = "#D50000";
                         alertBox.style.border = "1px solid rgba(213, 0, 0, 0.3)";
-                        alertBox.innerHTML = `🔥 <strong>HIGH TEMPERATURE ALERT:</strong> Extreme heat of <strong>${temp.toFixed(1)}°C</strong> recorded at ${locationName}! Stay hydrated and avoid direct sun exposure. (Cloud Cover: ${cloud}%)`;
+                        alertBox.innerHTML = `🔥 <strong>HIGH TEMPERATURE ALERT:</strong> Extreme heat of <strong>${temp.toFixed(1)}°C</strong> recorded at ${geo.primary}! Stay hydrated and avoid direct sun exposure. (Cloud: ${cloud}%, Elev: ${elevation}m)`;
                     } else if (temp >= 30.0) {
                         alertBox.style.background = "rgba(255, 61, 0, 0.12)";
                         alertBox.style.color = "#FF3D00";
                         alertBox.style.border = "1px solid rgba(255, 61, 0, 0.25)";
-                        alertBox.innerHTML = `🔴 <strong>ELEVATED TEMPERATURE:</strong> Hot weather (<strong>${temp.toFixed(1)}°C</strong>) in ${locationName}. (Cloud Cover: ${cloud}%)`;
+                        alertBox.innerHTML = `🔴 <strong>ELEVATED TEMPERATURE:</strong> Hot weather (<strong>${temp.toFixed(1)}°C</strong>) in ${geo.primary}. (Cloud: ${cloud}%, Elev: ${elevation}m)`;
                     } else if (rain >= 2.5 || [63, 65, 81, 82, 95, 96, 99].includes(code)) {
                         alertBox.style.background = "rgba(198, 40, 40, 0.15)";
                         alertBox.style.color = "#C62828";
                         alertBox.style.border = "1px solid rgba(198, 40, 40, 0.3)";
-                        alertBox.innerHTML = `⚠️ <strong>HEAVY RAIN ALERT:</strong> Heavy rainfall (<strong>${rain.toFixed(1)} mm</strong>) detected at ${locationName}. Risk of localized flooding. (Cloud Cover: ${cloud}%)`;
+                        alertBox.innerHTML = `⚠️ <strong>HEAVY RAIN ALERT:</strong> Heavy rainfall (<strong>${rain.toFixed(1)} mm</strong>) detected at ${geo.primary}. Risk of localized flooding. (Cloud: ${cloud}%)`;
                     } else if (rain > 0.0) {
                         alertBox.style.background = "rgba(2, 136, 209, 0.15)";
                         alertBox.style.color = "#0288D1";
                         alertBox.style.border = "1px solid rgba(2, 136, 209, 0.25)";
-                        alertBox.innerHTML = `🌧️ <strong>PRECIPITATION:</strong> ${rain.toFixed(1)} mm rainfall recorded in ${locationName}. (Cloud Cover: ${cloud}%)`;
+                        alertBox.innerHTML = `🌧️ <strong>PRECIPITATION:</strong> ${rain.toFixed(1)} mm rainfall recorded in ${geo.primary}. (Cloud: ${cloud}%)`;
                     } else {
                         alertBox.style.background = "rgba(46, 125, 50, 0.15)";
                         alertBox.style.color = "#1B5E20";
                         alertBox.style.border = "1px solid rgba(46, 125, 50, 0.25)";
-                        alertBox.innerHTML = `☀️ <strong>CLEAR CONDITIONS:</strong> Mild/normal weather (${temp.toFixed(1)}°C, 0 mm rain, ${cloud}% clouds) at ${locationName}.`;
+                        alertBox.innerHTML = `☀️ <strong>CLEAR CONDITIONS:</strong> Mild/normal weather (${temp.toFixed(1)}°C, 0 mm rain, ${cloud}% clouds) at ${geo.primary}.`;
                     }
                 }
+
+                // Update pinned marker icon and Google Maps style Leaflet Popup
+                if (pinnedMarker && liveMapInstance) {
+                    pinnedMarker.setIcon(L.divIcon({
+                        className: 'custom-div-icon',
+                        html: `<div class="w-badge-pill" style="background:#E65100; border-color:#fff; box-shadow:0 0 14px rgba(230,81,0,0.9);">${geo.flag} ${geo.primary} (${temp.toFixed(1)}°C)</div>`,
+                        iconSize: [160, 26],
+                        iconAnchor: [80, 13]
+                    }));
+
+                    const popupContent = `
+                        <div style="font-family: 'Plus Jakarta Sans', sans-serif; min-width: 220px; max-width: 280px; padding: 4px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 4px;">
+                                <span style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; background: var(--primary-container, #E3F2FD); color: var(--primary, #1565C0); padding: 2px 6px; border-radius: 4px;">${geo.type || 'Place'}</span>
+                                <span style="font-size: 0.7rem; color: #777;">${lat.toFixed(3)}°, ${lon.toFixed(3)}°</span>
+                            </div>
+                            <div style="font-weight: 800; font-size: 1rem; color: #111; line-height: 1.25; margin-bottom: 3px;">
+                                ${geo.flag} ${geo.primary}
+                            </div>
+                            <div style="font-size: 0.74rem; color: #555; line-height: 1.35; margin-bottom: 8px;">
+                                ${geo.fullAddress}
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #F5F7FA; padding: 6px 8px; border-radius: 8px; font-size: 0.75rem; margin-bottom: 8px;">
+                                <div>🌡️ <strong>${temp.toFixed(1)}°C</strong></div>
+                                <div>🌧️ <strong>${rain.toFixed(1)} mm</strong></div>
+                                <div>💧 <strong>${humidity}%</strong></div>
+                                <div>💨 <strong>${wind.toFixed(1)} km/h</strong></div>
+                            </div>
+                            <div style="display: flex; gap: 4px;">
+                                <button onclick="openForecastForCurrentPin()" style="flex: 1; background: #1565C0; color: #fff; border: none; border-radius: 6px; padding: 6px 8px; font-size: 0.72rem; font-weight: 800; cursor: pointer;">
+                                    📊 7-Day Forecast
+                                </button>
+                                <button onclick="copyCoordinatesToClipboard(${lat}, ${lon})" style="background: #fff; color: #333; border: 1px solid #ccc; border-radius: 6px; padding: 6px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer;" title="Copy GPS Coordinates">
+                                    📋 GPS
+                                </button>
+                            </div>
+                        </div>
+                    `;
+
+                    pinnedMarker.bindPopup(popupContent, { maxWidth: 300, closeButton: true }).openPopup();
+                }
+
             } catch (err) {
                 console.error("Failed to inspect location", err);
             }
