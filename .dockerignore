@@ -1,0 +1,14 @@
+.git
+.gitignore
+.gcloudignore
+.gradle
+.kotlin
+.build-outputs
+app/build
+build
+captures
+.externalNativeBuild
+.cxx
+local.properties
+debug.keystore
+debug.keystore.base64
