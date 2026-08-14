@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Climate Awareness & Live Satellite Radar</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/climate_awareness_logo.svg">
+    <link rel="apple-touch-icon" href="/assets/climate_awareness_logo.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
@@ -100,16 +102,86 @@
         }
 
         .brand-icon {
-            background: var(--primary-container);
-            color: var(--on-primary-container);
-            width: 30px;
-            height: 30px;
+            background: transparent;
+            width: 32px;
+            height: 32px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 8px;
-            font-size: 1.05rem;
             flex-shrink: 0;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .brand-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Official Brand Hero Banner */
+        .brand-hero-card {
+            background: linear-gradient(135deg, rgba(27, 94, 32, 0.08) 0%, rgba(2, 136, 209, 0.08) 100%);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .brand-hero-logo-wrap {
+            width: 64px;
+            height: 64px;
+            min-width: 64px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(27, 94, 32, 0.25);
+            border: 2px solid #FFD54F;
+            background: #1B5E20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-hero-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .brand-hero-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .brand-hero-tag {
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .brand-hero-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.25;
+            margin-bottom: 4px;
+        }
+
+        .brand-hero-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.4;
         }
 
         .brand-title-text {
@@ -967,6 +1039,110 @@
             background: var(--surface);
         }
 
+        /* Google Maps Style Autocomplete Dropdown */
+        .map-autocomplete-dropdown {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+            max-height: 320px;
+            overflow-y: auto;
+            z-index: 999999;
+            padding: 6px;
+            scrollbar-width: thin;
+        }
+
+        .map-autocomplete-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.1s ease;
+            text-align: left;
+            user-select: none;
+        }
+
+        .map-autocomplete-item:hover,
+        .map-autocomplete-item.active {
+            background: var(--primary-container);
+        }
+
+        .map-autocomplete-item:hover .map-auto-title,
+        .map-autocomplete-item.active .map-auto-title {
+            color: var(--on-primary-container);
+        }
+
+        .map-auto-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .map-auto-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .map-auto-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .map-auto-title mark {
+            background: transparent;
+            color: var(--primary);
+            font-weight: 900;
+            text-decoration: underline;
+        }
+
+        .map-auto-subtitle {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 2px;
+        }
+
+        .map-auto-badge {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: var(--background);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .map-auto-loading {
+            padding: 12px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
         /* Disaster Card Accordion */
         .disaster-guide-grid {
             display: grid;
@@ -1609,12 +1785,167 @@
             white-space: nowrap;
             box-shadow: 0 2px 6px rgba(0,0,0,0.3);
         }
+
+        /* Top Bar GPS Status Pill */
+        .top-gps-pill {
+            background: var(--surface);
+            color: var(--text-main);
+            border: 1.5px solid var(--border);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .top-gps-pill:hover {
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+        .top-gps-pill.active {
+            background: rgba(46, 125, 50, 0.12);
+            border-color: #2E7D32;
+            color: #2E7D32;
+        }
+        .top-gps-pill.blocked {
+            background: rgba(198, 40, 40, 0.12);
+            border-color: #C62828;
+            color: #C62828;
+            animation: softPulse 2s infinite ease-in-out;
+        }
+        .top-gps-pill.prompt {
+            background: rgba(245, 124, 0, 0.12);
+            border-color: #F57C00;
+            color: #E65100;
+            animation: softPulse 2s infinite ease-in-out;
+        }
+        @keyframes softPulse {
+            0% { box-shadow: 0 0 0 0 rgba(245, 124, 0, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(245, 124, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 124, 0, 0); }
+        }
+
+        /* Permissions Dual Onboarding Card */
+        .permissions-onboarding-card {
+            background: linear-gradient(135deg, rgba(27, 94, 32, 0.09) 0%, rgba(2, 136, 209, 0.09) 100%);
+            border: 1.5px solid var(--primary);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 18px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            animation: fadeIn 0.3s ease-out;
+        }
+        .perm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 12px 0 14px;
+        }
+        @media (max-width: 600px) {
+            .perm-grid {
+                grid-template-columns: 1fr;
+            }
+            .top-gps-pill {
+                padding: 4px 7px;
+                font-size: 0.72rem;
+            }
+        }
+        .perm-item-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .perm-badge-status {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 7px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+        .perm-badge-status.granted {
+            background: rgba(46, 125, 50, 0.15);
+            color: #2E7D32;
+        }
+        .perm-badge-status.denied {
+            background: rgba(198, 40, 40, 0.15);
+            color: #C62828;
+        }
+        .perm-badge-status.prompt {
+            background: rgba(245, 124, 0, 0.15);
+            color: #E65100;
+        }
+
+        /* Modal Backdrop & Dialog */
+        .permission-modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            animation: fadeIn 0.2s ease-out;
+        }
+        .permission-modal-card {
+            background: var(--surface);
+            color: var(--text-main);
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 22px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            position: relative;
+        }
+        .perm-step-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            background: var(--background);
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            border-radius: 10px;
+        }
+        .perm-step-num {
+            background: var(--primary);
+            color: #ffffff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
     </style>
 </head>
 <body>
     <div class="top-bar">
         <div class="brand" onclick="switchTab('home')" title="Go to Home">
-            <div class="brand-icon">🌱</div>
+            <div class="brand-icon">
+                <img src="/assets/climate_awareness_logo.svg" alt="Climate Awareness Logo" onerror="this.outerHTML='🌱'">
+            </div>
             <span class="brand-title-text">Climate Awareness</span>
         </div>
         <div class="top-actions">
@@ -1699,6 +2030,18 @@
 
         <!-- TAB 0: HOME -->
         <div id="tab-home" class="tab-panel active">
+            <!-- Official App Brand Header -->
+            <div class="brand-hero-card">
+                <div class="brand-hero-logo-wrap">
+                    <img src="/assets/climate_awareness_logo.svg" alt="Climate Awareness Official Logo" class="brand-hero-logo-img">
+                </div>
+                <div class="brand-hero-content">
+                    <div class="brand-hero-tag">🌱 OUR PLANET • OUR RESPONSIBILITY</div>
+                    <div class="brand-hero-title">Climate Awareness & Live Satellite Radar</div>
+                    <div class="brand-hero-desc">Global real-time satellite doppler tracking, high-precision weather forecasts, and proactive disaster safety intelligence.</div>
+                </div>
+            </div>
+
             <!-- Live GPS Location & Real-Time Weather Card -->
             <div class="info-box" style="margin-bottom: 20px; border-left: 4px solid var(--primary); position: relative;">
                 <div class="info-header" style="flex-wrap: wrap; gap: 8px;">
@@ -1832,9 +2175,10 @@
             <!-- Search & Quick Location Tools -->
             <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 12px; box-shadow: var(--card-shadow);">
                 <div style="display: flex; gap: 8px; margin-bottom: 8px;">
-                    <div style="position: relative; flex: 1;">
-                        <input type="text" id="liveMapSearchInput" class="search-box" style="margin-bottom: 0; padding: 10px 38px 10px 14px; font-size: 0.9rem; width: 100%;" placeholder="Search any City, State, or Country (e.g. Mumbai, Tokyo, California, London, Paris)..." onkeydown="if(event.key==='Enter') searchLocationOnMap('live')">
-                        <button onclick="clearMapSearch()" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); font-size: 1rem; cursor: pointer; display: none;" id="btnMapSearchClear" title="Clear">✕</button>
+                    <div style="position: relative; flex: 1;" id="liveMapSearchWrapper">
+                        <input type="text" id="liveMapSearchInput" class="search-box" style="margin-bottom: 0; padding: 10px 38px 10px 14px; font-size: 0.9rem; width: 100%;" placeholder="Search any Suburb, City, State, or Country (e.g. Kashimira, Mumbai, Delhi, Tokyo)..." autocomplete="off" oninput="handleMapSearchInput(this.value, 'live')" onkeydown="handleMapSearchKeydown(event, 'live')" onfocus="handleMapSearchFocus('live')">
+                        <button onclick="clearMapSearch('live')" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); font-size: 1rem; cursor: pointer; display: none;" id="btnMapSearchClear" title="Clear">✕</button>
+                        <div id="liveMapAutocomplete" class="map-autocomplete-dropdown" style="display: none;"></div>
                     </div>
                     <button onclick="searchLocationOnMap('live')" style="background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 10px 18px; font-weight: 800; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 6px;">
                         <span>🔍</span> <span>Search</span>
@@ -1869,6 +2213,24 @@
                 <button class="zoom-chip" onclick="toggleMapFullscreen()" style="background: var(--primary-container); color: var(--on-primary-container); border-color: var(--primary); font-weight: 800;" id="btnMapFullscreenPill">
                     ⛶ Fullscreen Mode
                 </button>
+            </div>
+
+            <!-- LIVE MAP TELEMETRY STATUS & BASEMAP SELECTOR BAR -->
+            <div style="background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; box-shadow: var(--card-shadow);">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <span style="width: 10px; height: 10px; border-radius: 50%; background: #2E7D32; display: inline-block; box-shadow: 0 0 8px #2E7D32;"></span>
+                    <strong style="font-size: 0.82rem; color: var(--text-main);">LIVE SATELLITE RADAR & WEATHER STREAM</strong>
+                    <span id="mapLiveStatusBadge" style="font-size: 0.72rem; color: var(--primary); font-weight: 700; background: var(--background); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border);">Connecting live Open-Meteo & Doppler stream...</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted);">BASEMAP:</span>
+                    <button class="zoom-chip active" id="btnBasemapVoyager" onclick="setBaseMapLayer('voyager')" style="padding: 3px 8px; font-size: 0.72rem;">🗺️ Map</button>
+                    <button class="zoom-chip" id="btnBasemapSatellite" onclick="setBaseMapLayer('satellite')" style="padding: 3px 8px; font-size: 0.72rem;">🛰️ Satellite</button>
+                    <button class="zoom-chip" id="btnBasemapDark" onclick="setBaseMapLayer('dark')" style="padding: 3px 8px; font-size: 0.72rem;">🌙 Dark Radar</button>
+                    <button class="refresh-btn" onclick="syncLiveMapPins(true)" style="padding: 4px 10px; font-size: 0.72rem; display: inline-flex; align-items: center; gap: 4px; font-weight: 700;" title="Fetch latest live satellite radar & city measurements">
+                        <span>🔄</span> <span id="mapRefreshBtnLabel">Live Sync</span>
+                    </button>
+                </div>
             </div>
 
             <div class="map-filter-bar">
@@ -2024,7 +2386,11 @@
                 <!-- Location Search Bar for Dashboard -->
                 <div class="info-box" style="margin-bottom: 16px;">
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <input type="text" id="dashLocationSearch" class="search-box" style="margin-bottom: 0; flex: 1; min-width: 220px;" placeholder="Search ANY City, State, or Country (e.g. Mumbai, Tokyo, Texas, London)..." onkeydown="if(event.key==='Enter') searchDashboardLocation()">
+                        <div style="position: relative; flex: 1; min-width: 220px;" id="dashLocationSearchWrapper">
+                            <input type="text" id="dashLocationSearch" class="search-box" style="margin-bottom: 0; padding: 10px 38px 10px 14px; width: 100%;" placeholder="Search ANY Suburb, City, State, or Country (e.g. Kashimira, Mumbai, Texas, London)..." autocomplete="off" oninput="handleMapSearchInput(this.value, 'dash')" onkeydown="handleMapSearchKeydown(event, 'dash')" onfocus="handleMapSearchFocus('dash')">
+                            <button onclick="clearMapSearch('dash')" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); font-size: 1rem; cursor: pointer; display: none;" id="btnDashSearchClear" title="Clear">✕</button>
+                            <div id="dashLocationAutocomplete" class="map-autocomplete-dropdown" style="display: none;"></div>
+                        </div>
                         <button onclick="searchDashboardLocation()" style="background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 10px 18px; font-weight: 800; cursor: pointer;">🔍 Search Location</button>
                     </div>
 
@@ -2360,9 +2726,6 @@
                             <button id="chatTtsToggleBtn" class="chat-tool-btn" onclick="toggleChatSpeech()" title="Toggle voice audio readout for hands-free listening">
                                 🔊 Voice ON
                             </button>
-                            <button id="chatClearBtn" class="chat-tool-btn" onclick="clearDisasterChat()" title="Reset chat conversation">
-                                🗑️ Clear
-                            </button>
                         </div>
                     </div>
 
@@ -2529,6 +2892,59 @@
 
         <!-- TAB 4: SETTINGS & BROADCASTER -->
         <div id="tab-settings" class="tab-panel">
+            <!-- SECTION 1: DEVICE PERMISSIONS (GPS & NOTIFICATIONS) -->
+            <div id="settingsPermissionsContainer">
+                <div class="section-title">
+                    <span>🛡️ Device Permissions & Location Access</span>
+                </div>
+                <div class="info-box" style="margin-bottom: 18px; border-left: 4px solid var(--primary);">
+                    <div style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 12px;">
+                        Grant browser and device permissions to enable live GPS pinpoint satellite weather and native phone push notification alerts.
+                    </div>
+
+                    <div class="perm-grid" style="margin: 8px 0 14px;">
+                        <!-- Location Status Box -->
+                        <div class="perm-item-box">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-size: 1.3rem;">📍</span>
+                                <div>
+                                    <div style="font-size: 0.84rem; font-weight: 700; color: var(--text-main);">Live GPS Location</div>
+                                    <div style="font-size: 0.72rem; color: var(--text-muted);">Pinpoint satellite radar & local telemetry</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <span id="permGpsBadge" class="perm-badge-status prompt">Checking...</span>
+                                <button id="permGpsActionBtn" class="refresh-btn" onclick="requestUserLiveLocation(true)" style="padding: 5px 10px; font-size: 0.74rem;">Allow</button>
+                            </div>
+                        </div>
+
+                        <!-- Notification Status Box -->
+                        <div class="perm-item-box">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span style="font-size: 1.3rem;">🔔</span>
+                                <div>
+                                    <div style="font-size: 0.84rem; font-weight: 700; color: var(--text-main);">Phone Notifications</div>
+                                    <div style="font-size: 0.72rem; color: var(--text-muted);">System tray & disaster push alerts</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <span id="permNotifBadge" class="perm-badge-status prompt">Checking...</span>
+                                <button id="permNotifActionBtn" class="refresh-btn" onclick="requestNotificationPermissionManual()" style="padding: 5px 10px; font-size: 0.74rem;">Allow</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border);">
+                        <button class="nav-btn active" onclick="requestAllPermissions()" style="padding: 8px 16px; font-size: 0.82rem; font-weight: 800; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(46,125,50,0.3);">
+                            <span>✨ Allow All Permissions (1-Tap Setup)</span>
+                        </button>
+                        <button class="refresh-btn" onclick="showLocationRecoveryModal()" style="padding: 6px 12px; font-size: 0.75rem;">
+                            <span>⚙️ Location Permission Troubleshooting</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
             <div class="section-title">
                 <span>🔔 Scheduled Daily Climate Fact & Notification Service</span>
             </div>
@@ -2566,6 +2982,32 @@
                                 🧪 Test Fact Alert
                             </button>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Notification Sound & Chime Settings -->
+                <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong style="font-size: 0.88rem; color: var(--text-main); display: flex; align-items: center; gap: 6px;">
+                                🔊 Notification Audio Sounds & Chimes
+                            </strong>
+                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">
+                                Play crystal-clear audio chimes and siren tones when notifications arrive
+                            </div>
+                        </div>
+                        <label class="switch-control">
+                            <input type="checkbox" id="notificationSoundSwitch" checked onchange="toggleNotificationSound(this.checked)">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 8px; justify-content: flex-end; flex-wrap: wrap;">
+                        <button class="refresh-btn" onclick="testNotificationSound('chime')" style="padding: 5px 12px; font-size: 0.74rem;" title="Play melodic notification chime">
+                            🎵 Test Fact Chime
+                        </button>
+                        <button class="refresh-btn" onclick="testNotificationSound('critical')" style="padding: 5px 12px; font-size: 0.74rem;" title="Play emergency alert siren">
+                            🚨 Test Emergency Siren
+                        </button>
                     </div>
                 </div>
 
@@ -2705,6 +3147,80 @@
                     </div>
                 </div>
             </div>
+
+            <!-- App About & Official Badge Card -->
+            <div class="info-box" style="margin-top: 20px; text-align: center; padding: 20px 16px; border-radius: 16px;">
+                <div style="width: 72px; height: 72px; margin: 0 auto 12px; border-radius: 16px; overflow: hidden; border: 2.5px solid #FFD54F; box-shadow: 0 4px 16px rgba(27,94,32,0.3); background: #1B5E20;">
+                    <img src="/assets/climate_awareness_logo.svg" alt="Climate Awareness Logo" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 800; color: var(--text-main); margin-bottom: 4px;">Climate Awareness</h3>
+                <div style="font-size: 0.76rem; font-weight: 800; color: var(--primary); letter-spacing: 0.5px; margin-bottom: 8px;">OUR PLANET • OUR RESPONSIBILITY</div>
+                <p style="font-size: 0.78rem; color: var(--text-muted); max-width: 380px; margin: 0 auto 12px; line-height: 1.4;">
+                    Dedicated to real-time climate monitoring, weather hazard forecasting, and disaster mitigation intelligence worldwide.
+                </p>
+                <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; font-size: 0.72rem; font-weight: 700; color: var(--text-muted);">
+                    <span style="background: var(--surface); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px;">v2.5 Release</span>
+                    <span style="background: var(--surface); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px;">🛰️ Live Doppler Radar</span>
+                    <span style="background: var(--surface); border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px;">🛡️ 24/7 AI Safety</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Location Permission Recovery Guide Modal -->
+    <div id="locationRecoveryModal" class="permission-modal-backdrop" style="display: none;" onclick="if(event.target===this) hideLocationRecoveryModal()">
+        <div class="permission-modal-card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 40px; height: 40px; border-radius: 12px; background: rgba(2, 136, 209, 0.15); display: flex; align-items: center; justify-content: center; font-size: 1.4rem;">
+                        📍
+                    </div>
+                    <div>
+                        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 800; color: var(--text-main); margin: 0;">Location Access Recovery</h3>
+                        <div style="font-size: 0.74rem; color: var(--text-muted);">How to re-enable GPS location permissions</div>
+                    </div>
+                </div>
+                <button onclick="hideLocationRecoveryModal()" style="background: transparent; border: none; font-size: 1.25rem; color: var(--text-muted); cursor: pointer; padding: 2px 8px;">✕</button>
+            </div>
+
+            <div style="background: rgba(245, 124, 0, 0.1); border: 1px solid rgba(245, 124, 0, 0.3); border-radius: 12px; padding: 12px; font-size: 0.8rem; color: #E65100; line-height: 1.45; margin-bottom: 16px;">
+                <strong>Why is this needed?</strong> If location permission was dismissed or blocked once, modern browsers (Chrome, Safari, Edge) do not show the popup again automatically until you unblock it in browser settings.
+            </div>
+
+            <div style="margin-bottom: 18px;">
+                <div class="perm-step-item">
+                    <div class="perm-step-num">1</div>
+                    <div style="font-size: 0.82rem; line-height: 1.4;">
+                        <strong>Tap the 🔒 Lock / Tune Icon</strong> in your browser address bar at the very top of your screen.
+                    </div>
+                </div>
+                <div class="perm-step-item">
+                    <div class="perm-step-num">2</div>
+                    <div style="font-size: 0.82rem; line-height: 1.4;">
+                        Tap <strong>"Site Settings"</strong> or <strong>"Permissions"</strong>, find <strong>Location</strong>, and set it to <strong>"Allow"</strong>.
+                    </div>
+                </div>
+                <div class="perm-step-item">
+                    <div class="perm-step-num">3</div>
+                    <div style="font-size: 0.82rem; line-height: 1.4;">
+                        Click the green button below: <strong>"🔄 Check & Re-Detect GPS"</strong> to immediately pinpoint your live satellite weather!
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <button class="nav-btn active" onclick="retryGpsFromModal()" style="padding: 10px 16px; font-size: 0.85rem; font-weight: 800; border-radius: 10px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(46,125,50,0.3);">
+                    <span>🔄 Check & Re-Detect GPS Location</span>
+                </button>
+                <div style="display: flex; gap: 8px;">
+                    <button class="refresh-btn" onclick="hideLocationRecoveryModal(); document.getElementById('countrySelect').focus();" style="flex: 1; padding: 8px; font-size: 0.78rem;">
+                        🌐 Select Country Manually
+                    </button>
+                    <button class="refresh-btn" onclick="hideLocationRecoveryModal()" style="padding: 8px 14px; font-size: 0.78rem;">
+                        ✕ Close
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -2805,8 +3321,12 @@
 
             if (tabId === 'map') {
                 setTimeout(() => {
-                    if (liveMapInstance) liveMapInstance.invalidateSize();
-                }, 200);
+                    if (liveMapInstance) {
+                        liveMapInstance.invalidateSize();
+                        syncLiveMapPins();
+                        ensureSatelliteAndRadarLayer(liveMapInstance);
+                    }
+                }, 150);
             } else if (tabId === 'compare') {
                 setTimeout(() => {
                     renderCompare();
@@ -3082,6 +3602,10 @@
         let mapPinsRenderDebounce = null;
         let isRadarFetching = false;
         let lastRadarFetchTime = 0;
+        let lastMapDataSyncTime = 0;
+        let mapSyncIntervalTimer = null;
+        let currentBaseMapType = 'voyager';
+        let currentBaseTileLayer = null;
 
         // Layer groups for ultra-smooth rendering & zero-lag performance
         let markerLayerGroup = null;
@@ -3090,6 +3614,41 @@
         let satelliteCloudLayer = null;
         let liveRadarTileLayer = null;
         let pinnedMarker = null;
+
+        const baseMapConfigs = {
+            voyager: {
+                url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+                options: { maxZoom: 19, subdomains: 'abcd', updateWhenIdle: false, keepBuffer: 4 }
+            },
+            satellite: {
+                url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+                options: { maxZoom: 18, updateWhenIdle: false, keepBuffer: 3 }
+            },
+            dark: {
+                url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+                options: { maxZoom: 19, subdomains: 'abcd', updateWhenIdle: false, keepBuffer: 4 }
+            }
+        };
+
+        function setBaseMapLayer(type) {
+            currentBaseMapType = type;
+            ['Voyager', 'Satellite', 'Dark'].forEach(name => {
+                const btn = document.getElementById(`btnBasemap${name}`);
+                if (btn) btn.classList.toggle('active', name.toLowerCase() === type);
+            });
+
+            if (!liveMapInstance) return;
+            const config = baseMapConfigs[type] || baseMapConfigs.voyager;
+
+            if (currentBaseTileLayer && liveMapInstance.hasLayer(currentBaseTileLayer)) {
+                liveMapInstance.removeLayer(currentBaseTileLayer);
+            }
+
+            currentBaseTileLayer = L.tileLayer(config.url, config.options).addTo(liveMapInstance);
+            if (currentBaseTileLayer.bringToBack) {
+                currentBaseTileLayer.bringToBack();
+            }
+        }
 
         function initLeafletMap(containerId) {
             const isTabMap = containerId === 'liveClimateMap';
@@ -3111,14 +3670,9 @@
                 worldCopyJump: true
             });
 
-            // Fast, high-speed CartoDB Voyager basemap
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-                maxZoom: 19,
-                subdomains: 'abcd',
-                updateWhenIdle: false,
-                updateWhenZooming: false,
-                keepBuffer: 4
-            }).addTo(map);
+            // Initial Basemap
+            const baseConfig = baseMapConfigs[currentBaseMapType] || baseMapConfigs.voyager;
+            currentBaseTileLayer = L.tileLayer(baseConfig.url, baseConfig.options).addTo(map);
 
             // Layer Groups initialized for batch DOM management
             vectorShapeLayerGroup = L.layerGroup().addTo(map);
@@ -3138,9 +3692,9 @@
                 pinnedMarker = L.marker([lat, lon], {
                     icon: L.divIcon({
                         className: 'custom-div-icon',
-                        html: `<div class="w-badge-pill" style="background:#E65100; border-color:#fff; box-shadow:0 0 12px rgba(230,81,0,0.8);">📍 Tapped (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)</div>`,
-                        iconSize: [120, 26],
-                        iconAnchor: [60, 13]
+                        html: `<div class="w-badge-pill" style="background:#E65100; border-color:#fff; box-shadow:0 0 14px rgba(230,81,0,0.9); animation: softPulse 1.5s infinite;">📍 Live (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)</div>`,
+                        iconSize: [130, 26],
+                        iconAnchor: [65, 13]
                     })
                 }).addTo(map);
 
@@ -3164,6 +3718,7 @@
                 map.on('zoomend', () => {
                     updateCoordChip();
                     debouncedRenderPins(map, isTabMap, 50);
+                    syncLiveMapPins();
                 });
                 
                 map.on('moveend', () => {
@@ -3172,10 +3727,123 @@
                 });
 
                 updateCoordChip();
+
+                // Start periodic 60-second live data auto-refresh ticker
+                if (mapSyncIntervalTimer) clearInterval(mapSyncIntervalTimer);
+                mapSyncIntervalTimer = setInterval(() => {
+                    syncLiveMapPins();
+                }, 60000);
             }
 
             debouncedRenderPins(map, isTabMap, 10);
+            // Fetch initial live Open-Meteo multi-city weather data
+            setTimeout(() => {
+                syncLiveMapPins(true);
+            }, 300);
+
             return map;
+        }
+
+        async function syncLiveMapPins(force = false) {
+            if (!liveMapInstance) return;
+            const now = Date.now();
+            if (!force && (now - lastMapDataSyncTime < 45000)) {
+                return; // throttled to prevent spamming
+            }
+            lastMapDataSyncTime = now;
+
+            const badge = document.getElementById('mapLiveStatusBadge');
+            const refreshLabel = document.getElementById('mapRefreshBtnLabel');
+            if (refreshLabel) refreshLabel.innerText = "Syncing...";
+
+            try {
+                // Determine visible cities or top priority cities
+                const bounds = liveMapInstance.getBounds().pad(0.3);
+                let visibleCities = weatherCityPins.filter(p => bounds.contains([p.lat, p.lon]));
+                if (visibleCities.length === 0) {
+                    visibleCities = weatherCityPins.slice(0, 20);
+                } else if (visibleCities.length > 28) {
+                    // Sort by priority/tier and take top 28 to keep URL compact
+                    visibleCities = visibleCities.sort((a, b) => a.tier - b.tier).slice(0, 28);
+                }
+
+                if (visibleCities.length > 0) {
+                    const lats = visibleCities.map(c => c.lat.toFixed(4)).join(',');
+                    const lons = visibleCities.map(c => c.lon.toFixed(4)).join(',');
+
+                    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,relative_humidity_2m,rain,showers,precipitation,weather_code,wind_speed_10m,cloud_cover&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto`;
+
+                    const res = await fetch(url);
+                    if (res.ok) {
+                        const data = await res.json();
+                        const results = Array.isArray(data) ? data : [data];
+
+                        results.forEach((itemData, idx) => {
+                            const targetCity = visibleCities[idx];
+                            if (!targetCity) return;
+
+                            const curr = itemData.current || {};
+                            const daily = itemData.daily || {};
+
+                            if (curr.temperature_2m !== undefined) {
+                                targetCity.temp = Math.round(curr.temperature_2m);
+                            }
+                            if (daily.temperature_2m_max && daily.temperature_2m_max.length > 0) {
+                                targetCity.maxTemp = Math.round(daily.temperature_2m_max[0]);
+                            }
+                            if (daily.temperature_2m_min && daily.temperature_2m_min.length > 0) {
+                                targetCity.minTemp = Math.round(daily.temperature_2m_min[0]);
+                            }
+                            if (curr.precipitation !== undefined) {
+                                targetCity.rain = +(curr.precipitation).toFixed(1);
+                            }
+                            if (curr.cloud_cover !== undefined) {
+                                targetCity.cloud = curr.cloud_cover;
+                            }
+                            if (curr.wind_speed_10m !== undefined) {
+                                targetCity.wind = Math.round(curr.wind_speed_10m);
+                            }
+
+                            // Dynamic weather icon & alert mapping from live WMO code
+                            const code = curr.weather_code || 0;
+                            if ([95, 96, 99].includes(code)) {
+                                targetCity.weatherIcon = '⛈️';
+                                targetCity.alert = 'Severe Thunderstorm Warning';
+                            } else if ([65, 82].includes(code) || targetCity.rain >= 15) {
+                                targetCity.weatherIcon = '🌧️';
+                                targetCity.alert = 'Heavy Rain Alert';
+                            } else if ([61, 63, 80, 81, 51, 53, 55].includes(code) || targetCity.rain > 0) {
+                                targetCity.weatherIcon = '🌧️';
+                            } else if ([71, 73, 75, 77, 85, 86].includes(code)) {
+                                targetCity.weatherIcon = '❄️';
+                            } else if ([45, 48].includes(code)) {
+                                targetCity.weatherIcon = '🌫️';
+                            } else if ([3].includes(code) || targetCity.cloud >= 80) {
+                                targetCity.weatherIcon = '☁️';
+                            } else if ([1, 2].includes(code) || targetCity.cloud >= 30) {
+                                targetCity.weatherIcon = '⛅';
+                            } else {
+                                targetCity.weatherIcon = '☀️';
+                            }
+                        });
+
+                        const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                        if (badge) {
+                            badge.innerText = `🟢 Live: Synced at ${timeStr} • Live Radar Active`;
+                            badge.style.color = '#2E7D32';
+                        }
+
+                        renderLeafletPins(liveMapInstance, true);
+                    }
+                }
+            } catch (err) {
+                console.warn("Live multi-point map sync notice:", err);
+                if (badge) {
+                    badge.innerText = `⚡ Satellite & Radar Active`;
+                }
+            } finally {
+                if (refreshLabel) refreshLabel.innerText = "Live Sync";
+            }
         }
 
         function debouncedRenderPins(map, isTabMap, delay = 80) {
@@ -3214,6 +3882,11 @@
 
                         satelliteCloudLayer = L.tileLayer(tileUrl, { opacity: 0.65, zIndex: 120, maxZoom: 18, keepBuffer: 2 });
                         satelliteCloudLayer.addTo(map);
+
+                        const frameDate = new Date(latestSat.time * 1000);
+                        const timeStr = frameDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                        const badge = document.getElementById('mapLiveStatusBadge');
+                        if (badge) badge.innerText = `☁️ Live Infrared Satellite: ${timeStr} • Active`;
                     } else if (data.radar && data.radar.past && data.radar.past.length > 0) {
                         const latestRadar = data.radar.past[data.radar.past.length - 1];
                         const tileUrl = `${data.host}${latestRadar.path}/256/{z}/{x}/{y}/2/1_1.png`;
@@ -3223,6 +3896,13 @@
 
                         liveRadarTileLayer = L.tileLayer(tileUrl, { opacity: 0.70, zIndex: 120, maxZoom: 18, keepBuffer: 2 });
                         liveRadarTileLayer.addTo(map);
+
+                        const frameDate = new Date(latestRadar.time * 1000);
+                        const timeStr = frameDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                        const badge = document.getElementById('mapLiveStatusBadge');
+                        if (badge && !badge.innerText.includes('🟢')) {
+                            badge.innerText = `🌧️ Live Doppler Radar: ${timeStr} Scan • Streaming`;
+                        }
                     }
                 }
             } catch (err) {
@@ -3726,47 +4406,720 @@
             }
         }
 
+        function clearMapSearch(source = 'live') {
+            const inputId = source === 'dash' ? 'dashLocationSearch' : (source === 'home' ? 'homeMapSearchInput' : 'liveMapSearchInput');
+            const clearBtnId = source === 'dash' ? 'btnDashSearchClear' : (source === 'home' ? 'btnHomeSearchClear' : 'btnMapSearchClear');
+            const dropdownId = source === 'dash' ? 'dashLocationAutocomplete' : 'liveMapAutocomplete';
+            
+            const input = document.getElementById(inputId);
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            const btn = document.getElementById(clearBtnId);
+            if (btn) btn.style.display = 'none';
+
+            const dropdown = document.getElementById(dropdownId);
+            if (dropdown) {
+                dropdown.style.display = 'none';
+                dropdown.innerHTML = '';
+            }
+        }
+
+        // ==========================================
+        // GOOGLE MAPS STYLE AUTOCOMPLETE SUGGESTIONS
+        // ==========================================
+        let mapSearchDebounceTimer = null;
+        let mapSearchAbortController = null;
+        let activeAutocompleteIndex = -1;
+        let currentAutocompleteItems = [];
+        let activeAutocompleteSource = 'live';
+
+        // Rich Instant Local Catalog for 0ms Instant Match
+        const PRESET_PLACES_CATALOG = [
+            // Mumbai & MMR Suburbs & Localities
+            { primary: "Kashimira", secondary: "Mira Bhayandar, Thane, Maharashtra, India", lat: 19.2783, lon: 72.8778, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Mira Road", secondary: "Mira Bhayandar, Thane, Maharashtra, India", lat: 19.2812, lon: 72.8561, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Bhayandar", secondary: "Thane District, Maharashtra, India", lat: 19.3000, lon: 72.8500, zoom: 13, type: "City", icon: "🏙️" },
+            { primary: "Borivali", secondary: "Mumbai Suburban, Maharashtra, India", lat: 19.2288, lon: 72.8541, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Kandivali", secondary: "Mumbai Suburban, Maharashtra, India", lat: 19.2045, lon: 72.8376, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Malad", secondary: "Mumbai Suburban, Maharashtra, India", lat: 19.1860, lon: 72.8485, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Goregaon", secondary: "Mumbai Suburban, Maharashtra, India", lat: 19.1551, lon: 72.8493, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Andheri", secondary: "Mumbai Suburban, Maharashtra, India", lat: 19.1136, lon: 72.8697, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Juhu", secondary: "Mumbai Suburban, Maharashtra, India", lat: 19.0988, lon: 72.8267, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Bandra", secondary: "Mumbai Suburban, Maharashtra, India", lat: 19.0596, lon: 72.8295, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Bandra Kurla Complex (BKC)", secondary: "Mumbai, Maharashtra, India", lat: 19.0657, lon: 72.8687, zoom: 14, type: "Business Hub", icon: "🏛️" },
+            { primary: "Dadar", secondary: "Mumbai, Maharashtra, India", lat: 19.0178, lon: 72.8478, zoom: 14, type: "Locality", icon: "📍" },
+            { primary: "Worli", secondary: "South Mumbai, Maharashtra, India", lat: 19.0166, lon: 72.8168, zoom: 14, type: "Locality", icon: "📍" },
+            { primary: "Colaba", secondary: "South Mumbai, Maharashtra, India", lat: 18.9067, lon: 72.8147, zoom: 14, type: "Locality", icon: "📍" },
+            { primary: "Marine Lines", secondary: "South Mumbai, Maharashtra, India", lat: 18.9442, lon: 72.8236, zoom: 14, type: "Locality", icon: "📍" },
+            { primary: "Powai", secondary: "Mumbai Suburban, Maharashtra, India", lat: 19.1176, lon: 72.9060, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Ghatkopar", secondary: "Mumbai Suburban, Maharashtra, India", lat: 19.0860, lon: 72.9090, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Chembur", secondary: "Mumbai Suburban, Maharashtra, India", lat: 19.0622, lon: 72.8974, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Kurla", secondary: "Mumbai Suburban, Maharashtra, India", lat: 19.0726, lon: 72.8845, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Thane", secondary: "Thane District, Maharashtra, India", lat: 19.2183, lon: 72.9781, zoom: 13, type: "City", icon: "🏙️" },
+            { primary: "Ghodbunder Road", secondary: "Thane, Maharashtra, India", lat: 19.2711, lon: 72.9324, zoom: 14, type: "Locality", icon: "📍" },
+            { primary: "Kalyan", secondary: "Thane District, Maharashtra, India", lat: 19.2437, lon: 73.1355, zoom: 13, type: "City", icon: "🏙️" },
+            { primary: "Dombivli", secondary: "Thane District, Maharashtra, India", lat: 19.2184, lon: 73.0867, zoom: 13, type: "City", icon: "🏙️" },
+            { primary: "Vasai", secondary: "Palghar District, Maharashtra, India", lat: 19.3919, lon: 72.8397, zoom: 13, type: "City", icon: "🏙️" },
+            { primary: "Virar", secondary: "Palghar District, Maharashtra, India", lat: 19.4700, lon: 72.8000, zoom: 13, type: "City", icon: "🏙️" },
+            { primary: "Navi Mumbai", secondary: "Maharashtra, India", lat: 19.0330, lon: 73.0297, zoom: 12, type: "City", icon: "🏙️" },
+            { primary: "Vashi", secondary: "Navi Mumbai, Maharashtra, India", lat: 19.0771, lon: 72.9986, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Nerul", secondary: "Navi Mumbai, Maharashtra, India", lat: 19.0330, lon: 73.0160, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Kharghar", secondary: "Navi Mumbai, Maharashtra, India", lat: 19.0473, lon: 73.0699, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Panvel", secondary: "Raigad, Maharashtra, India", lat: 18.9894, lon: 73.1175, zoom: 13, type: "City", icon: "🏙️" },
+
+            // Major Indian Metros, Cities & State Capitals
+            { primary: "Mumbai", secondary: "Maharashtra, India", lat: 19.0760, lon: 72.8777, zoom: 11, type: "Metro City", icon: "🏙️" },
+            { primary: "Delhi", secondary: "National Capital Territory, India", lat: 28.6139, lon: 77.2090, zoom: 11, type: "National Capital", icon: "🏛️" },
+            { primary: "New Delhi", secondary: "Delhi, India", lat: 28.6139, lon: 77.2090, zoom: 12, type: "Capital", icon: "🏛️" },
+            { primary: "Connaught Place", secondary: "New Delhi, Delhi, India", lat: 28.6315, lon: 77.2167, zoom: 14, type: "Locality", icon: "📍" },
+            { primary: "Rohini", secondary: "North West Delhi, Delhi, India", lat: 28.7495, lon: 77.0565, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Dwarka", secondary: "South West Delhi, Delhi, India", lat: 28.5921, lon: 77.0460, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Noida", secondary: "Gautam Buddha Nagar, Uttar Pradesh, India", lat: 28.5355, lon: 77.3910, zoom: 13, type: "City", icon: "🏙️" },
+            { primary: "Gurugram (Gurgaon)", secondary: "Haryana, India", lat: 28.4595, lon: 77.0266, zoom: 13, type: "City", icon: "🏙️" },
+            { primary: "Faridabad", secondary: "Haryana, India", lat: 28.4089, lon: 77.3178, zoom: 13, type: "City", icon: "🏙️" },
+            { primary: "Ghaziabad", secondary: "Uttar Pradesh, India", lat: 28.6692, lon: 77.4538, zoom: 13, type: "City", icon: "🏙️" },
+            { primary: "Bengaluru (Bangalore)", secondary: "Karnataka, India", lat: 12.9716, lon: 77.5946, zoom: 11, type: "Tech Capital", icon: "🏙️" },
+            { primary: "Indiranagar", secondary: "Bengaluru, Karnataka, India", lat: 12.9784, lon: 77.6408, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Koramangala", secondary: "Bengaluru, Karnataka, India", lat: 12.9352, lon: 77.6245, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Whitefield", secondary: "Bengaluru, Karnataka, India", lat: 12.9698, lon: 77.7500, zoom: 14, type: "Tech Hub", icon: "📍" },
+            { primary: "HSR Layout", secondary: "Bengaluru, Karnataka, India", lat: 12.9121, lon: 77.6446, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Hyderabad", secondary: "Telangana, India", lat: 17.3850, lon: 78.4867, zoom: 11, type: "Metro City", icon: "🏙️" },
+            { primary: "Gachibowli", secondary: "Hyderabad, Telangana, India", lat: 17.4401, lon: 78.3489, zoom: 14, type: "Tech Hub", icon: "📍" },
+            { primary: "HITEC City", secondary: "Hyderabad, Telangana, India", lat: 17.4435, lon: 78.3772, zoom: 14, type: "Tech Hub", icon: "📍" },
+            { primary: "Chennai", secondary: "Tamil Nadu, India", lat: 13.0827, lon: 80.2707, zoom: 11, type: "Metro City", icon: "🏙️" },
+            { primary: "T. Nagar", secondary: "Chennai, Tamil Nadu, India", lat: 13.0418, lon: 80.2341, zoom: 14, type: "Locality", icon: "📍" },
+            { primary: "Kolkata", secondary: "West Bengal, India", lat: 22.5726, lon: 88.3639, zoom: 11, type: "Metro City", icon: "🏙️" },
+            { primary: "Salt Lake City", secondary: "Kolkata, West Bengal, India", lat: 22.5867, lon: 88.4178, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Pune", secondary: "Maharashtra, India", lat: 18.5204, lon: 73.8567, zoom: 12, type: "City", icon: "🏙️" },
+            { primary: "Hinjawadi", secondary: "Pune, Maharashtra, India", lat: 18.5913, lon: 73.7389, zoom: 14, type: "Tech Hub", icon: "📍" },
+            { primary: "Kothrud", secondary: "Pune, Maharashtra, India", lat: 18.5074, lon: 73.8077, zoom: 14, type: "Suburb", icon: "📍" },
+            { primary: "Ahmedabad", secondary: "Gujarat, India", lat: 23.0225, lon: 72.5714, zoom: 12, type: "City", icon: "🏙️" },
+            { primary: "Surat", secondary: "Gujarat, India", lat: 21.1702, lon: 72.8311, zoom: 12, type: "City", icon: "🏙️" },
+            { primary: "Vadodara", secondary: "Gujarat, India", lat: 22.3072, lon: 73.1812, zoom: 12, type: "City", icon: "🏙️" },
+            { primary: "Rajkot", secondary: "Gujarat, India", lat: 22.3039, lon: 70.8022, zoom: 12, type: "City", icon: "🏙️" },
+            { primary: "Jaipur", secondary: "Rajasthan, India", lat: 26.9124, lon: 75.7873, zoom: 12, type: "Capital City", icon: "🏛️" },
+            { primary: "Udaipur", secondary: "Rajasthan, India", lat: 24.5854, lon: 73.7125, zoom: 13, type: "City", icon: "🏙️" },
+            { primary: "Jodhpur", secondary: "Rajasthan, India", lat: 26.2389, lon: 73.0243, zoom: 13, type: "City", icon: "🏙️" },
+            { primary: "Lucknow", secondary: "Uttar Pradesh, India", lat: 26.8467, lon: 80.9462, zoom: 12, type: "Capital City", icon: "🏛️" },
+            { primary: "Kanpur", secondary: "Uttar Pradesh, India", lat: 26.4499, lon: 80.3319, zoom: 12, type: "City", icon: "🏙️" },
+            { primary: "Varanasi", secondary: "Uttar Pradesh, India", lat: 25.3176, lon: 82.9739, zoom: 13, type: "Historic City", icon: "🏛️" },
+            { primary: "Agra", secondary: "Uttar Pradesh, India", lat: 27.1767, lon: 78.0081, zoom: 13, type: "City", icon: "🏛️" },
+            { primary: "Prayagraj (Allahabad)", secondary: "Uttar Pradesh, India", lat: 25.4358, lon: 81.8463, zoom: 13, type: "City", icon: "🏛️" },
+            { primary: "Patna", secondary: "Bihar, India", lat: 25.5941, lon: 85.1376, zoom: 12, type: "Capital City", icon: "🏙️" },
+            { primary: "Bhopal", secondary: "Madhya Pradesh, India", lat: 23.2599, lon: 77.4126, zoom: 12, type: "Capital City", icon: "🏙️" },
+            { primary: "Indore", secondary: "Madhya Pradesh, India", lat: 22.7196, lon: 75.8577, zoom: 12, type: "City", icon: "🏙️" },
+            { primary: "Nagpur", secondary: "Maharashtra, India", lat: 21.1458, lon: 79.0882, zoom: 12, type: "City", icon: "🏙️" },
+            { primary: "Nashik", secondary: "Maharashtra, India", lat: 19.9975, lon: 73.7898, zoom: 13, type: "City", icon: "🏙️" },
+            { primary: "Aurangabad (Chhatrapati Sambhajinagar)", secondary: "Maharashtra, India", lat: 19.8762, lon: 75.3433, zoom: 13, type: "City", icon: "🏙️" },
+            { primary: "Chandigarh", secondary: "Punjab & Haryana, India", lat: 30.7333, lon: 76.7794, zoom: 13, type: "Union Territory", icon: "🏛️" },
+            { primary: "Amritsar", secondary: "Punjab, India", lat: 31.6340, lon: 74.8723, zoom: 13, type: "City", icon: "🏛️" },
+            { primary: "Ludhiana", secondary: "Punjab, India", lat: 30.9010, lon: 75.8573, zoom: 13, type: "City", icon: "🏙️" },
+            { primary: "Dehradun", secondary: "Uttarakhand, India", lat: 30.3165, lon: 78.0322, zoom: 13, type: "Capital City", icon: "🏙️" },
+            { primary: "Shimla", secondary: "Himachal Pradesh, India", lat: 31.1048, lon: 77.1734, zoom: 13, type: "Hill Station", icon: "⛰️" },
+            { primary: "Srinagar", secondary: "Jammu and Kashmir, India", lat: 34.0837, lon: 74.7973, zoom: 13, type: "Capital City", icon: "🏔️" },
+            { primary: "Guwahati", secondary: "Assam, India", lat: 26.1445, lon: 91.7362, zoom: 12, type: "City", icon: "🏙️" },
+            { primary: "Bhubaneswar", secondary: "Odisha, India", lat: 20.2961, lon: 85.8245, zoom: 12, type: "Capital City", icon: "🏛️" },
+            { primary: "Ranchi", secondary: "Jharkhand, India", lat: 23.3441, lon: 85.3096, zoom: 12, type: "Capital City", icon: "🏙️" },
+            { primary: "Raipur", secondary: "Chhattisgarh, India", lat: 21.2514, lon: 81.6296, zoom: 12, type: "Capital City", icon: "🏙️" },
+            { primary: "Visakhapatnam", secondary: "Andhra Pradesh, India", lat: 17.6868, lon: 83.2185, zoom: 12, type: "Port City", icon: "🏙️" },
+            { primary: "Vijayawada", secondary: "Andhra Pradesh, India", lat: 16.5062, lon: 80.6480, zoom: 12, type: "City", icon: "🏙️" },
+            { primary: "Kochi (Cochin)", secondary: "Kerala, India", lat: 9.9312, lon: 76.2673, zoom: 12, type: "Port City", icon: "🏙️" },
+            { primary: "Thiruvananthapuram", secondary: "Kerala, India", lat: 8.5241, lon: 76.9366, zoom: 12, type: "Capital City", icon: "🏙️" },
+            { primary: "Goa (Panaji)", secondary: "Goa, India", lat: 15.4909, lon: 73.8278, zoom: 12, type: "State Capital", icon: "🏖️" },
+
+            // States of India
+            { primary: "Maharashtra", secondary: "State, Western India", lat: 19.7515, lon: 75.7139, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "Gujarat", secondary: "State, Western India", lat: 22.2587, lon: 71.1924, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "Karnataka", secondary: "State, Southern India", lat: 15.3173, lon: 75.7139, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "Tamil Nadu", secondary: "State, Southern India", lat: 11.1271, lon: 78.6569, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "Uttar Pradesh", secondary: "State, Northern India", lat: 26.8467, lon: 80.9462, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "Rajasthan", secondary: "State, Northern India", lat: 27.0238, lon: 74.2179, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "Madhya Pradesh", secondary: "State, Central India", lat: 22.9734, lon: 78.6569, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "West Bengal", secondary: "State, Eastern India", lat: 22.9868, lon: 87.8550, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "Kerala", secondary: "State, Southern India", lat: 10.8505, lon: 76.2711, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "Telangana", secondary: "State, Southern India", lat: 18.1124, lon: 79.0193, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "Andhra Pradesh", secondary: "State, Southern India", lat: 15.9129, lon: 79.7400, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "Punjab", secondary: "State, Northern India", lat: 31.1471, lon: 75.3412, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "Haryana", secondary: "State, Northern India", lat: 29.0588, lon: 76.0856, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "Bihar", secondary: "State, Eastern India", lat: 25.0961, lon: 85.3131, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "Odisha", secondary: "State, Eastern India", lat: 20.9517, lon: 85.0985, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "Assam", secondary: "State, North East India", lat: 26.2006, lon: 92.9376, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "Jammu and Kashmir", secondary: "Union Territory, India", lat: 33.7782, lon: 76.5762, zoom: 7, type: "UT", icon: "🗺️" },
+            { primary: "Himachal Pradesh", secondary: "State, Northern India", lat: 31.7433, lon: 77.1203, zoom: 7, type: "State", icon: "🗺️" },
+            { primary: "Uttarakhand", secondary: "State, Northern India", lat: 30.0668, lon: 79.0193, zoom: 7, type: "State", icon: "🗺️" },
+
+            // Major Global Cities & Countries
+            { primary: "India", secondary: "Country, South Asia", lat: 20.5937, lon: 78.9629, zoom: 5, type: "Country", icon: "🌍" },
+            { primary: "Dubai", secondary: "United Arab Emirates", lat: 25.2048, lon: 55.2708, zoom: 12, type: "City", icon: "🏙️" },
+            { primary: "Abu Dhabi", secondary: "United Arab Emirates", lat: 24.4539, lon: 54.3773, zoom: 12, type: "Capital", icon: "🏙️" },
+            { primary: "United Arab Emirates", secondary: "Country, Middle East", lat: 23.4241, lon: 53.8478, zoom: 6, type: "Country", icon: "🌍" },
+            { primary: "Singapore", secondary: "Country / City State", lat: 1.3521, lon: 103.8198, zoom: 12, type: "Country", icon: "🌍" },
+            { primary: "London", secondary: "United Kingdom", lat: 51.5074, lon: -0.1278, zoom: 12, type: "Capital", icon: "🏙️" },
+            { primary: "United Kingdom", secondary: "Country, Europe", lat: 55.3781, lon: -3.4360, zoom: 5, type: "Country", icon: "🌍" },
+            { primary: "New York City", secondary: "New York, United States", lat: 40.7128, lon: -74.0060, zoom: 11, type: "Metro City", icon: "🏙️" },
+            { primary: "Los Angeles", secondary: "California, United States", lat: 34.0522, lon: -118.2437, zoom: 11, type: "City", icon: "🏙️" },
+            { primary: "California", secondary: "State, United States", lat: 36.7783, lon: -119.4179, zoom: 6, type: "State", icon: "🗺️" },
+            { primary: "Texas", secondary: "State, United States", lat: 31.9686, lon: -99.9018, zoom: 6, type: "State", icon: "🗺️" },
+            { primary: "United States", secondary: "Country, North America", lat: 37.0902, lon: -95.7129, zoom: 4, type: "Country", icon: "🌍" },
+            { primary: "Tokyo", secondary: "Japan", lat: 35.6762, lon: 139.6503, zoom: 11, type: "Capital", icon: "🏙️" },
+            { primary: "Japan", secondary: "Country, East Asia", lat: 36.2048, lon: 138.2529, zoom: 5, type: "Country", icon: "🌍" },
+            { primary: "Paris", secondary: "France", lat: 48.8566, lon: 2.3522, zoom: 12, type: "Capital", icon: "🏙️" },
+            { primary: "France", secondary: "Country, Europe", lat: 46.2276, lon: 2.2137, zoom: 5, type: "Country", icon: "🌍" },
+            { primary: "Berlin", secondary: "Germany", lat: 52.5200, lon: 13.4050, zoom: 12, type: "Capital", icon: "🏙️" },
+            { primary: "Germany", secondary: "Country, Europe", lat: 51.1657, lon: 10.4515, zoom: 5, type: "Country", icon: "🌍" },
+            { primary: "Sydney", secondary: "New South Wales, Australia", lat: -33.8688, lon: 151.2093, zoom: 11, type: "City", icon: "🏙️" },
+            { primary: "Australia", secondary: "Country, Oceania", lat: -25.2744, lon: 133.7751, zoom: 4, type: "Country", icon: "🌍" },
+            { primary: "Toronto", secondary: "Ontario, Canada", lat: 43.6532, lon: -79.3832, zoom: 12, type: "City", icon: "🏙️" },
+            { primary: "Canada", secondary: "Country, North America", lat: 56.1304, lon: -106.3468, zoom: 4, type: "Country", icon: "🌍" },
+            { primary: "Beijing", secondary: "China", lat: 39.9042, lon: 116.4074, zoom: 11, type: "Capital", icon: "🏙️" },
+            { primary: "Shanghai", secondary: "China", lat: 31.2304, lon: 121.4737, zoom: 11, type: "Metro City", icon: "🏙️" },
+            { primary: "China", secondary: "Country, East Asia", lat: 35.8617, lon: 104.1954, zoom: 4, type: "Country", icon: "🌍" },
+            { primary: "Bangkok", secondary: "Thailand", lat: 13.7563, lon: 100.5018, zoom: 12, type: "Capital", icon: "🏙️" },
+            { primary: "Rome", secondary: "Italy", lat: 41.9028, lon: 12.4964, zoom: 12, type: "Capital", icon: "🏙️" },
+            { primary: "Cairo", secondary: "Egypt", lat: 30.0444, lon: 31.2357, zoom: 12, type: "Capital", icon: "🏙️" },
+            { primary: "São Paulo", secondary: "Brazil", lat: -23.5505, lon: -46.6333, zoom: 11, type: "Metro City", icon: "🏙️" },
+            { primary: "Brazil", secondary: "Country, South America", lat: -14.2350, lon: -51.9253, zoom: 4, type: "Country", icon: "🌍" },
+            { primary: "Global (World)", secondary: "Worldwide Climate View", lat: 20.0, lon: 0.0, zoom: 2, type: "World", icon: "🌐" }
+        ];
+
+        // Search Input & Dropdown Handler
+        function handleMapSearchFocus(source = 'live') {
+            const inputId = source === 'dash' ? 'dashLocationSearch' : (source === 'home' ? 'homeMapSearchInput' : 'liveMapSearchInput');
+            const input = document.getElementById(inputId);
+            if (input && input.value.trim().length > 0) {
+                handleMapSearchInput(input.value, source);
+            }
+        }
+
+        function handleMapSearchInput(value, source = 'live') {
+            const clearBtnId = source === 'dash' ? 'btnDashSearchClear' : (source === 'home' ? 'btnHomeSearchClear' : 'btnMapSearchClear');
+            const dropdownId = source === 'dash' ? 'dashLocationAutocomplete' : 'liveMapAutocomplete';
+            
+            const clearBtn = document.getElementById(clearBtnId);
+            const dropdown = document.getElementById(dropdownId);
+            const query = (value || '').trim();
+
+            if (clearBtn) {
+                clearBtn.style.display = query.length > 0 ? 'block' : 'none';
+            }
+
+            if (!dropdown) return;
+
+            if (query.length === 0) {
+                dropdown.style.display = 'none';
+                dropdown.innerHTML = '';
+                currentAutocompleteItems = [];
+                activeAutocompleteIndex = -1;
+                return;
+            }
+
+            activeAutocompleteSource = source;
+            activeAutocompleteIndex = -1;
+
+            // 1. Instant local filter (0ms instant response as user types 1+ letters)
+            const lowerQ = query.toLowerCase();
+            const localMatches = PRESET_PLACES_CATALOG.filter(item => {
+                return item.primary.toLowerCase().includes(lowerQ) || 
+                       item.secondary.toLowerCase().includes(lowerQ);
+            }).slice(0, 6);
+
+            renderAutocompleteDropdown(localMatches, query, dropdown, true);
+
+            // 2. Debounced Live OSM Nominatim & Open-Meteo Query for exact worldwide suburbs/localities
+            if (mapSearchDebounceTimer) clearTimeout(mapSearchDebounceTimer);
+            if (mapSearchAbortController) {
+                try { mapSearchAbortController.abort(); } catch(e){}
+            }
+
+            if (query.length >= 2) {
+                mapSearchDebounceTimer = setTimeout(async () => {
+                    await fetchLiveLocationSuggestions(query, dropdown, localMatches);
+                }, 180);
+            }
+        }
+
+        async function fetchLiveLocationSuggestions(query, dropdownEl, initialLocalMatches) {
+            mapSearchAbortController = new AbortController();
+            const signal = mapSearchAbortController.signal;
+
+            try {
+                // Determine user country bias (India prioritized if Indian context)
+                const isUserIndia = (currentSelectedCountry === 'India') || 
+                                    (userLocation && userLocation.isGPSActive && userLocation.locationName && userLocation.locationName.toLowerCase().includes('india')) ||
+                                    (currentSelectedCountry === 'Global');
+
+                // Call OpenStreetMap Nominatim Geocoding API
+                const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&addressdetails=1&limit=8&accept-language=en`;
+                const res = await fetch(url, { signal });
+                if (!res.ok) return;
+
+                const data = await res.json();
+                if (!Array.isArray(data) || data.length === 0) return;
+
+                const fetchedResults = [];
+                for (const item of data) {
+                    if (!item.lat || !item.lon) continue;
+                    const addr = item.address || {};
+                    
+                    const locality = addr.suburb || addr.neighbourhood || addr.village || addr.hamlet || addr.quarter || addr.residential || addr.road || '';
+                    const city = addr.city || addr.town || addr.municipality || addr.county || addr.district || addr.state_district || '';
+                    const state = addr.state || addr.province || '';
+                    const country = addr.country || '';
+
+                    let primary = locality || city || item.display_name.split(',')[0].trim();
+                    const secParts = [];
+                    if (city && city !== primary) secParts.push(city);
+                    if (state && state !== primary && state !== city) secParts.push(state);
+                    if (country && country !== state) secParts.push(country);
+                    let secondary = secParts.join(', ') || (item.display_name ? item.display_name.split(',').slice(1, 4).join(',').trim() : country);
+
+                    const placeType = (item.type || item.class || 'Place').toLowerCase();
+                    let icon = '📍';
+                    let typeBadge = 'Locality';
+                    let zoom = 13;
+
+                    if (['suburb', 'neighbourhood', 'residential', 'village', 'hamlet', 'quarter', 'road', 'street'].includes(placeType)) {
+                        icon = '📍';
+                        typeBadge = 'Suburb';
+                        zoom = 14;
+                    } else if (['city', 'town', 'municipality'].includes(placeType)) {
+                        icon = '🏙️';
+                        typeBadge = 'City';
+                        zoom = 12;
+                    } else if (['state', 'administrative', 'province', 'region'].includes(placeType)) {
+                        icon = '🗺️';
+                        typeBadge = 'State';
+                        zoom = 7;
+                    } else if (placeType === 'country') {
+                        icon = '🌍';
+                        typeBadge = 'Country';
+                        zoom = 5;
+                    } else if (['attraction', 'tourism', 'historic', 'amenity', 'building'].includes(placeType)) {
+                        icon = '🏛️';
+                        typeBadge = 'Landmark';
+                        zoom = 15;
+                    }
+
+                    fetchedResults.push({
+                        primary: primary,
+                        secondary: secondary,
+                        lat: parseFloat(item.lat),
+                        lon: parseFloat(item.lon),
+                        zoom: zoom,
+                        type: typeBadge,
+                        icon: icon,
+                        countryCode: (addr.country_code || '').toLowerCase()
+                    });
+                }
+
+                // If India context, sort Indian results to top
+                if (isUserIndia) {
+                    fetchedResults.sort((a, b) => {
+                        const aIn = (a.secondary.toLowerCase().includes('india') || a.countryCode === 'in') ? -1 : 1;
+                        const bIn = (b.secondary.toLowerCase().includes('india') || b.countryCode === 'in') ? -1 : 1;
+                        return aIn - bIn;
+                    });
+                }
+
+                // Merge with local matches without exact duplicates
+                const combined = [...initialLocalMatches];
+                const seenCoords = new Set(initialLocalMatches.map(m => `${m.lat.toFixed(2)},${m.lon.toFixed(2)}`));
+
+                for (const fr of fetchedResults) {
+                    const key = `${fr.lat.toFixed(2)},${fr.lon.toFixed(2)}`;
+                    if (!seenCoords.has(key)) {
+                        seenCoords.add(key);
+                        combined.push(fr);
+                    }
+                    if (combined.length >= 8) break;
+                }
+
+                renderAutocompleteDropdown(combined, query, dropdownEl, false);
+            } catch (err) {
+                if (err.name !== 'AbortError') {
+                    console.warn("Autocomplete fetch error:", err);
+                }
+            }
+        }
+
+        function highlightMatch(text, query) {
+            if (!query) return text;
+            const cleanQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`(${cleanQuery})`, 'gi');
+            return text.replace(regex, '<mark>$1</mark>');
+        }
+
+        function renderAutocompleteDropdown(items, query, dropdownEl, isInitialLocal) {
+            if (!dropdownEl) return;
+            if (!items || items.length === 0) {
+                if (isInitialLocal) {
+                    dropdownEl.innerHTML = `<div class="map-auto-loading"><span>🔍 Searching locations for "<strong>${query}</strong>"...</span></div>`;
+                    dropdownEl.style.display = 'block';
+                } else {
+                    dropdownEl.innerHTML = `<div class="map-auto-loading"><span>❌ No matching places found. Try another city or state.</span></div>`;
+                    dropdownEl.style.display = 'block';
+                }
+                currentAutocompleteItems = [];
+                return;
+            }
+
+            currentAutocompleteItems = items;
+            activeAutocompleteIndex = -1;
+
+            let html = '';
+            items.forEach((item, idx) => {
+                const highlightedPrimary = highlightMatch(item.primary, query);
+                const highlightedSecondary = highlightMatch(item.secondary, query);
+                html += `
+                    <div class="map-autocomplete-item" id="autoItem_${idx}" onclick="selectAutocompleteItem(${idx})" onmouseenter="setActiveAutocompleteIndex(${idx})">
+                        <div class="map-auto-icon">${item.icon || '📍'}</div>
+                        <div class="map-auto-content">
+                            <div class="map-auto-title">${highlightedPrimary}</div>
+                            <div class="map-auto-subtitle">${highlightedSecondary}</div>
+                        </div>
+                        <span class="map-auto-badge">${item.type || 'Location'}</span>
+                    </div>
+                `;
+            });
+
+            dropdownEl.innerHTML = html;
+            dropdownEl.style.display = 'block';
+        }
+
+        function setActiveAutocompleteIndex(idx) {
+            activeAutocompleteIndex = idx;
+            const items = document.querySelectorAll('.map-autocomplete-item');
+            items.forEach((el, i) => {
+                if (i === idx) el.classList.add('active');
+                else el.classList.remove('active');
+            });
+        }
+
+        function selectAutocompleteItem(idx) {
+            if (idx < 0 || idx >= currentAutocompleteItems.length) return;
+            const item = currentAutocompleteItems[idx];
+            const source = activeAutocompleteSource;
+
+            const inputId = source === 'dash' ? 'dashLocationSearch' : (source === 'home' ? 'homeMapSearchInput' : 'liveMapSearchInput');
+            const clearBtnId = source === 'dash' ? 'btnDashSearchClear' : (source === 'home' ? 'btnHomeSearchClear' : 'btnMapSearchClear');
+            const dropdownId = source === 'dash' ? 'dashLocationAutocomplete' : 'liveMapAutocomplete';
+
+            const input = document.getElementById(inputId);
+            const clearBtn = document.getElementById(clearBtnId);
+            const dropdown = document.getElementById(dropdownId);
+
+            const fullName = `${item.primary}, ${item.secondary}`;
+            if (input) input.value = item.primary;
+            if (clearBtn) clearBtn.style.display = 'block';
+            if (dropdown) {
+                dropdown.style.display = 'none';
+                dropdown.innerHTML = '';
+            }
+
+            // Perform Action based on source
+            if (source === 'dash') {
+                document.getElementById('dashActiveLocationTitle').innerText = fullName;
+                document.getElementById('dashForecastLoc').innerText = fullName;
+                fetchLiveWeatherByCoords(item.lat, item.lon, fullName);
+            } else {
+                if (liveMapInstance) {
+                    liveMapInstance.flyTo([item.lat, item.lon], item.zoom || 13, {
+                        duration: 1.4,
+                        easeLinearity: 0.25
+                    });
+
+                    if (pinnedMarker) liveMapInstance.removeLayer(pinnedMarker);
+                    pinnedMarker = L.marker([item.lat, item.lon], {
+                        icon: L.divIcon({
+                            className: 'custom-div-icon',
+                            html: `<div class="leaflet-custom-marker" style="background:#E65100; box-shadow:0 3px 12px rgba(230,81,0,0.6); padding:4px 10px; border-radius:12px; font-weight:800; color:#fff; font-size:0.78rem; white-space:nowrap;">📍 ${item.primary}</div>`,
+                            iconSize: [140, 28],
+                            iconAnchor: [70, 14]
+                        })
+                    }).addTo(liveMapInstance);
+                }
+
+                inspectLocation(item.lat, item.lon, fullName);
+
+                if (source === 'home') {
+                    switchTab('map');
+                }
+            }
+        }
+
+        function handleMapSearchKeydown(event, source = 'live') {
+            activeAutocompleteSource = source;
+            const dropdownId = source === 'dash' ? 'dashLocationAutocomplete' : 'liveMapAutocomplete';
+            const dropdown = document.getElementById(dropdownId);
+
+            if (dropdown && dropdown.style.display !== 'none' && currentAutocompleteItems.length > 0) {
+                if (event.key === 'ArrowDown') {
+                    event.preventDefault();
+                    let next = activeAutocompleteIndex + 1;
+                    if (next >= currentAutocompleteItems.length) next = 0;
+                    setActiveAutocompleteIndex(next);
+                    const el = document.getElementById(`autoItem_${next}`);
+                    if (el) el.scrollIntoView({ block: 'nearest' });
+                    return;
+                } else if (event.key === 'ArrowUp') {
+                    event.preventDefault();
+                    let prev = activeAutocompleteIndex - 1;
+                    if (prev < 0) prev = currentAutocompleteItems.length - 1;
+                    setActiveAutocompleteIndex(prev);
+                    const el = document.getElementById(`autoItem_${prev}`);
+                    if (el) el.scrollIntoView({ block: 'nearest' });
+                    return;
+                } else if (event.key === 'Enter') {
+                    event.preventDefault();
+                    if (activeAutocompleteIndex >= 0 && activeAutocompleteIndex < currentAutocompleteItems.length) {
+                        selectAutocompleteItem(activeAutocompleteIndex);
+                        return;
+                    }
+                } else if (event.key === 'Escape') {
+                    dropdown.style.display = 'none';
+                    return;
+                }
+            }
+
+            if (event.key === 'Enter') {
+                if (source === 'dash') {
+                    searchDashboardLocation();
+                } else {
+                    searchLocationOnMap(source);
+                }
+            }
+        }
+
+        // Close autocomplete dropdowns when clicking outside
+        document.addEventListener('click', function(e) {
+            const liveWrapper = document.getElementById('liveMapSearchWrapper');
+            const dashWrapper = document.getElementById('dashLocationSearchWrapper');
+
+            if (liveWrapper && !liveWrapper.contains(e.target)) {
+                const drop = document.getElementById('liveMapAutocomplete');
+                if (drop) drop.style.display = 'none';
+            }
+            if (dashWrapper && !dashWrapper.contains(e.target)) {
+                const drop = document.getElementById('dashLocationAutocomplete');
+                if (drop) drop.style.display = 'none';
+            }
+        });
+
+        // HIGH-PRECISION LOCATION RESOLUTION ENGINE (Prioritizes Local Suburbs, Towns, Indian Cities & Global Places)
+        async function resolveLocationAccurately(rawQuery) {
+            const query = (rawQuery || '').trim();
+            if (!query) return null;
+
+            const lowerQuery = query.toLowerCase();
+
+            // 1. Direct match with preset catalog
+            const presetMatch = PRESET_PLACES_CATALOG.find(p => 
+                p.primary.toLowerCase() === lowerQuery || 
+                `${p.primary}, ${p.secondary}`.toLowerCase() === lowerQuery
+            );
+            if (presetMatch) {
+                return {
+                    lat: presetMatch.lat,
+                    lon: presetMatch.lon,
+                    zoom: presetMatch.zoom || 13,
+                    name: `${presetMatch.primary}, ${presetMatch.secondary}`,
+                    country: presetMatch.secondary
+                };
+            }
+
+            // 2. Direct match with countryCoords (case-insensitive)
+            for (const [cName, cCoord] of Object.entries(countryCoords)) {
+                if (cName.toLowerCase() === lowerQuery) {
+                    return {
+                        lat: cCoord.lat,
+                        lon: cCoord.lon,
+                        zoom: cCoord.zoom || 5,
+                        name: cName,
+                        country: cName
+                    };
+                }
+            }
+
+            // Also check weatherCityPins database for instant exact matches
+            const cityPinMatch = weatherCityPins.find(p => 
+                p.name.toLowerCase() === lowerQuery || 
+                (p.state && `${p.name}, ${p.state}`.toLowerCase() === lowerQuery)
+            );
+            if (cityPinMatch) {
+                const fullName = [cityPinMatch.name, cityPinMatch.state, cityPinMatch.country].filter(Boolean).join(', ');
+                return {
+                    lat: cityPinMatch.lat,
+                    lon: cityPinMatch.lon,
+                    zoom: 11,
+                    name: fullName,
+                    country: cityPinMatch.country
+                };
+            }
+
+            // Determine if user has country bias (default to India if in India or Global)
+            const isUserIndia = (currentSelectedCountry === 'India') || 
+                                (userLocation && userLocation.isGPSActive && userLocation.locationName && userLocation.locationName.toLowerCase().includes('india')) ||
+                                (currentSelectedCountry === 'Global');
+
+            // Helper to clean & format OpenStreetMap Nominatim response
+            const parseNominatimItem = (item) => {
+                if (!item || !item.lat || !item.lon) return null;
+                const addr = item.address || {};
+                const locality = addr.suburb || addr.neighbourhood || addr.village || addr.hamlet || addr.quarter || addr.residential || addr.road || '';
+                const city = addr.city || addr.town || addr.municipality || addr.county || addr.state_district || addr.district || '';
+                const state = addr.state || addr.province || '';
+                const country = addr.country || '';
+
+                // Build a clean, non-repetitive name
+                const parts = [];
+                if (locality) parts.push(locality);
+                if (city && city !== locality) parts.push(city);
+                if (state && state !== city) parts.push(state);
+                if (country && country !== state) parts.push(country);
+
+                let formattedName = parts.length > 0 ? parts.join(', ') : (item.display_name ? item.display_name.split(',').slice(0, 3).join(',') : query);
+
+                // Compute zoom level dynamically based on place type
+                let zoom = 12;
+                const placeType = (item.type || '').toLowerCase();
+                if (['suburb', 'neighbourhood', 'residential', 'village', 'hamlet', 'quarter', 'road', 'highway', 'street', 'locality'].includes(placeType)) {
+                    zoom = 13;
+                } else if (['city', 'town', 'municipality'].includes(placeType)) {
+                    zoom = 11;
+                } else if (['state', 'administrative', 'province', 'region'].includes(placeType)) {
+                    zoom = 7;
+                } else if (placeType === 'country') {
+                    zoom = 5;
+                }
+
+                return {
+                    lat: parseFloat(item.lat),
+                    lon: parseFloat(item.lon),
+                    zoom: zoom,
+                    name: formattedName,
+                    country: country,
+                    countryCode: (addr.country_code || '').toLowerCase()
+                };
+            };
+
+            // 3. Query OpenStreetMap Nominatim (The most detailed and accurate worldwide & Indian locality database)
+            try {
+                const nominatimUrl = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&addressdetails=1&limit=8&accept-language=en`;
+                const res = await fetch(nominatimUrl);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data) && data.length > 0) {
+                        let chosen = null;
+                        if (isUserIndia) {
+                            chosen = data.find(d => (d.address && (d.address.country_code === 'in' || d.address.country === 'India')));
+                        } else if (currentSelectedCountry && currentSelectedCountry !== 'Global') {
+                            chosen = data.find(d => (d.address && d.address.country && d.address.country.toLowerCase() === currentSelectedCountry.toLowerCase()));
+                        }
+                        if (!chosen) chosen = data[0];
+
+                        const parsed = parseNominatimItem(chosen);
+                        if (parsed) return parsed;
+                    }
+                }
+            } catch (e) {
+                console.warn("Nominatim search failed, trying fallback:", e);
+            }
+
+            // 4. If query didn't have country name and isUserIndia is true, try appending ", India" to Nominatim
+            if (isUserIndia && !lowerQuery.includes('india')) {
+                try {
+                    const indiaQueryUrl = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query + ', India')}&addressdetails=1&limit=5&accept-language=en`;
+                    const res = await fetch(indiaQueryUrl);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (Array.isArray(data) && data.length > 0) {
+                            const parsed = parseNominatimItem(data[0]);
+                            if (parsed) return parsed;
+                        }
+                    }
+                } catch (e) {
+                    console.warn("Nominatim India appended search failed:", e);
+                }
+            }
+
+            // 5. Open-Meteo Geocoding API fallback
+            try {
+                const meteoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=10&language=en&format=json`;
+                const res = await fetch(meteoUrl);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.results && data.results.length > 0) {
+                        let chosen = null;
+                        if (isUserIndia) {
+                            chosen = data.results.find(r => r.country === 'India' || r.country_code === 'IN');
+                        } else if (currentSelectedCountry && currentSelectedCountry !== 'Global') {
+                            chosen = data.results.find(r => r.country && r.country.toLowerCase() === currentSelectedCountry.toLowerCase());
+                        }
+                        if (!chosen) chosen = data.results[0];
+
+                        const name = [chosen.name, chosen.admin1, chosen.country].filter(Boolean).join(', ');
+                        return {
+                            lat: chosen.latitude,
+                            lon: chosen.longitude,
+                            zoom: (chosen.feature_code && chosen.feature_code.startsWith('PPL')) ? 11 : 8,
+                            name: name,
+                            country: chosen.country || ''
+                        };
+                    }
+                }
+            } catch (e) {
+                console.warn("Open-Meteo geocoding fallback failed:", e);
+            }
+
+            return null;
+        }
+
         async function searchLocationOnMap(source) {
             const inputId = source === 'home' ? 'homeMapSearchInput' : 'liveMapSearchInput';
             const input = document.getElementById(inputId);
             const query = input ? input.value.trim() : '';
             if (!query) return;
 
-            try {
-                // Open-Meteo Geocoding API lookup
-                const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=5&language=en&format=json`;
-                const res = await fetch(geoUrl);
-                const data = await res.json();
-                
-                if (data.results && data.results.length > 0) {
-                    const first = data.results[0];
-                    const lat = first.latitude;
-                    const lon = first.longitude;
-                    const name = [first.name, first.admin1, first.country].filter(Boolean).join(', ');
+            const chip = document.getElementById('mapCoordChipText');
+            if (chip) chip.innerText = `🔍 Locating "${query}"...`;
 
+            try {
+                const result = await resolveLocationAccurately(query);
+                if (result) {
                     if (liveMapInstance) {
-                        liveMapInstance.flyTo([lat, lon], 8);
+                        liveMapInstance.flyTo([result.lat, result.lon], result.zoom || 12, {
+                            duration: 1.5,
+                            easeLinearity: 0.25
+                        });
+
                         if (pinnedMarker) liveMapInstance.removeLayer(pinnedMarker);
-                        pinnedMarker = L.marker([lat, lon], {
+                        pinnedMarker = L.marker([result.lat, result.lon], {
                             icon: L.divIcon({
                                 className: 'custom-div-icon',
-                                html: `<div class="leaflet-custom-marker" style="background:#E65100;">📍 ${name}</div>`,
-                                iconSize: [120, 26],
-                                iconAnchor: [60, 13]
+                                html: `<div class="leaflet-custom-marker" style="background:#E65100; box-shadow:0 2px 10px rgba(230,81,0,0.6); padding:4px 10px; border-radius:12px; font-weight:800; color:#fff; font-size:0.78rem; white-space:nowrap;">📍 ${result.name}</div>`,
+                                iconSize: [140, 28],
+                                iconAnchor: [70, 14]
                             })
                         }).addTo(liveMapInstance);
                     }
 
-                    inspectLocation(lat, lon, name);
-                } else if (countryCoords[query]) {
-                    const c = countryCoords[query];
-                    if (liveMapInstance) liveMapInstance.flyTo([c.lat, c.lon], c.zoom);
-                    inspectLocation(c.lat, c.lon, query);
+                    inspectLocation(result.lat, result.lon, result.name);
+
+                    if (source === 'home') {
+                        switchTab('map');
+                    }
                 } else {
-                    alert(`Could not find "${query}". Please check spelling or try another city/state/country.`);
+                    alert(`Could not find "${query}". Please check the spelling or specify city/state (e.g. "${query}, Maharashtra" or "${query}, India").`);
+                    if (chip && liveMapInstance) {
+                        const center = liveMapInstance.getCenter();
+                        chip.innerText = `Lat: ${center.lat.toFixed(2)}°, Lon: ${center.lng.toFixed(2)}° • Zoom: ${liveMapInstance.getZoom()}x`;
+                    }
                 }
             } catch (err) {
                 console.error("Geocoding failed", err);
+                alert("Location search encountered an error. Please try again.");
             }
         }
 
@@ -3776,23 +5129,14 @@
             if (!query) return;
 
             try {
-                const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=5&language=en&format=json`;
-                const res = await fetch(geoUrl);
-                const data = await res.json();
-
-                if (data.results && data.results.length > 0) {
-                    const first = data.results[0];
-                    const lat = first.latitude;
-                    const lon = first.longitude;
-                    const name = [first.name, first.admin1, first.country].filter(Boolean).join(', ');
-                    
+                const result = await resolveLocationAccurately(query);
+                if (result) {
+                    const name = result.name;
                     document.getElementById('dashActiveLocationTitle').innerText = name;
                     document.getElementById('dashForecastLoc').innerText = name;
-                    fetchLiveWeatherByCoords(lat, lon, name);
-                } else if (countryCoords[query]) {
-                    selectQuickCountry(query);
+                    fetchLiveWeatherByCoords(result.lat, result.lon, name);
                 } else {
-                    alert(`Location "${query}" not found. Try searching a major city or country name.`);
+                    alert(`Location "${query}" not found. Try searching a locality, city or state (e.g. "Kashimira, Mumbai" or "Delhi").`);
                 }
             } catch (e) {
                 console.error("Dashboard search error", e);
@@ -3913,16 +5257,143 @@
             accuracy: null,
             locationName: '',
             isGPSActive: false,
+            isPermissionDenied: false,
             timestamp: null
         };
 
         let userMapMarker = null;
         let userMapCircle = null;
 
+        // Check Permissions Status for GPS & Notifications
+        async function checkPermissionsStatus() {
+            // 1. Check Geolocation Permission & auto-fetch immediately upon grant
+            if (navigator.permissions && navigator.permissions.query) {
+                try {
+                    const geoStatus = await navigator.permissions.query({ name: 'geolocation' });
+                    updateGpsPermissionUI(geoStatus.state);
+                    
+                    if (geoStatus.state === 'granted' && (!userLocation.isGPSActive || !userLocation.lat)) {
+                        requestUserLiveLocation(false);
+                    }
+
+                    geoStatus.onchange = () => {
+                        updateGpsPermissionUI(geoStatus.state);
+                        if (geoStatus.state === 'granted') {
+                            requestUserLiveLocation(false);
+                        }
+                    };
+                } catch (e) {
+                    console.log("Geolocation permission query not supported:", e);
+                }
+            }
+
+            // 2. Check Notification Permission
+            updateNotificationPermissionUI();
+
+            // 3. Update Permissions Onboarding Banner Visibility
+            updatePermissionsBannerVisibility();
+        }
+
+        function updateGpsPermissionUI(state) {
+            const gpsBadge = document.getElementById('permGpsBadge');
+            const topGpsBtn = document.getElementById('topGpsStatusBtn');
+            const topGpsLabel = document.getElementById('topGpsStatusLabel');
+            const permGpsActionBtn = document.getElementById('permGpsActionBtn');
+
+            if (state === 'granted') {
+                userLocation.isPermissionDenied = false;
+                if (gpsBadge) {
+                    gpsBadge.className = 'perm-badge-status granted';
+                    gpsBadge.innerText = '✅ Allowed';
+                }
+                if (permGpsActionBtn) permGpsActionBtn.innerText = 'Locate';
+                if (topGpsBtn) {
+                    topGpsBtn.className = 'top-gps-pill active';
+                }
+                if (topGpsLabel) {
+                    topGpsLabel.innerText = userLocation.isGPSActive ? '📍 GPS Active' : '📍 Locate Me';
+                }
+                // Auto-fetch if not already active
+                if (!userLocation.isGPSActive || !userLocation.lat) {
+                    requestUserLiveLocation(false);
+                }
+            } else if (state === 'denied') {
+                userLocation.isPermissionDenied = true;
+                userLocation.isGPSActive = false;
+                if (gpsBadge) {
+                    gpsBadge.className = 'perm-badge-status denied';
+                    gpsBadge.innerText = '🚫 Blocked';
+                }
+                if (permGpsActionBtn) permGpsActionBtn.innerText = 'Fix';
+                if (topGpsBtn) {
+                    topGpsBtn.className = 'top-gps-pill blocked';
+                }
+                if (topGpsLabel) {
+                    topGpsLabel.innerText = '⚠️ GPS Blocked';
+                }
+            } else {
+                userLocation.isPermissionDenied = false;
+                if (gpsBadge) {
+                    gpsBadge.className = 'perm-badge-status prompt';
+                    gpsBadge.innerText = '⚠️ Pending';
+                }
+                if (permGpsActionBtn) permGpsActionBtn.innerText = 'Allow';
+                if (topGpsBtn) {
+                    topGpsBtn.className = 'top-gps-pill prompt';
+                }
+                if (topGpsLabel) {
+                    topGpsLabel.innerText = 'Enable GPS';
+                }
+            }
+        }
+
+        function updatePermissionsBannerVisibility() {
+            const container = document.getElementById('settingsPermissionsContainer');
+            if (!container) return;
+
+            const notifGranted = ("Notification" in window) && (Notification.permission === 'granted');
+            const gpsGranted = userLocation.isGPSActive || (!userLocation.isPermissionDenied && localStorage.getItem('climate_gps_granted') === 'true');
+
+            // Ek baar access dene ke baad (both granted), don't show the permission prompt banner
+            if (notifGranted && gpsGranted) {
+                container.style.display = 'none';
+            } else {
+                container.style.display = 'block';
+            }
+        }
+
+        function handleTopGpsClick() {
+            if (userLocation.isPermissionDenied) {
+                showLocationRecoveryModal();
+            } else if (userLocation.isGPSActive) {
+                viewUserLocationOnMap();
+                fetchLiveWeather();
+            } else {
+                requestUserLiveLocation(true);
+            }
+        }
+
+        function showLocationRecoveryModal() {
+            const modal = document.getElementById('locationRecoveryModal');
+            if (modal) modal.style.display = 'flex';
+        }
+
+        function hideLocationRecoveryModal() {
+            const modal = document.getElementById('locationRecoveryModal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function retryGpsFromModal() {
+            hideLocationRecoveryModal();
+            requestUserLiveLocation(true);
+        }
+
         async function requestUserLiveLocation(userTriggered = false) {
             const badgeText = document.getElementById('userLocationBadgeText');
             const nameDisplay = document.getElementById('userLocationNameDisplay');
             const coordsDisplay = document.getElementById('userLocationCoordsDisplay');
+            const topGpsBtn = document.getElementById('topGpsStatusBtn');
+            const topGpsLabel = document.getElementById('topGpsStatusLabel');
             
             if (badgeText) badgeText.innerText = "Requesting GPS...";
             if (nameDisplay) nameDisplay.innerHTML = `<strong>Connecting to device GPS satellite...</strong>`;
@@ -3945,7 +5416,14 @@
                     userLocation.lon = lon;
                     userLocation.accuracy = accuracy;
                     userLocation.isGPSActive = true;
+                    userLocation.isPermissionDenied = false;
                     userLocation.timestamp = new Date();
+                    try { localStorage.setItem('climate_gps_granted', 'true'); } catch(e){}
+
+                    hideLocationRecoveryModal();
+                    updateGpsPermissionUI('granted');
+                    if (topGpsBtn) topGpsBtn.className = 'top-gps-pill active';
+                    if (topGpsLabel) topGpsLabel.innerText = '📍 GPS Active';
 
                     if (coordsDisplay) {
                         coordsDisplay.innerText = `Lat: ${lat.toFixed(4)}°, Lon: ${lon.toFixed(4)}° (±${Math.round(accuracy)}m)`;
@@ -3955,22 +5433,41 @@
                     const locName = await reverseGeocode(lat, lon);
                     userLocation.locationName = locName;
 
+                    // Update Dashboard Title
+                    const dashTitle = document.getElementById('dashActiveLocationTitle');
+                    const dashLoc = document.getElementById('dashForecastLoc');
+                    if (dashTitle) dashTitle.innerText = locName;
+                    if (dashLoc) dashLoc.innerText = locName;
+
                     // Fetch live weather using exact GPS coords
                     await fetchLiveWeatherByCoords(lat, lon, locName, true);
 
                     // Update Map with User Pin
                     updateUserMapMarker(lat, lon, locName, accuracy);
+                    checkPermissionsStatus();
                 },
                 (error) => {
                     console.warn("Geolocation access notice:", error.message);
                     if (badgeText) badgeText.innerText = currentSelectedCountry;
                     if (nameDisplay) {
-                        nameDisplay.innerHTML = `<strong>${currentSelectedCountry}</strong> (GPS not enabled — tap '📍 Locate Me')`;
+                        nameDisplay.innerHTML = `<strong>${currentSelectedCountry}</strong> (GPS not active — tap '📍 Locate Me')`;
                     }
-                    if (userTriggered && error.code === 1) {
-                        alert("Location permission was denied. Please allow location access in your browser to enable live GPS climate detection.");
+
+                    if (error.code === 1) { // PERMISSION_DENIED
+                        userLocation.isPermissionDenied = true;
+                        userLocation.isGPSActive = false;
+                        updateGpsPermissionUI('denied');
+                        if (userTriggered) {
+                            showLocationRecoveryModal();
+                        }
+                    } else if (error.code === 2) { // POSITION_UNAVAILABLE
+                        if (userTriggered) alert("GPS Position Unavailable. Please verify device location/GPS is turned on in phone settings.");
+                    } else if (error.code === 3) { // TIMEOUT
+                        if (userTriggered) alert("GPS request timed out. Retrying with broad positioning...");
                     }
+
                     fetchLiveWeather(currentSelectedCountry);
+                    checkPermissionsStatus();
                 },
                 {
                     enableHighAccuracy: true,
@@ -4897,52 +6394,144 @@
             `).join('');
         }
 
-        // Emergency Broadcast Engine
+        // Emergency Broadcast Engine & Robust Multi-Tone Audio Synthesizer
         const alertHistory = [];
+        let globalAudioCtx = null;
 
-        function playAlertBeep() {
+        function getAudioContext() {
             try {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                if (!AudioContext) return;
-                const ctx = new AudioContext();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(587.33, ctx.currentTime);
-                osc.frequency.setValueAtTime(880, ctx.currentTime + 0.15);
-                gain.gain.setValueAtTime(0.2, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.45);
+                if (!globalAudioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) {
+                        globalAudioCtx = new AudioContextClass();
+                    }
+                }
+                if (globalAudioCtx && globalAudioCtx.state === 'suspended') {
+                    globalAudioCtx.resume();
+                }
+                return globalAudioCtx;
             } catch (e) {
-                console.log("Audio not allowed", e);
+                console.warn("Web AudioContext initialization notice:", e);
+                return null;
+            }
+        }
+
+        // Global Auto-Unlock for Mobile & Desktop Browsers
+        ['click', 'touchstart', 'keydown'].forEach(evtType => {
+            document.addEventListener(evtType, () => {
+                const ctx = getAudioContext();
+                if (ctx && ctx.state === 'suspended') {
+                    ctx.resume();
+                }
+            }, { once: false, passive: true });
+        });
+
+        function playNotificationSound(type = 'chime') {
+            if (notificationSettings && notificationSettings.soundEnabled === false) {
+                return; // User muted notification sounds
+            }
+
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+
+                const now = ctx.currentTime;
+
+                if (type === 'critical' || type === 'emergency' || type === 'siren') {
+                    // Urgent Dual-Frequency Emergency Siren Pattern (Pulsed 880Hz / 587.33Hz)
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    
+                    // Siren pulse curve
+                    osc.frequency.setValueAtTime(587.33, now);
+                    osc.frequency.linearRampToValueAtTime(880, now + 0.15);
+                    osc.frequency.linearRampToValueAtTime(587.33, now + 0.30);
+                    osc.frequency.linearRampToValueAtTime(880, now + 0.45);
+                    osc.frequency.linearRampToValueAtTime(587.33, now + 0.60);
+
+                    gain.gain.setValueAtTime(0.01, now);
+                    gain.gain.linearRampToValueAtTime(0.28, now + 0.05);
+                    gain.gain.setValueAtTime(0.28, now + 0.50);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.70);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.75);
+                } else {
+                    // Crystal-Clear Harmonic Notification Chime (C5 -> E5 -> G5 -> C6)
+                    const notes = [
+                        { freq: 523.25, time: 0.00, dur: 0.28, gain: 0.22 },  // C5
+                        { freq: 659.25, time: 0.08, dur: 0.28, gain: 0.24 },  // E5
+                        { freq: 783.99, time: 0.16, dur: 0.32, gain: 0.25 },  // G5
+                        { freq: 1046.50, time: 0.24, dur: 0.45, gain: 0.26 }  // C6
+                    ];
+
+                    notes.forEach(n => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(n.freq, now + n.time);
+
+                        gain.gain.setValueAtTime(0.001, now + n.time);
+                        gain.gain.linearRampToValueAtTime(n.gain, now + n.time + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + n.time + n.dur);
+
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        
+                        osc.start(now + n.time);
+                        osc.stop(now + n.time + n.dur + 0.05);
+                    });
+                }
+            } catch (e) {
+                console.warn("Audio notification sound notice:", e);
+            }
+        }
+
+        // Backward compatibility alias
+        function playAlertBeep() {
+            playNotificationSound('critical');
+        }
+
+        function testNotificationSound(type = 'chime') {
+            const ctx = getAudioContext();
+            if (ctx && ctx.state === 'suspended') {
+                ctx.resume();
+            }
+            playNotificationSound(type);
+            showNotifStatusBanner(type === 'critical' ? '🚨 Playing Emergency Siren Tone...' : '🎵 Playing Daily Fact Notification Chime...', true);
+        }
+
+        function toggleNotificationSound(enabled) {
+            notificationSettings.soundEnabled = enabled;
+            saveNotificationSettings();
+            if (enabled) {
+                testNotificationSound('chime');
+                showNotifStatusBanner("🔊 Notification audio sounds & chimes enabled!", true);
+            } else {
+                showNotifStatusBanner("🔇 Notification audio sounds muted.", false);
             }
         }
 
         function triggerAdminAlert(title, message, severity = 'CRITICAL') {
-            playAlertBeep();
-            const banner = document.getElementById('emergencyBanner');
-            if (banner) {
-                document.getElementById('bannerTitle').innerText = `🚨 ${severity}: ${title.toUpperCase()}`;
-                document.getElementById('bannerMessage').innerText = message;
-                banner.style.display = 'block';
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-
-            if ("Notification" in window && Notification.permission === "granted") {
-                new Notification(`🚨 Climate Alert: ${title}`, { body: message });
-            }
+            sendSystemAndAppNotification({
+                title: `🚨 ${severity}: ${title}`,
+                body: message,
+                tag: 'climate-admin-alert',
+                requireInteraction: true,
+                tab: 'home',
+                isCritical: true
+            });
 
             const msgEl = document.getElementById('alertSuccessMsg');
             if (msgEl) {
-                msgEl.innerText = `✅ Dispatched "${title}" alert directly to notification bar!`;
+                msgEl.innerText = `✅ Dispatched "${title}" alert directly to phone panel & web app!`;
                 msgEl.style.display = 'block';
                 setTimeout(() => { msgEl.style.display = 'none'; }, 5000);
             }
-
-            updateAlertHistory(title, message, severity);
         }
 
         function dismissEmergencyBanner() {
@@ -5542,6 +7131,11 @@
             const userQuery = input.value.trim();
             input.value = '';
 
+            // Auto-clear previous messages and stop ongoing audio readout
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            const container = document.getElementById('disasterChatMessages');
+            if (container) container.innerHTML = '';
+
             // Render User bubble
             appendChatMessage('user', userQuery);
 
@@ -5549,7 +7143,7 @@
             setTimeout(() => {
                 const aiResult = generateDisasterAIResponse(userQuery);
                 appendChatMessage('bot', aiResult.html, aiResult.speech);
-            }, 300);
+            }, 250);
         }
 
         // Knowledge Extraction & Rule-based Matcher for Natural Emergency Queries
@@ -5837,8 +7431,114 @@
         }
 
         // ==========================================
-        // WEB NOTIFICATIONS & SCHEDULED FACT ENGINE
+        // SERVICE WORKER & SYSTEM TRAY NOTIFICATIONS
         // ==========================================
+        let swRegistration = null;
+
+        async function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                try {
+                    swRegistration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+                    console.log('Climate Awareness Service Worker active:', swRegistration);
+                    
+                    navigator.serviceWorker.addEventListener('message', (event) => {
+                        if (event.data && event.data.type === 'SWITCH_TAB' && event.data.tab) {
+                            switchTab(event.data.tab);
+                        }
+                    });
+                } catch (err) {
+                    console.warn('Service Worker registration skipped or unavailable:', err);
+                }
+            }
+        }
+
+        // Unified System Tray + In-App Notification Dispatcher
+        async function sendSystemAndAppNotification({
+            title,
+            body,
+            icon = '/assets/climate_awareness_logo.svg',
+            badge = '/assets/climate_awareness_logo.svg',
+            vibrate = [250, 100, 250],
+            tag = 'climate-notification',
+            requireInteraction = false,
+            tab = 'home',
+            isCritical = false
+        }) {
+            // 1. Deliver to phone notification panel / desktop system tray
+            if ("Notification" in window && Notification.permission === "granted") {
+                try {
+                    if (swRegistration && swRegistration.showNotification) {
+                        await swRegistration.showNotification(title, {
+                            body: body,
+                            icon: icon,
+                            badge: badge,
+                            vibrate: vibrate,
+                            tag: tag,
+                            renotify: true,
+                            requireInteraction: requireInteraction,
+                            data: { url: '/', tab: tab }
+                        });
+                    } else if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+                        navigator.serviceWorker.controller.postMessage({
+                            type: 'SHOW_NOTIFICATION',
+                            payload: { title, body, icon, badge, vibrate, tag, requireInteraction, data: { url: '/', tab } }
+                        });
+                    } else {
+                        const notif = new Notification(title, {
+                            body: body,
+                            icon: icon,
+                            badge: badge,
+                            tag: tag,
+                            requireInteraction: requireInteraction
+                        });
+                        notif.onclick = () => {
+                            window.focus();
+                            if (tab) switchTab(tab);
+                            notif.close();
+                        };
+                    }
+                } catch (err) {
+                    console.warn("System notification dispatch fallback:", err);
+                    try {
+                        const notif = new Notification(title, { body, icon });
+                        notif.onclick = () => {
+                            window.focus();
+                            if (tab) switchTab(tab);
+                            notif.close();
+                        };
+                    } catch (e2) {
+                        console.warn("Direct Notification fallback:", e2);
+                    }
+                }
+            }
+
+            // 2. Play audible siren/chime with user sound preference
+            if (isCritical) {
+                playNotificationSound('critical');
+            } else {
+                playNotificationSound('chime');
+            }
+
+            // 3. Update in-app emergency alert banner if critical
+            if (isCritical) {
+                const banner = document.getElementById('emergencyBanner');
+                if (banner) {
+                    const bTitle = document.getElementById('bannerTitle');
+                    const bMsg = document.getElementById('bannerMessage');
+                    if (bTitle) bTitle.innerText = `🚨 ${title.toUpperCase()}`;
+                    if (bMsg) bMsg.innerText = body;
+                    banner.style.display = 'block';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+
+            // 4. In-App Toast
+            showInAppFactToast(title, body, false, tab);
+
+            // 5. Record in history
+            updateAlertHistory(title, body, isCritical ? 'CRITICAL' : 'INFO');
+        }
+
         const educationalClimateFacts = [
             { title: "Global Heat Record", fact: "The 10 warmest years in recorded history have all occurred since 2010. Climate action is critical to stabilize global temperatures." },
             { title: "Renewable Energy Surge", fact: "Renewable energy generation grew by over 80% globally in the last decade, displacing billions of tons of fossil carbon emissions." },
@@ -5855,6 +7555,7 @@
             dailyFactEnabled: true,
             scheduledTime: "09:00", // 24-hour HH:MM format
             highAlertsEnabled: true,
+            soundEnabled: true,
             lastFactDateSent: null
         };
 
@@ -5871,10 +7572,12 @@
             const switchEl = document.getElementById('dailyFactNotificationSwitch');
             const timeEl = document.getElementById('dailyFactScheduledTime');
             const highAlertSwitch = document.getElementById('highAlertNotificationSwitch');
+            const soundSwitch = document.getElementById('notificationSoundSwitch');
 
             if (switchEl) switchEl.checked = notificationSettings.dailyFactEnabled;
             if (timeEl) timeEl.value = notificationSettings.scheduledTime || "09:00";
             if (highAlertSwitch) highAlertSwitch.checked = notificationSettings.highAlertsEnabled !== false;
+            if (soundSwitch) soundSwitch.checked = notificationSettings.soundEnabled !== false;
 
             updateNotificationPermissionUI();
             initScheduledFactService();
@@ -5892,11 +7595,17 @@
             const badge = document.getElementById('notificationPermissionBadge');
             const reqBtn = document.getElementById('requestNotifPermBtn');
             const subtext = document.getElementById('dailyFactStatusSubtext');
+            const permNotifBadge = document.getElementById('permNotifBadge');
+            const permNotifActionBtn = document.getElementById('permNotifActionBtn');
 
             if (!("Notification" in window)) {
                 if (badge) {
-                    badge.innerText = "❌ Web Notifications not supported in this browser";
+                    badge.innerText = "❌ System Notifications not supported";
                     badge.style.color = "#C62828";
+                }
+                if (permNotifBadge) {
+                    permNotifBadge.className = 'perm-badge-status denied';
+                    permNotifBadge.innerText = '❌ Unavailable';
                 }
                 if (reqBtn) reqBtn.style.display = "none";
                 return;
@@ -5904,25 +7613,35 @@
 
             if (Notification.permission === "granted") {
                 if (badge) {
-                    badge.innerText = "✅ Permission Granted (Active)";
+                    badge.innerText = "✅ Permission Granted (Active on Phone & Web)";
                     badge.style.color = "#2E7D32";
                 }
+                if (permNotifBadge) {
+                    permNotifBadge.className = 'perm-badge-status granted';
+                    permNotifBadge.innerText = '✅ Allowed';
+                }
+                if (permNotifActionBtn) permNotifActionBtn.innerText = 'Active';
                 if (reqBtn) reqBtn.style.display = "none";
                 if (subtext) {
-                    subtext.innerText = `🟢 Daily fact scheduled at ${notificationSettings.scheduledTime} (Once a Day)`;
+                    subtext.innerText = `🟢 Daily fact scheduled at ${notificationSettings.scheduledTime} (Dispatched to Phone & App)`;
                     subtext.style.color = "#2E7D32";
                 }
             } else if (Notification.permission === "denied") {
                 if (badge) {
-                    badge.innerText = "🚫 Blocked in browser settings";
+                    badge.innerText = "🚫 Blocked in browser / phone settings";
                     badge.style.color = "#C62828";
                 }
+                if (permNotifBadge) {
+                    permNotifBadge.className = 'perm-badge-status denied';
+                    permNotifBadge.innerText = '🚫 Blocked';
+                }
+                if (permNotifActionBtn) permNotifActionBtn.innerText = 'Fix';
                 if (reqBtn) {
                     reqBtn.style.display = "inline-flex";
                     reqBtn.innerText = "⚠️ Blocked in Browser";
                 }
                 if (subtext) {
-                    subtext.innerText = "Enable notification permission in your browser URL bar";
+                    subtext.innerText = "Enable notification permission in browser / site settings to receive phone tray alerts";
                     subtext.style.color = "#C62828";
                 }
             } else {
@@ -5930,30 +7649,66 @@
                     badge.innerText = "⚠️ Permission Required";
                     badge.style.color = "#F57C00";
                 }
+                if (permNotifBadge) {
+                    permNotifBadge.className = 'perm-badge-status prompt';
+                    permNotifBadge.innerText = '⚠️ Pending';
+                }
+                if (permNotifActionBtn) permNotifActionBtn.innerText = 'Allow';
                 if (reqBtn) {
                     reqBtn.style.display = "inline-flex";
-                    reqBtn.innerText = "🔔 Enable Browser Alerts";
+                    reqBtn.innerText = "🔔 Enable Phone & Web Alerts";
                 }
             }
+            updatePermissionsBannerVisibility();
         }
 
         async function requestNotificationPermissionManual() {
             if (!("Notification" in window)) {
-                showNotifStatusBanner("Web Notifications are not supported in this browser.", false);
+                showNotifStatusBanner("Web & Phone Notifications are not supported in this browser.", false);
                 return;
             }
 
             try {
                 const permission = await Notification.requestPermission();
                 updateNotificationPermissionUI();
+                checkPermissionsStatus();
+
                 if (permission === "granted") {
-                    showNotifStatusBanner("✅ Notifications enabled! Daily educational facts and severe weather alerts will be delivered.", true);
+                    showNotifStatusBanner("✅ Notifications enabled! Severe alerts & daily facts will appear in your phone's notification panel.", true);
                     initScheduledFactService();
+                    sendSystemAndAppNotification({
+                        title: "🔔 Notifications Connected!",
+                        body: "Emergency climate alerts & daily facts are now connected to your notification panel.",
+                        tab: "home"
+                    });
                 } else if (permission === "denied") {
-                    showNotifStatusBanner("❌ Notification permission was denied. Please allow notifications in site settings.", false);
+                    showNotifStatusBanner("❌ Notification permission denied. Tap the lock/info icon in URL bar to enable.", false);
                 }
             } catch (err) {
                 console.error("Error requesting notification permission:", err);
+            }
+        }
+
+        async function requestAllPermissions() {
+            // 1. Request GPS Geolocation
+            requestUserLiveLocation(true);
+
+            // 2. Request Notifications
+            if ("Notification" in window) {
+                try {
+                    const permission = await Notification.requestPermission();
+                    updateNotificationPermissionUI();
+                    checkPermissionsStatus();
+                    if (permission === 'granted') {
+                        sendSystemAndAppNotification({
+                            title: "🛡️ Climate Awareness Active",
+                            body: "GPS pinpoint radar & phone notification panel alerts are now enabled.",
+                            tab: "home"
+                        });
+                    }
+                } catch (e) {
+                    console.warn("All permissions request error:", e);
+                }
             }
         }
 
@@ -5992,7 +7747,7 @@
             if (enabled && "Notification" in window && Notification.permission !== "granted") {
                 requestNotificationPermissionManual();
             }
-            showNotifStatusBanner(enabled ? "🚨 Severe Weather High-Alerts enabled." : "⏸️ High-Alerts paused.", enabled);
+            showNotifStatusBanner(enabled ? "🚨 Severe Weather High-Alerts enabled (Phone & App)." : "⏸️ High-Alerts paused.", enabled);
         }
 
         function showNotifStatusBanner(message, isSuccess = true) {
@@ -6045,36 +7800,21 @@
         }
 
         function dispatchDailyFact(dateString, isManualTest = false) {
-            // Pick a deterministic or progressive fact based on date or random
             const dayIndex = Math.abs(new Date().getDate() % educationalClimateFacts.length);
             const item = educationalClimateFacts[dayIndex] || educationalClimateFacts[0];
 
             const notifTitle = `🌱 Daily Climate Fact: ${item.title}`;
             const notifBody = `${item.fact}\n\n💡 Tap to explore more climate insights.`;
 
-            // 1. Deliver Browser Web Notification via Notifications API
-            if ("Notification" in window && Notification.permission === "granted") {
-                try {
-                    const notif = new Notification(notifTitle, {
-                        body: notifBody,
-                        icon: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%232E7D32"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>',
-                        badge: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%232E7D32"><path d="M12 2L2 22h20L12 2z"/></svg>',
-                        tag: `climate-daily-fact-${dateString || 'test'}`,
-                        requireInteraction: false
-                    });
-
-                    notif.onclick = () => {
-                        window.focus();
-                        switchTab('awareness');
-                        notif.close();
-                    };
-                } catch (e) {
-                    console.warn("Web Notification constructor failed:", e);
-                }
-            }
-
-            // 2. Also pop in-app toast / alert card
-            showInAppFactToast(item.title, item.fact, isManualTest);
+            // Deliver simultaneously to System Notification Drawer + In-App UI
+            sendSystemAndAppNotification({
+                title: notifTitle,
+                body: notifBody,
+                tag: `climate-daily-fact-${dateString || 'test'}`,
+                requireInteraction: false,
+                tab: 'awareness',
+                isCritical: false
+            });
 
             if (!isManualTest && dateString) {
                 notificationSettings.lastFactDateSent = dateString;
@@ -6091,38 +7831,27 @@
             } else {
                 dispatchDailyFact(new Date().toISOString().slice(0, 10), true);
             }
-            showNotifStatusBanner("🧪 Test Daily Climate Fact dispatched!", true);
+            showNotifStatusBanner("🧪 Test Daily Climate Fact dispatched to phone & web!", true);
         }
 
         function triggerTestHighAlertMessage() {
             const highAlertTitle = "FLASH FLOOD & HEAVY RAIN WARNING";
             const highAlertBody = "🚨 URGENT: Severe precipitation radar (>85mm/hr) detected in low-lying sectors. Avoid waterlogged transit arteries and stay updated.";
             
-            // Trigger emergency audio beep and top banner
-            triggerAdminAlert(highAlertTitle, highAlertBody, "CRITICAL");
+            // Deliver to phone panel + in-app siren + top emergency banner
+            sendSystemAndAppNotification({
+                title: `🚨 HIGH ALERT: ${highAlertTitle}`,
+                body: highAlertBody,
+                tag: 'climate-high-alert-emergency',
+                requireInteraction: true,
+                tab: 'home',
+                isCritical: true
+            });
 
-            // Web Notification with high-priority tags
-            if ("Notification" in window && Notification.permission === "granted") {
-                try {
-                    const alertNotif = new Notification(`🚨 HIGH ALERT: ${highAlertTitle}`, {
-                        body: highAlertBody,
-                        requireInteraction: true,
-                        tag: 'climate-high-alert-emergency'
-                    });
-                    alertNotif.onclick = () => {
-                        window.focus();
-                        switchTab('home');
-                        alertNotif.close();
-                    };
-                } catch (e) {
-                    console.warn("High Alert notification failed", e);
-                }
-            }
-
-            showNotifStatusBanner("🚨 High-Alert Emergency broadcast fired across Web Notifications & in-app siren!", true);
+            showNotifStatusBanner("🚨 High-Alert Emergency broadcast fired across Phone Panel & in-app siren!", true);
         }
 
-        function showInAppFactToast(title, fact, isTest = false) {
+        function showInAppFactToast(title, fact, isTest = false, tab = 'awareness') {
             const existing = document.getElementById('inAppFactToast');
             if (existing) existing.remove();
 
@@ -6147,15 +7876,15 @@
             toast.innerHTML = `
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
                     <div style="display: flex; align-items: center; gap: 8px;">
-                        <span style="font-size: 1.3rem;">🌱</span>
-                        <strong style="font-size: 0.9rem; color: var(--primary);">${isTest ? '[TEST] ' : ''}Daily Fact: ${title}</strong>
+                        <img src="/assets/climate_awareness_logo.svg" alt="Logo" style="width: 22px; height: 22px; border-radius: 6px; object-fit: cover;" />
+                        <strong style="font-size: 0.9rem; color: var(--primary);">${isTest ? '[TEST] ' : ''}${title}</strong>
                     </div>
                     <button onclick="document.getElementById('inAppFactToast').remove()" style="background:none; border:none; color:var(--text-muted); font-size:1.1rem; cursor:pointer; padding:0 4px;">✕</button>
                 </div>
                 <p style="font-size: 0.82rem; color: var(--text-main); line-height: 1.4; margin: 8px 0 10px;">${fact}</p>
                 <div style="display: flex; justify-content: flex-end; gap: 8px;">
-                    <button onclick="switchTab('awareness'); document.getElementById('inAppFactToast').remove();" style="background: var(--primary); color: #ffffff; border: none; border-radius: 6px; padding: 5px 12px; font-size: 0.76rem; font-weight: 700; cursor: pointer;">
-                        Explore Education Library 📚
+                    <button onclick="switchTab('${tab}'); document.getElementById('inAppFactToast').remove();" style="background: var(--primary); color: #ffffff; border: none; border-radius: 6px; padding: 5px 12px; font-size: 0.76rem; font-weight: 700; cursor: pointer;">
+                        Open in App ➔
                     </button>
                 </div>
             `;
@@ -6212,6 +7941,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            registerServiceWorker();
             liveMapInstance = initLeafletMap('liveClimateMap');
             updateKeyIndicators(currentSelectedCountry);
             loadSurvivalKitState();
@@ -6223,6 +7953,7 @@
             startWeatherAutoRefresh();
             loadNotificationSettings();
             initAdminPanel();
+            checkPermissionsStatus();
         });
     </script>
 </body>

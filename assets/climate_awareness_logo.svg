@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#29B6F6" />
+      <stop offset="35%" stop-color="#81D4FA" />
+      <stop offset="55%" stop-color="#FFB74D" />
+      <stop offset="75%" stop-color="#E65100" />
+      <stop offset="100%" stop-color="#263238" />
+    </linearGradient>
+
+    <radialGradient id="sunGlow" cx="20%" cy="20%" r="35%">
+      <stop offset="0%" stop-color="#FFF9C4" />
+      <stop offset="40%" stop-color="#FFEE58" />
+      <stop offset="70%" stop-color="#FFD600" />
+      <stop offset="100%" stop-color="#FF9100" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="leftHills" x1="0%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#81C784" />
+      <stop offset="50%" stop-color="#43A047" />
+      <stop offset="100%" stop-color="#1B5E20" />
+    </linearGradient>
+
+    <linearGradient id="rightDryGround" x1="50%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D84315" />
+      <stop offset="50%" stop-color="#8D6E63" />
+      <stop offset="100%" stop-color="#3E2723" />
+    </linearGradient>
+
+    <radialGradient id="earthOcean" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#42A5F5" />
+      <stop offset="50%" stop-color="#1E88E5" />
+      <stop offset="90%" stop-color="#0D47A1" />
+      <stop offset="100%" stop-color="#072B61" />
+    </radialGradient>
+
+    <linearGradient id="bannerBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2E7D32" />
+      <stop offset="30%" stop-color="#1B5E20" />
+      <stop offset="70%" stop-color="#0D3813" />
+      <stop offset="100%" stop-color="#06210A" />
+    </linearGradient>
+
+    <linearGradient id="goldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082" />
+      <stop offset="40%" stop-color="#FFB300" />
+      <stop offset="70%" stop-color="#FFA000" />
+      <stop offset="100%" stop-color="#FF6F00" />
+    </linearGradient>
+
+    <linearGradient id="text3D" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="60%" stop-color="#E8F5E9" />
+      <stop offset="100%" stop-color="#C8E6C9" />
+    </linearGradient>
+
+    <linearGradient id="smokePlume" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#37474F" stop-opacity="0.9" />
+      <stop offset="60%" stop-color="#263238" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#102027" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Clip Path for Rounded App Icon -->
+    <clipPath id="iconSquircle">
+      <rect x="12" y="12" width="488" height="488" rx="100" ry="100" />
+    </clipPath>
+
+    <filter id="dropShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-opacity="0.35" />
+    </filter>
+    
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Group with Rounded Clip -->
+  <g clip-path="url(#iconSquircle)">
+    <!-- Base Sky / Environment Gradient -->
+    <rect x="0" y="0" width="512" height="512" fill="url(#skyGrad)" />
+
+    <!-- LEFT SIDE: Golden Sun & Rays -->
+    <circle cx="110" cy="110" r="70" fill="url(#sunGlow)" />
+    <circle cx="110" cy="110" r="38" fill="#FFD600" />
+    <g stroke="#FFEE58" stroke-width="4" stroke-linecap="round" opacity="0.9">
+      <line x1="110" y1="52" x2="110" y2="38" />
+      <line x1="110" y1="168" x2="110" y2="182" />
+      <line x1="52" y1="110" x2="38" y2="110" />
+      <line x1="168" y1="110" x2="182" y2="110" />
+      <line x1="69" y1="69" x2="59" y2="59" />
+      <line x1="151" y1="151" x2="161" y2="161" />
+      <line x1="69" y1="151" x2="59" y2="161" />
+      <line x1="151" y1="69" x2="161" y2="59" />
+    </g>
+    <circle cx="110" cy="110" r="28" fill="#FFF9C4" />
+
+    <!-- Fluffy Clouds Left -->
+    <path d="M 40 160 Q 60 140 85 155 Q 110 135 140 150 Q 165 150 175 165 Q 185 180 160 185 L 40 185 Z" fill="#FFFFFF" opacity="0.85" />
+
+    <!-- RIGHT SIDE: Factory Pollution & Smokestacks -->
+    <!-- Toxic Smoke Plumes -->
+    <path d="M 370 230 C 350 180, 420 140, 390 90 C 380 70, 410 50, 440 40 C 470 50, 490 80, 460 120 C 490 150, 440 200, 460 250 Z" fill="url(#smokePlume)" />
+    <path d="M 420 230 C 400 190, 460 150, 440 100 C 470 110, 490 140, 480 180 Z" fill="#212121" opacity="0.85" />
+    
+    <!-- Factory Chimneys -->
+    <polygon points="380,290 395,210 410,210 415,290" fill="#B71C1C" stroke="#212121" stroke-width="2" />
+    <rect x="393" y="225" width="18" height="10" fill="#FFFFFF" />
+    <rect x="390" y="250" width="22" height="10" fill="#FFFFFF" />
+    <polygon points="430,300 440,230 455,230 460,300" fill="#78909C" stroke="#212121" stroke-width="2" />
+    <rect x="439" y="245" width="18" height="8" fill="#D32F2F" />
+
+    <!-- LEFT SIDE: Rolling Green Hills & Nature -->
+    <path d="M 0 350 Q 80 250 200 320 Q 256 350 256 420 L 0 420 Z" fill="#2E7D32" />
+    <path d="M 0 380 Q 90 290 220 370 L 0 420 Z" fill="url(#leftHills)" />
+
+    <!-- Wind Turbines Left -->
+    <!-- Large Turbine -->
+    <polygon points="98,340 102,340 101,210 99,210" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="1" />
+    <circle cx="100" cy="210" r="4.5" fill="#ECEFF1" />
+    <polygon points="100,210 97,160 103,160" fill="#FFFFFF" stroke="#CFD8DC" stroke-width="0.8" />
+    <polygon points="100,210 142,235 139,241" fill="#FFFFFF" stroke="#CFD8DC" stroke-width="0.8" />
+    <polygon points="100,210 60,240 57,234" fill="#FFFFFF" stroke="#CFD8DC" stroke-width="0.8" />
+    <!-- Small Turbine -->
+    <polygon points="148,345 152,345 151,245 149,245" fill="#FFFFFF" opacity="0.9" />
+    <circle cx="150" cy="245" r="3.5" fill="#ECEFF1" />
+    <polygon points="150,245 148,205 152,205" fill="#FFFFFF" />
+    <polygon points="150,245 185,265 183,269" fill="#FFFFFF" />
+    <polygon points="150,245 118,268 116,264" fill="#FFFFFF" />
+
+    <!-- Pine Trees Left -->
+    <polygon points="40,360 30,390 50,390" fill="#1B5E20" />
+    <polygon points="40,345 33,370 47,370" fill="#2E7D32" />
+    <polygon points="60,370 50,400 70,400" fill="#1B5E20" />
+    <polygon points="60,355 53,380 67,380" fill="#388E3C" />
+
+    <!-- RIGHT SIDE: Scorched Dry Land & Dead Tree -->
+    <path d="M 256 360 Q 340 320 512 340 L 512 450 L 256 450 Z" fill="url(#rightDryGround)" />
+    <!-- Drought Cracks -->
+    <g stroke="#3E2723" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <path d="M 380 370 L 410 395 L 430 390 L 450 415" />
+      <path d="M 410 395 L 405 425 L 420 440" />
+      <path d="M 440 360 L 470 380 L 490 375" />
+      <path d="M 470 380 L 475 410" />
+    </g>
+    <!-- Dead Bare Tree -->
+    <g stroke="#212121" stroke-width="4" stroke-linecap="round" fill="none">
+      <path d="M 470 360 L 470 290 Q 465 260 450 240" />
+      <path d="M 470 310 Q 485 290 495 270" />
+      <path d="M 470 330 Q 455 315 445 310" />
+      <path d="M 450 240 L 440 225" />
+      <path d="M 450 240 L 460 220" />
+      <path d="M 495 270 L 505 265" />
+    </g>
+
+    <!-- ============================================== -->
+    <!-- CENTER: CARING HANDS HOLDING PLANET EARTH GLOBE -->
+    <!-- ============================================== -->
+    <!-- Earth Outer Glow -->
+    <circle cx="256" cy="225" r="96" fill="#81D4FA" opacity="0.3" filter="url(#glow)" />
+    
+    <!-- Earth Globe -->
+    <circle cx="256" cy="225" r="90" fill="url(#earthOcean)" stroke="#81D4FA" stroke-width="2.5" />
+    
+    <!-- Continents & Landmasses -->
+    <g fill="#4CAF50">
+      <!-- North America / Europe -->
+      <path d="M 215 170 Q 240 160 255 175 Q 270 170 280 185 Q 265 210 240 215 Q 220 205 215 170 Z" fill="#66BB6A" />
+      <!-- South America / Africa -->
+      <path d="M 235 220 Q 260 215 275 235 Q 285 265 270 290 Q 250 295 240 270 Q 230 245 235 220 Z" fill="#43A047" />
+      <!-- Asia / Islands -->
+      <path d="M 290 175 Q 315 170 330 190 Q 325 215 305 225 Q 295 210 290 175 Z" fill="#4CAF50" />
+      <circle cx="310" cy="245" r="7" fill="#81C784" />
+      <circle cx="295" cy="265" r="10" fill="#66BB6A" />
+    </g>
+
+    <!-- Delicate White Swirling Clouds on Earth -->
+    <path d="M 185 205 Q 220 195 260 210 Q 300 225 330 205 Q 290 190 240 195 Z" fill="#FFFFFF" opacity="0.45" />
+    <path d="M 205 250 Q 245 270 290 260 Q 320 250 335 260 Q 280 280 220 265 Z" fill="#FFFFFF" opacity="0.4" />
+
+    <!-- Sprouting Green Leaves Around Earth -->
+    <!-- Top Sprout -->
+    <path d="M 256 135 C 240 100, 210 80, 200 65 C 220 60, 255 75, 256 135 Z" fill="#4CAF50" stroke="#1B5E20" stroke-width="2" />
+    <path d="M 256 135 C 275 95, 305 75, 320 60 C 305 55, 265 70, 256 135 Z" fill="#81C784" stroke="#1B5E20" stroke-width="2" />
+    <path d="M 256 135 C 256 90, 256 60, 260 50" stroke="#1B5E20" stroke-width="2" fill="none" />
+    
+    <!-- Water Drops on Leaves -->
+    <ellipse cx="230" cy="80" rx="4" ry="6" transform="rotate(-25 230 80)" fill="#E1F5FE" stroke="#0288D1" stroke-width="1" />
+    <ellipse cx="285" cy="80" rx="4" ry="6" transform="rotate(25 285 80)" fill="#E1F5FE" stroke="#0288D1" stroke-width="1" />
+
+    <!-- Left Sprouting Leaf -->
+    <path d="M 185 190 C 145 160, 135 130, 140 115 C 160 120, 180 150, 185 190 Z" fill="#66BB6A" stroke="#1B5E20" stroke-width="2" />
+    <!-- Right Sprouting Leaf -->
+    <path d="M 330 200 C 370 170, 380 140, 375 125 C 355 130, 335 160, 330 200 Z" fill="#43A047" stroke="#1B5E20" stroke-width="2" />
+
+    <!-- Caring Human Hands Cupping The Earth -->
+    <!-- Left Hand -->
+    <g filter="url(#dropShadow)">
+      <path d="M 150 280 C 130 270, 140 230, 165 240 C 180 245, 195 270, 205 285 C 220 305, 240 325, 256 335 C 225 345, 180 340, 150 315 Z" fill="#FFCCBC" stroke="#D84315" stroke-width="2" />
+      <!-- Fingers detail -->
+      <path d="M 160 245 C 150 230, 160 220, 175 230 C 190 240, 195 260, 195 270" stroke="#FFAB91" stroke-width="3" fill="none" stroke-linecap="round" />
+      <path d="M 175 230 C 170 215, 185 210, 198 225 C 205 235, 208 255, 208 265" stroke="#FFAB91" stroke-width="3" fill="none" stroke-linecap="round" />
+      <path d="M 195 228 C 195 215, 210 215, 220 230 C 225 245, 225 265, 225 275" stroke="#FFAB91" stroke-width="3" fill="none" stroke-linecap="round" />
+    </g>
+
+    <!-- Right Hand -->
+    <g filter="url(#dropShadow)">
+      <path d="M 362 280 C 382 270, 372 230, 347 240 C 332 245, 317 270, 307 285 C 292 305, 272 325, 256 335 C 287 345, 332 340, 362 315 Z" fill="#FFAB91" stroke="#D84315" stroke-width="2" />
+      <!-- Right Fingers detail -->
+      <path d="M 352 245 C 362 230, 352 220, 337 230 C 322 240, 317 260, 317 270" stroke="#FFCCBC" stroke-width="3" fill="none" stroke-linecap="round" />
+      <path d="M 337 230 C 342 215, 327 210, 314 225 C 307 235, 304 255, 304 265" stroke="#FFCCBC" stroke-width="3" fill="none" stroke-linecap="round" />
+      <path d="M 317 228 C 317 215, 302 215, 292 230 C 287 245, 287 265, 287 275" stroke="#FFCCBC" stroke-width="3" fill="none" stroke-linecap="round" />
+    </g>
+
+    <!-- Vine Leaves Wrapping Hand & Globe Base -->
+    <path d="M 180 320 Q 210 340 256 345 Q 300 340 330 320 Q 300 355 256 360 Q 210 355 180 320 Z" fill="#2E7D32" stroke="#1B5E20" stroke-width="2" />
+    <circle cx="210" cy="335" r="10" fill="#4CAF50" stroke="#1B5E20" stroke-width="1.5" />
+    <circle cx="300" cy="335" r="10" fill="#4CAF50" stroke="#1B5E20" stroke-width="1.5" />
+
+    <!-- ============================================== -->
+    <!-- BOTTOM: 3D CLIMATE AWARENESS EMBLEM BANNER      -->
+    <!-- ============================================== -->
+    <g filter="url(#dropShadow)">
+      <!-- Outer Banner Shield -->
+      <path d="M 60 385 C 160 365, 352 365, 452 385 C 475 425, 465 470, 420 485 C 320 500, 192 500, 92 485 C 47 470, 37 425, 60 385 Z" fill="url(#bannerBg)" stroke="url(#goldBorder)" stroke-width="6" />
+
+      <!-- Inner Banner Line Accent -->
+      <path d="M 75 393 C 165 377, 347 377, 437 393 C 452 425, 445 460, 410 473 C 320 486, 192 486, 102 473 C 67 460, 60 425, 75 393 Z" fill="none" stroke="#81C784" stroke-width="2" opacity="0.6" />
+
+      <!-- Flanking Green Leaves on Emblem -->
+      <!-- Left Leaf -->
+      <path d="M 68 405 C 50 395, 45 425, 68 440 C 85 430, 85 410, 68 405 Z" fill="#66BB6A" stroke="#FFFFFF" stroke-width="2" />
+      <path d="M 68 405 L 68 440" stroke="#1B5E20" stroke-width="1.5" />
+      <!-- Right Leaf -->
+      <path d="M 444 405 C 462 395, 467 425, 444 440 C 427 430, 427 410, 444 405 Z" fill="#66BB6A" stroke="#FFFFFF" stroke-width="2" />
+      <path d="M 444 405 L 444 440" stroke="#1B5E20" stroke-width="1.5" />
+
+      <!-- Bold 3D Text: CLIMATE -->
+      <text x="256" y="425" text-anchor="middle" font-family="'Outfit', 'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="44" fill="#0A240C" letter-spacing="2">CLIMATE</text>
+      <text x="256" y="423" text-anchor="middle" font-family="'Outfit', 'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="44" fill="url(#text3D)" stroke="#1B5E20" stroke-width="3" letter-spacing="2">CLIMATE</text>
+
+      <!-- Bold 3D Text: AWARENESS -->
+      <text x="256" y="456" text-anchor="middle" font-family="'Outfit', 'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="24" fill="#0A240C" letter-spacing="5">AWARENESS</text>
+      <text x="256" y="455" text-anchor="middle" font-family="'Outfit', 'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="24" fill="#FFD54F" stroke="#1B5E20" stroke-width="1.5" letter-spacing="5">AWARENESS</text>
+
+      <!-- Subtitle Tagline -->
+      <text x="256" y="478" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="700" font-size="10.5" fill="#E8F5E9" letter-spacing="2" opacity="0.95">OUR PLANET • OUR RESPONSIBILITY</text>
+    </g>
+
+    <!-- Outer Golden/Green Gloss Border Frame for App Icon -->
+    <rect x="12" y="12" width="488" height="488" rx="100" ry="100" fill="none" stroke="url(#goldBorder)" stroke-width="10" opacity="0.9" />
+  </g>
+</svg>

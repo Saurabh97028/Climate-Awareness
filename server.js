@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const url = require('url');
 
-const PORT = 3000;
+const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
 const APK_PATH = path.join(__dirname, 'app/build/outputs/apk/debug/app-debug.apk');
 const INDEX_HTML_PATH = path.join(__dirname, 'index.html');
 
