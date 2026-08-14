@@ -11,7 +11,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('notificationclick', (event) => {
     event.notification.close();
     
-    const targetUrl = event.notification.data && event.notification.data.url ? event.notification.data.url : '/';
+    const targetUrl = event.notification.data && event.notification.data.url ? event.notification.data.url : './';
     
     event.waitUntil(
         self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
@@ -36,13 +36,13 @@ self.addEventListener('message', (event) => {
         const payload = event.data.payload || {};
         self.registration.showNotification(payload.title || 'Climate Alert', {
             body: payload.body || '',
-            icon: payload.icon || '/assets/climate_awareness_logo.svg',
-            badge: payload.badge || '/assets/climate_awareness_logo.svg',
+            icon: payload.icon || './assets/climate_awareness_logo.svg',
+            badge: payload.badge || './assets/climate_awareness_logo.svg',
             vibrate: payload.vibrate || [200, 100, 200, 100, 200],
             tag: payload.tag || 'climate-alert',
             renotify: true,
             requireInteraction: payload.requireInteraction || false,
-            data: payload.data || { url: '/', tab: 'home' }
+            data: payload.data || { url: './', tab: 'home' }
         });
     }
 });

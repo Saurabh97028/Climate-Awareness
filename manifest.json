@@ -2,13 +2,13 @@
   "name": "Climate Awareness & Live Satellite Radar",
   "short_name": "ClimateAwareness",
   "description": "Real-time satellite doppler tracking, weather forecasts, and proactive disaster safety intelligence.",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#1B5E20",
   "theme_color": "#2E7D32",
   "icons": [
     {
-      "src": "/assets/climate_awareness_logo.svg",
+      "src": "./assets/climate_awareness_logo.svg",
       "sizes": "192x192 512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"

@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Climate Awareness & Live Satellite Radar</title>
-    <link rel="icon" type="image/svg+xml" href="/assets/climate_awareness_logo.svg">
-    <link rel="apple-touch-icon" href="/assets/climate_awareness_logo.svg">
+    <link rel="icon" type="image/svg+xml" href="./assets/climate_awareness_logo.svg">
+    <link rel="apple-touch-icon" href="./assets/climate_awareness_logo.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
@@ -2018,7 +2018,7 @@
     <div class="top-bar">
         <div class="brand" onclick="openAdminModal()" title="Climate Awareness • Tap Logo for Admin & Emergency Console" style="cursor: pointer;">
             <div class="brand-icon" title="Open Admin & Emergency Console">
-                <img src="/assets/climate_awareness_logo.svg" alt="Climate Awareness Logo" onerror="this.outerHTML='🌱'">
+                <img src="./assets/climate_awareness_logo.svg" alt="Climate Awareness Logo" onerror="this.onerror=null; this.src='assets/climate_awareness_logo.svg';">
             </div>
             <span class="brand-title-text">Climate Awareness</span>
         </div>
@@ -2107,7 +2107,7 @@
             <!-- Official App Brand Header -->
             <div class="brand-hero-card">
                 <div class="brand-hero-logo-wrap">
-                    <img src="/assets/climate_awareness_logo.svg" alt="Climate Awareness Official Logo" class="brand-hero-logo-img">
+                    <img src="./assets/climate_awareness_logo.svg" alt="Climate Awareness Official Logo" class="brand-hero-logo-img" onerror="this.onerror=null; this.src='assets/climate_awareness_logo.svg';">
                 </div>
                 <div class="brand-hero-content">
                     <div class="brand-hero-tag">🌱 OUR PLANET • OUR RESPONSIBILITY</div>
@@ -3136,7 +3136,7 @@
             <!-- App About & Official Badge Card -->
             <div class="info-box" style="margin-top: 20px; text-align: center; padding: 20px 16px; border-radius: 16px;">
                 <div style="width: 72px; height: 72px; margin: 0 auto 12px; border-radius: 16px; overflow: hidden; border: 2.5px solid #FFD54F; box-shadow: 0 4px 16px rgba(27,94,32,0.3); background: #1B5E20;">
-                    <img src="/assets/climate_awareness_logo.svg" alt="Climate Awareness Logo" style="width: 100%; height: 100%; object-fit: cover;">
+                    <img src="./assets/climate_awareness_logo.svg" alt="Climate Awareness Logo" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.onerror=null; this.src='assets/climate_awareness_logo.svg';">
                 </div>
                 <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 800; color: var(--text-main); margin-bottom: 4px;">Climate Awareness</h3>
                 <div style="font-size: 0.76rem; font-weight: 800; color: var(--primary); letter-spacing: 0.5px; margin-bottom: 8px;">OUR PLANET • OUR RESPONSIBILITY</div>
@@ -3158,7 +3158,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <div style="width: 38px; height: 38px; border-radius: 10px; overflow: hidden; border: 2px solid #FFD54F; background: #1B5E20; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="/assets/climate_awareness_logo.svg" alt="Admin Logo" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.outerHTML='🛡️'">
+                        <img src="./assets/climate_awareness_logo.svg" alt="Admin Logo" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.onerror=null; this.src='assets/climate_awareness_logo.svg';">
                     </div>
                     <div>
                         <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--text-main); margin: 0;">
@@ -7671,7 +7671,7 @@
         async function registerServiceWorker() {
             if ('serviceWorker' in navigator) {
                 try {
-                    swRegistration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+                    swRegistration = await navigator.serviceWorker.register('./sw.js');
                     console.log('Climate Awareness Service Worker active:', swRegistration);
                     
                     navigator.serviceWorker.addEventListener('message', (event) => {
@@ -7689,8 +7689,8 @@
         async function sendSystemAndAppNotification({
             title,
             body,
-            icon = '/assets/climate_awareness_logo.svg',
-            badge = '/assets/climate_awareness_logo.svg',
+            icon = './assets/climate_awareness_logo.svg',
+            badge = './assets/climate_awareness_logo.svg',
             vibrate = [250, 100, 250],
             tag = 'climate-notification',
             requireInteraction = false,
@@ -7709,12 +7709,12 @@
                             tag: tag,
                             renotify: true,
                             requireInteraction: requireInteraction,
-                            data: { url: '/', tab: tab }
+                            data: { url: './', tab: tab }
                         });
                     } else if (navigator.serviceWorker && navigator.serviceWorker.controller) {
                         navigator.serviceWorker.controller.postMessage({
                             type: 'SHOW_NOTIFICATION',
-                            payload: { title, body, icon, badge, vibrate, tag, requireInteraction, data: { url: '/', tab } }
+                            payload: { title, body, icon, badge, vibrate, tag, requireInteraction, data: { url: './', tab } }
                         });
                     } else {
                         const notif = new Notification(title, {
@@ -8109,7 +8109,7 @@
             toast.innerHTML = `
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
                     <div style="display: flex; align-items: center; gap: 8px;">
-                        <img src="/assets/climate_awareness_logo.svg" alt="Logo" style="width: 22px; height: 22px; border-radius: 6px; object-fit: cover;" />
+                        <img src="./assets/climate_awareness_logo.svg" alt="Logo" style="width: 22px; height: 22px; border-radius: 6px; object-fit: cover;" onerror="this.onerror=null; this.src='assets/climate_awareness_logo.svg';" />
                         <strong style="font-size: 0.9rem; color: var(--primary);">${isTest ? '[TEST] ' : ''}${title}</strong>
                     </div>
                     <button onclick="document.getElementById('inAppFactToast').remove()" style="background:none; border:none; color:var(--text-muted); font-size:1.1rem; cursor:pointer; padding:0 4px;">✕</button>
